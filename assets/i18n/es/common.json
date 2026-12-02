@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "¿Otra ronda? Entonces repasa otra vez el bloque de aprendizaje. Después tendrás otra vez 5 minutos.",
  "Lernblock neu starten": "Empezar de nuevo el bloque de aprendizaje",
  "Neuer Rekord!": "¡Nuevo récord!",
- "Autsch – ein Fehler!": "¡Ay, un error!",
  "▶ Start": "▶ Empezar",
  "Weiter ▶": "Siguiente ▶",
  "↺ Nochmal ansehen": "↺ Ver otra vez",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "Sprint de celdas",
  "Nochmal": "Otra vez",
  "Start": "Inicio",
- "Spiel": "Juego"
+ "Spiel": "Juego",
+ "Leben": "Vidas",
+ "Dein Bestwert": "Tu mejor puntuación",
+ "Alle Leben weg!": "¡Te has quedado sin vidas!"
 }

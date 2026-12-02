@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "Chơi thêm một ván? Vậy hãy làm lại phần học một lần nữa. Sau đó bạn lại có 5 phút.",
  "Lernblock neu starten": "Bắt đầu lại phần học",
  "Neuer Rekord!": "Kỷ lục mới!",
- "Autsch – ein Fehler!": "Ối – một lỗi!",
  "▶ Start": "▶ Bắt đầu",
  "Weiter ▶": "Tiếp ▶",
  "↺ Nochmal ansehen": "↺ Xem lại",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "Chạy nước rút qua ô",
  "Nochmal": "Chơi lại",
  "Start": "Bắt đầu",
- "Spiel": "Trò chơi"
+ "Spiel": "Trò chơi",
+ "Leben": "Mạng",
+ "Dein Bestwert": "Điểm cao nhất của bạn",
+ "Alle Leben weg!": "Hết mạng rồi!"
 }

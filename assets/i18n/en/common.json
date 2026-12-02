@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "One more round? Then work through the learning block again. After that you get 5 minutes again.",
  "Lernblock neu starten": "Restart the learning block",
  "Neuer Rekord!": "New record!",
- "Autsch – ein Fehler!": "Ouch – an error!",
  "▶ Start": "▶ Start",
  "Weiter ▶": "Next ▶",
  "↺ Nochmal ansehen": "↺ Watch again",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "Cell Sprint",
  "Nochmal": "Again",
  "Start": "Start",
- "Spiel": "Game"
+ "Spiel": "Game",
+ "Leben": "Lives",
+ "Dein Bestwert": "Your best score",
+ "Alle Leben weg!": "No lives left!"
 }

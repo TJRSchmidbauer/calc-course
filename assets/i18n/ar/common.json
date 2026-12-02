@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "جولة أخرى؟ إذن اعمل على مجموعة التعلّم مرة أخرى. بعدها تحصل مجددًا على 5 دقائق.",
  "Lernblock neu starten": "ابدأ مجموعة التعلّم من جديد",
  "Neuer Rekord!": "رقم قياسي جديد!",
- "Autsch – ein Fehler!": "أوه – خطأ!",
  "▶ Start": "▶ ابدأ",
  "Weiter ▶": "التالي ▶",
  "↺ Nochmal ansehen": "↺ شاهد مرة أخرى",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "سباق الخلايا",
  "Nochmal": "مرة أخرى",
  "Start": "البداية",
- "Spiel": "اللعبة"
+ "Spiel": "اللعبة",
+ "Leben": "الأرواح",
+ "Dein Bestwert": "أفضل نتيجة لك",
+ "Alle Leben weg!": "انتهت كل الأرواح!"
 }

@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "Još jedna runda? Onda još jednom prođi blok za učenje. Nakon toga opet imaš 5 minuta.",
  "Lernblock neu starten": "Ponovo pokreni blok za učenje",
  "Neuer Rekord!": "Novi rekord!",
- "Autsch – ein Fehler!": "Ups – greška!",
  "▶ Start": "▶ Počni",
  "Weiter ▶": "Dalje ▶",
  "↺ Nochmal ansehen": "↺ Pogledaj ponovo",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "Sprint kroz ćelije",
  "Nochmal": "Ponovo",
  "Start": "Start",
- "Spiel": "Igra"
+ "Spiel": "Igra",
+ "Leben": "Životi",
+ "Dein Bestwert": "Tvoj najbolji rezultat",
+ "Alle Leben weg!": "Svi životi su potrošeni!"
 }

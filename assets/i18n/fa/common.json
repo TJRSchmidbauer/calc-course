@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "یک دور دیگر؟ پس بخش یادگیری را یک بار دیگر انجام بده. بعد دوباره 5 دقیقه وقت داری.",
  "Lernblock neu starten": "شروع دوبارهٔ بخش یادگیری",
  "Neuer Rekord!": "رکورد جدید!",
- "Autsch – ein Fehler!": "اوه – یک خطا!",
  "▶ Start": "▶ شروع",
  "Weiter ▶": "بعدی ▶",
  "↺ Nochmal ansehen": "↺ دوباره ببین",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "دوی خانه‌ها",
  "Nochmal": "دوباره",
  "Start": "شروع",
- "Spiel": "بازی"
+ "Spiel": "بازی",
+ "Leben": "جان‌ها",
+ "Dein Bestwert": "بهترین امتیاز تو",
+ "Alle Leben weg!": "همهٔ جان‌ها تمام شد!"
 }

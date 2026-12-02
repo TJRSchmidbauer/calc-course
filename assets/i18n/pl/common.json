@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "Jeszcze jedna runda? To przerób blok nauki jeszcze raz. Potem znów masz 5 minut.",
  "Lernblock neu starten": "Zacznij blok nauki od nowa",
  "Neuer Rekord!": "Nowy rekord!",
- "Autsch – ein Fehler!": "Auć – błąd!",
  "▶ Start": "▶ Start",
  "Weiter ▶": "Dalej ▶",
  "↺ Nochmal ansehen": "↺ Obejrzyj jeszcze raz",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "Sprint po komórkach",
  "Nochmal": "Jeszcze raz",
  "Start": "Start",
- "Spiel": "Gra"
+ "Spiel": "Gra",
+ "Leben": "Życia",
+ "Dein Bestwert": "Twój najlepszy wynik",
+ "Alle Leben weg!": "Wszystkie życia stracone!"
 }

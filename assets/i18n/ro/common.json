@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "Încă o rundă? Atunci mai parcurge o dată blocul de învățare. După aceea ai din nou 5 minute.",
  "Lernblock neu starten": "Repornește blocul de învățare",
  "Neuer Rekord!": "Record nou!",
- "Autsch – ein Fehler!": "Au – o greșeală!",
  "▶ Start": "▶ Pornește",
  "Weiter ▶": "Înainte ▶",
  "↺ Nochmal ansehen": "↺ Mai vezi o dată",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "Sprintul celulelor",
  "Nochmal": "Încă o dată",
  "Start": "Start",
- "Spiel": "Joc"
+ "Spiel": "Joc",
+ "Leben": "Vieți",
+ "Dein Bestwert": "Cel mai bun scor al tău",
+ "Alle Leben weg!": "Nu mai ai nicio viață!"
 }

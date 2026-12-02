@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "Bir tur daha mı? O zaman öğrenme bloğunu bir kez daha yap. Sonra yine 5 dakikan olur.",
  "Lernblock neu starten": "Öğrenme bloğunu yeniden başlat",
  "Neuer Rekord!": "Yeni rekor!",
- "Autsch – ein Fehler!": "Eyvah – bir hata!",
  "▶ Start": "▶ Başla",
  "Weiter ▶": "İleri ▶",
  "↺ Nochmal ansehen": "↺ Tekrar izle",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "Hücre Koşusu",
  "Nochmal": "Tekrar",
  "Start": "Başlangıç",
- "Spiel": "Oyun"
+ "Spiel": "Oyun",
+ "Leben": "Can",
+ "Dein Bestwert": "En iyi skorun",
+ "Alle Leben weg!": "Bütün canlar bitti!"
 }

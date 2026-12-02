@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "Encore une partie ? Alors refais le bloc d'apprentissage. Ensuite, tu auras de nouveau 5 minutes.",
  "Lernblock neu starten": "Recommencer le bloc d'apprentissage",
  "Neuer Rekord!": "Nouveau record !",
- "Autsch – ein Fehler!": "Aïe – une erreur !",
  "▶ Start": "▶ Démarrer",
  "Weiter ▶": "Suivant ▶",
  "↺ Nochmal ansehen": "↺ Revoir",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "Sprint des cellules",
  "Nochmal": "Encore",
  "Start": "Départ",
- "Spiel": "Jeu"
+ "Spiel": "Jeu",
+ "Leben": "Vies",
+ "Dein Bestwert": "Ton meilleur score",
+ "Alle Leben weg!": "Plus de vies !"
 }

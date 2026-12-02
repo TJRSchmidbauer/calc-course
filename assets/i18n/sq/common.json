@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "Edhe një raund? Atëherë punoje bllokun e mësimit edhe një herë. Pastaj ke përsëri 5 minuta.",
  "Lernblock neu starten": "Rifillo bllokun e mësimit",
  "Neuer Rekord!": "Rekord i ri!",
- "Autsch – ein Fehler!": "Ups – një gabim!",
  "▶ Start": "▶ Fillo",
  "Weiter ▶": "Vazhdo ▶",
  "↺ Nochmal ansehen": "↺ Shiko përsëri",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "Sprinti i qelizave",
  "Nochmal": "Përsëri",
  "Start": "Fillimi",
- "Spiel": "Loja"
+ "Spiel": "Loja",
+ "Leben": "Jetë",
+ "Dein Bestwert": "Rezultati yt më i mirë",
+ "Alle Leben weg!": "Të gjitha jetët mbaruan!"
 }

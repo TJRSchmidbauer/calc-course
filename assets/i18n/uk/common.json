@@ -274,7 +274,6 @@
  "Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.": "Ще один раунд? Тоді пройди навчальний блок ще раз. Після цього знову матимеш 5 хвилин.",
  "Lernblock neu starten": "Почати навчальний блок знову",
  "Neuer Rekord!": "Новий рекорд!",
- "Autsch – ein Fehler!": "Ой – помилка!",
  "▶ Start": "▶ Почати",
  "Weiter ▶": "Далі ▶",
  "↺ Nochmal ansehen": "↺ Подивитися ще раз",
@@ -284,5 +283,8 @@
  "Zellen-Sprint": "Спринт по клітинках",
  "Nochmal": "Ще раз",
  "Start": "Старт",
- "Spiel": "Гра"
+ "Spiel": "Гра",
+ "Leben": "Життя",
+ "Dein Bestwert": "Твій найкращий результат",
+ "Alle Leben weg!": "Життя закінчилися!"
 }
