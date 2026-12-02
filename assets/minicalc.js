@@ -670,7 +670,7 @@
       const inp = this.input;
       if (document.activeElement !== inp || inp.readOnly || !inp.value.startsWith("=")) return false;
       const before = inp.value.slice(0, inp.selectionStart ?? inp.value.length).trimEnd();
-      return /[=+\-*\/(;:^]$/.test(before);
+      return /[=+\-*\/(;:^<>&]$/.test(before);
     }
 
     showRefs(rawOverride) {
