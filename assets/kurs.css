@@ -523,3 +523,4 @@ details.woerter td { text-align: start; }
 .spiel-titel { font-size: 1.4rem; font-weight: 800; }
 .spiel-klein { font-size: .9rem; opacity: .9; max-width: 34em; margin-top: 8px !important; }
 @media print { .anim, .spiel { display: none; } }
+.spiel-leben { color: #c62828; letter-spacing: 2px; }

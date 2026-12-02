@@ -24,7 +24,7 @@
 
     el.classList.add("spiel");
     el.innerHTML =
-      '<div class="spiel-top"><span class="spiel-zeit"></span><span class="spiel-punkte"></span><span class="spiel-rekord"></span></div>' +
+      '<div class="spiel-top"><span class="spiel-zeit"></span><span class="spiel-leben"></span><span class="spiel-punkte"></span><span class="spiel-rekord"></span></div>' +
       '<div class="spiel-feld"><canvas></canvas><div class="spiel-over"></div></div>' +
       `<p class="note spiel-hilfe">${T("Springen: Leertaste, Pfeil nach oben oder aufs Spielfeld tippen. Lang drücken = höher springen.")}</p>`;
     const cv = el.querySelector("canvas");
@@ -32,15 +32,17 @@
     const over = el.querySelector(".spiel-over");
     const zeitEl = el.querySelector(".spiel-zeit");
     const punkteEl = el.querySelector(".spiel-punkte");
+    const lebenEl = el.querySelector(".spiel-leben");
     const rekordEl = el.querySelector(".spiel-rekord");
 
     // Welt: 240 Einheiten hoch, Breite je nach Feld
     const H = 240, GROUND = 200, SIZE = 26, COL = 64, ROW = 24;
     let W = 640, scale = 1;
+    const LEBEN = 3;
     const FEHLER = ["#WERT!", "#NAME?", "#DIV/0!", "#BEZUG!", "###"];
 
     let mode = "start";   // start · run · dead · zeit
-    let p, obs, coins, speed, dist, score, holding, spawnIn, coinIn, scroll, last;
+    let p, obs, coins, speed, dist, score, holding, spawnIn, coinIn, scroll, last, leben, schutz;
 
     function resize() {
       const w = cv.clientWidth || 640, dpr = window.devicePixelRatio || 1;
@@ -55,14 +57,25 @@
       obs = []; coins = [];
       speed = 210; dist = 0; score = 0; scroll = 0;
       spawnIn = 1.2; coinIn = 0.8; holding = false;
+      leben = LEBEN; schutz = 0;   // schutz: Sekunden nach einem Treffer, in denen nichts passiert
     }
 
     function fmtZeit(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
     function hud() {
       zeitEl.textContent = "⏱ " + T("Spielzeit") + " " + fmtZeit(st.left);
+      lebenEl.textContent = "❤".repeat(leben) + "♡".repeat(LEBEN - leben);
+      lebenEl.title = T("Leben");
       punkteEl.textContent = T("Punkte") + ": " + Math.floor(score);
       rekordEl.textContent = "🏆 " + T("Rekord") + ": " + best;
     }
+
+    // Bestwert merken (seitenweit, über alle Lektionen)
+    function merke() {
+      const s = Math.floor(score);
+      if (s > best) { best = s; store.set("spiel:rekord", String(best)); return true; }
+      return false;
+    }
+    const bestwert = () => `<p>🏆 ${T("Dein Bestwert")}: <strong>${best}</strong></p>`;
 
     function zeige(html) { over.innerHTML = html; over.hidden = !html; }
 
@@ -76,12 +89,13 @@
     function zeitUm() {
       mode = "zeit";
       st.left = 0; save();
+      if (score) merke();
       if (st.redo) {   // „Lernblock neu starten“ wurde schon gedrückt
         zeige(`<p class="spiel-titel">⏱ ${T("Spielzeit vorbei!")}</p><p>${T("Schaff den Lernblock noch einmal bis zum Kurz-Check. Dann hast du wieder 5 Minuten.")}</p>`);
         hud(); return;
       }
       zeige(`<p class="spiel-titel">⏱ ${T("Spielzeit vorbei!")}</p>` +
-        `<p>${T("Super gemacht. Jetzt geht es in Calc weiter.")}</p>` +
+        `<p>${T("Super gemacht. Jetzt geht es in Calc weiter.")}</p>` + bestwert() +
         `<button type="button" class="btn spiel-calc">${T("Weiter zu den Übungen in Calc ↓")}</button>` +
         `<p class="spiel-klein">${T("Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.")}</p>` +
         `<button type="button" class="btn secondary spiel-neu">↺ ${T("Lernblock neu starten")}</button>`);
@@ -100,11 +114,10 @@
     function crash() {
       mode = "dead";
       const s = Math.floor(score);
-      const rekord = s > best;
-      if (rekord) { best = s; store.set("spiel:rekord", String(best)); }
+      const rekord = merke();
       hud();
-      zeige(`<p class="spiel-titel">${rekord ? "🏆 " + T("Neuer Rekord!") : T("Autsch – ein Fehler!")}</p>` +
-        `<p>${T("Punkte")}: <strong>${s}</strong></p>` +
+      zeige(`<p class="spiel-titel">${rekord ? "🏆 " + T("Neuer Rekord!") : T("Alle Leben weg!")}</p>` +
+        `<p>${T("Punkte")}: <strong>${s}</strong></p>` + (rekord ? "" : bestwert()) +
         `<button type="button" class="btn spiel-go">↺ ${T("Nochmal")}</button>`);
     }
 
@@ -154,8 +167,16 @@
       coins = coins.filter((m) => m.x > -20 && !m.got);
 
       const px = 60, pad = 4;
+      schutz = Math.max(0, schutz - dt);
       for (const o of obs) {
-        if (px + SIZE - pad > o.x && px + pad < o.x + o.w && p.y + SIZE - pad > GROUND - o.h) { draw(); crash(); return; }
+        if (schutz || o.hit) continue;
+        if (px + SIZE - pad > o.x && px + pad < o.x + o.w && p.y + SIZE - pad > GROUND - o.h) {
+          o.hit = true;
+          leben -= 1;
+          hud();
+          if (leben <= 0) { draw(); crash(); return; }
+          schutz = 1.5;   // kurz unverwundbar, der Block blinkt
+        }
       }
       for (const m of coins) {
         if (Math.abs(px + SIZE / 2 - m.x) < 22 && Math.abs(p.y + SIZE / 2 - m.y) < 22) { m.got = true; score += 10; }
@@ -200,11 +221,25 @@
         ctx.strokeStyle = "#c62828"; ctx.lineWidth = 2; ctx.strokeRect(o.x + 1, GROUND - o.h + 1, o.w - 2, o.h - 2);
         ctx.fillStyle = "#c62828"; ctx.fillText(o.t, o.x + o.w / 2, GROUND - o.h / 2 + 1);
       });
-      // Spieler: die gelbe Zelle mit Ausfüllkästchen
+      // Spieler: die gelbe Zelle mit Ausfüllkästchen (blinkt nach einem Treffer)
       const px = 60;
+      ctx.save();
+      if (schutz && Math.floor(schutz * 8) % 2) ctx.globalAlpha = 0.3;
       ctx.fillStyle = "#ffcc33"; ctx.fillRect(px, p.y, SIZE, SIZE);
       ctx.strokeStyle = "#16324f"; ctx.lineWidth = 3; ctx.strokeRect(px + 1.5, p.y + 1.5, SIZE - 3, SIZE - 3);
       ctx.fillStyle = "#16324f"; ctx.fillRect(px + SIZE - 5, p.y + SIZE - 5, 7, 7);
+      // Risse: je verlorenem Leben mehr
+      const risse = [
+        [[0.15, 0], [0.4, 0.35], [0.3, 0.55], [0.5, 0.8]],
+        [[1, 0.25], [0.7, 0.45], [0.75, 0.7], [0.55, 1]],
+      ];
+      ctx.strokeStyle = "#16324f"; ctx.lineWidth = 2; ctx.lineJoin = "round";
+      risse.slice(0, LEBEN - leben).forEach((linie) => {
+        ctx.beginPath();
+        linie.forEach(([x, y], k) => { const X = px + x * SIZE, Y = p.y + y * SIZE; if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); });
+        ctx.stroke();
+      });
+      ctx.restore();
     }
 
     // Steuerung
@@ -217,8 +252,11 @@
     cv.addEventListener("pointerdown", down);
     window.addEventListener("pointerup", up);
     document.addEventListener("keydown", (ev) => {
-      if (!el.offsetParent || ev.repeat) return;
-      if (ev.key === " " || ev.key === "ArrowUp") {
+      if (!el.offsetParent || !(ev.key === " " || ev.key === "ArrowUp")) return;
+      if (mode !== "run" && ev.target.closest && ev.target.closest("button, input, textarea, select, a")) return;   // Knopf: Leertaste drückt ihn
+      ev.preventDefault();   // sonst scrollt die Leertaste die Seite (vor allem beim Gedrückthalten)
+      if (ev.repeat) return;
+      {
         if (mode === "run") { holding = true; jump(); ev.preventDefault(); }
         else if (mode === "start" || mode === "dead") { const b = over.querySelector(".spiel-go"); if (b && document.activeElement !== b) { ev.preventDefault(); run(); } }
       }
