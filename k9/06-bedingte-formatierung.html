@@ -98,6 +98,7 @@
       <button type="button" class="choice" data-v="err">Calc zeigt einen Fehler.</button>
     </div>
     <p class="fb" id="fb1" aria-live="polite"></p>
+    <div class="btn-row" id="zauber" hidden><button type="button" class="btn">✨ Bedingte Formatierung: größer als 100 → Schlecht</button></div>
     <p class="note">🏁 Heute lässt du Calc <strong>selbst färben</strong>. Am Ende des Lernblocks wartet ein Minispiel auf dich.</p>
   </section>
 
@@ -268,16 +269,19 @@ document.addEventListener("DOMContentLoaded", () => {
   let ruleOn = false;
   const calc1 = new MiniCalc(document.getElementById("calc1"), {
     cols: 2, rows: 6, cells: cells1, styles: styles1, select: "B4",
-    actions: [{ label: "✨ Bedingte Formatierung: größer als 100 → Schlecht", onClick: (c) => {
-      if (c.get("B4") !== 60) { feedback(fb1, T("Erst oben eine Antwort wählen."), "info"); return; }
-      ruleOn = true;
-      runden.forEach((a) => c.tds[a].classList.remove("paint-red"));
-      Regeln.apply(c, runden, regel);
-      c.editable.add("B4"); c.select("B4");
-      Register.done("problem");
-      feedback(fb1, T("✨ Jetzt färbt <strong>Calc</strong>: Runde 3 ist weiß. Runde 5 (115) ist dazugekommen – Lea hatte sie übersehen!") + " " +
+  });
+  // Der ✨-Knopf steht unter der Rückmeldung (am Handy wäre er über der Frage aus dem Bild)
+  const zauber = document.getElementById("zauber");
+  zauber.querySelector("button").addEventListener("click", () => {
+    const c = calc1;
+    zauber.hidden = true;
+    ruleOn = true;
+    runden.forEach((a) => c.tds[a].classList.remove("paint-red"));
+    Regeln.apply(c, runden, regel);
+    c.editable.add("B4"); c.select("B4");
+    document.getElementById("calc1").scrollIntoView({ behavior: "smooth", block: "center" });
+    feedback(fb1, T("✨ Jetzt färbt <strong>Calc</strong>: Runde 3 ist weiß. Runde 5 (115) ist dazugekommen – Lea hatte sie übersehen!") + " " +
         T("Tipp in B4 einen anderen Ping ein. Die Farbe passt sich an."), "ok");
-    } }],
   });
   ["B3", "B4"].forEach((a) => calc1.tds[a].classList.add("paint-red"));
   calc1.on((c) => { if (ruleOn) Regeln.apply(c, runden, regel); });
@@ -289,6 +293,8 @@ document.addEventListener("DOMContentLoaded", () => {
     predict.querySelector('[data-v="bleibt"]').classList.add("right");
     if (b.dataset.v !== "bleibt") b.classList.add("wrong");
     calc1.set("B4", 60);
+    zauber.hidden = false;
+    Register.done("problem");
     feedback(fb1, (b.dataset.v === "bleibt" ? T("✔ Genau!") + " " : "") +
       T("60 – und trotzdem rot. Die Farbe vom Farbeimer ist <strong>fest</strong>. Calc weiß nichts von der Regel „über 100“.") + " " +
       T("Klick jetzt auf <strong>✨ Bedingte Formatierung</strong>."), b.dataset.v === "bleibt" ? "ok" : "hint");
