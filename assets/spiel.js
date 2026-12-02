@@ -1,0 +1,261 @@
+/* Calc-Kurs · Belohnungs-Minispiel „Zellen-Sprint“ am Ende des Lernblocks.
+   Die gelbe Zelle rennt über das Tabellenblatt, springt über Fehlermeldungen und sammelt ✔.
+   Ohne Ton. Pro Lektion höchstens opts.minuten Spielzeit (gezählt wird nur, während eine Runde läuft).
+   Ist die Zeit um, gibt es neue Zeit nur, wenn man den Lernblock noch einmal durcharbeitet:
+   „Lernblock neu starten“ setzt das Register zurück; ist der Kurz-Check wieder geschafft, ist die Zeit wieder voll.
+   Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
+(function () {
+  "use strict";
+  const T = (x) => (window.T ? window.T(x) : x);
+
+  /**
+   * el: leeres div im letzten Reiter
+   * opts: { key: "k9-05" (wie beim Register), minuten: 5, nachfuellen: "check" (Register-Schritt, der die Zeit wieder auffüllt), after: "ueben" }
+   */
+  function Spiel(el, opts = {}) {
+    const store = window.Kurs.store;
+    const MAX = Math.round((opts.minuten || 5) * 60);
+    const skey = "spiel:" + opts.key;
+    let st = {};
+    try { st = JSON.parse(store.get(skey) || "{}"); } catch (e) { st = {}; }
+    if (typeof st.left !== "number") st.left = MAX;
+    const save = () => store.set(skey, JSON.stringify(st));
+    let best = +(store.get("spiel:rekord") || 0);
+
+    el.classList.add("spiel");
+    el.innerHTML =
+      '<div class="spiel-top"><span class="spiel-zeit"></span><span class="spiel-punkte"></span><span class="spiel-rekord"></span></div>' +
+      '<div class="spiel-feld"><canvas></canvas><div class="spiel-over"></div></div>' +
+      `<p class="note spiel-hilfe">${T("Springen: Leertaste, Pfeil nach oben oder aufs Spielfeld tippen. Lang drücken = höher springen.")}</p>`;
+    const cv = el.querySelector("canvas");
+    const ctx = cv.getContext("2d");
+    const over = el.querySelector(".spiel-over");
+    const zeitEl = el.querySelector(".spiel-zeit");
+    const punkteEl = el.querySelector(".spiel-punkte");
+    const rekordEl = el.querySelector(".spiel-rekord");
+
+    // Welt: 240 Einheiten hoch, Breite je nach Feld
+    const H = 240, GROUND = 200, SIZE = 26, COL = 64, ROW = 24;
+    let W = 640, scale = 1;
+    const FEHLER = ["#WERT!", "#NAME?", "#DIV/0!", "#BEZUG!", "###"];
+
+    let mode = "start";   // start · run · dead · zeit
+    let p, obs, coins, speed, dist, score, holding, spawnIn, coinIn, scroll, last;
+
+    function resize() {
+      const w = cv.clientWidth || 640, dpr = window.devicePixelRatio || 1;
+      W = Math.max(320, Math.round(w / (cv.clientHeight || 240) * H));
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round((cv.clientHeight || 240) * dpr);
+      scale = cv.height / H;
+    }
+
+    function reset() {
+      p = { y: GROUND - SIZE, vy: 0, ground: true, jumpT: 0 };
+      obs = []; coins = [];
+      speed = 210; dist = 0; score = 0; scroll = 0;
+      spawnIn = 1.2; coinIn = 0.8; holding = false;
+    }
+
+    function fmtZeit(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+    function hud() {
+      zeitEl.textContent = "⏱ " + T("Spielzeit") + " " + fmtZeit(st.left);
+      punkteEl.textContent = T("Punkte") + ": " + Math.floor(score);
+      rekordEl.textContent = "🏆 " + T("Rekord") + ": " + best;
+    }
+
+    function zeige(html) { over.innerHTML = html; over.hidden = !html; }
+
+    function startScreen() {
+      mode = "start";
+      reset();
+      zeige(`<p class="spiel-titel">${T("Zellen-Sprint")}</p><p>${T("Spring über die Fehler, sammle die ✔!")}</p>` +
+        `<button type="button" class="btn spiel-go">▶ ${T("Los!")}</button>`);
+    }
+
+    function zeitUm() {
+      mode = "zeit";
+      st.left = 0; save();
+      if (st.redo) {   // „Lernblock neu starten“ wurde schon gedrückt
+        zeige(`<p class="spiel-titel">⏱ ${T("Spielzeit vorbei!")}</p><p>${T("Schaff den Lernblock noch einmal bis zum Kurz-Check. Dann hast du wieder 5 Minuten.")}</p>`);
+        hud(); return;
+      }
+      zeige(`<p class="spiel-titel">⏱ ${T("Spielzeit vorbei!")}</p>` +
+        `<p>${T("Super gemacht. Jetzt geht es in Calc weiter.")}</p>` +
+        `<button type="button" class="btn spiel-calc">${T("Weiter zu den Übungen in Calc ↓")}</button>` +
+        `<p class="spiel-klein">${T("Noch eine Runde? Dann arbeite den Lernblock noch einmal durch. Danach hast du wieder 5 Minuten.")}</p>` +
+        `<button type="button" class="btn secondary spiel-neu">↺ ${T("Lernblock neu starten")}</button>`);
+      hud();
+    }
+
+    function run() {
+      if (st.left <= 0) { zeitUm(); return; }
+      reset();
+      mode = "run";
+      zeige("");
+      last = performance.now();
+      requestAnimationFrame(loop);
+    }
+
+    function crash() {
+      mode = "dead";
+      const s = Math.floor(score);
+      const rekord = s > best;
+      if (rekord) { best = s; store.set("spiel:rekord", String(best)); }
+      hud();
+      zeige(`<p class="spiel-titel">${rekord ? "🏆 " + T("Neuer Rekord!") : T("Autsch – ein Fehler!")}</p>` +
+        `<p>${T("Punkte")}: <strong>${s}</strong></p>` +
+        `<button type="button" class="btn spiel-go">↺ ${T("Nochmal")}</button>`);
+    }
+
+    function jump() {
+      if (mode !== "run") return;
+      if (p.ground) { p.vy = -430; p.ground = false; p.jumpT = 0; }
+    }
+
+    function spawn() {
+      const t = FEHLER[Math.floor(Math.random() * FEHLER.length)];
+      const hoch = dist > 1500 && Math.random() < 0.25;   // später auch höhere Blöcke
+      const w = 18 + t.length * 7;
+      obs.push({ x: W + 20, w, h: hoch ? 46 : 26, t });
+      const gap = Math.max(0.65, 1.5 - dist / 6000) + Math.random() * 0.7;
+      spawnIn = gap;
+    }
+
+    function loop(now) {
+      if (mode !== "run") return;
+      let dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      // nur zählen, wenn das Spiel sichtbar ist (Reiter offen, Browser-Tab vorne)
+      if (!el.offsetParent || document.hidden) { requestAnimationFrame(loop); return; }
+
+      st.left -= dt;
+      if (Math.floor(st.left) !== Math.floor(st.left + dt)) save();
+      if (st.left <= 0) { draw(); zeitUm(); return; }
+
+      speed += dt * 6;
+      dist += speed * dt;
+      score += speed * dt / 20;
+      scroll = (scroll + speed * dt) % COL;
+
+      // Springen: lang drücken = höher (weniger Schwerkraft am Anfang des Sprungs)
+      p.jumpT += dt;
+      const g = holding && p.vy < 0 && p.jumpT < 0.25 ? 900 : 1900;
+      p.vy += g * dt;
+      p.y += p.vy * dt;
+      if (p.y >= GROUND - SIZE) { p.y = GROUND - SIZE; p.vy = 0; p.ground = true; }
+
+      spawnIn -= dt; if (spawnIn <= 0) spawn();
+      coinIn -= dt;
+      if (coinIn <= 0) { coins.push({ x: W + 20, y: GROUND - 40 - Math.random() * 80 }); coinIn = 0.9 + Math.random() * 1.3; }
+      obs.forEach((o) => { o.x -= speed * dt; });
+      coins.forEach((m) => { m.x -= speed * dt; });
+      obs = obs.filter((o) => o.x + o.w > -10);
+      coins = coins.filter((m) => m.x > -20 && !m.got);
+
+      const px = 60, pad = 4;
+      for (const o of obs) {
+        if (px + SIZE - pad > o.x && px + pad < o.x + o.w && p.y + SIZE - pad > GROUND - o.h) { draw(); crash(); return; }
+      }
+      for (const m of coins) {
+        if (Math.abs(px + SIZE / 2 - m.x) < 22 && Math.abs(p.y + SIZE / 2 - m.y) < 22) { m.got = true; score += 10; }
+      }
+      draw();
+      hud();
+      requestAnimationFrame(loop);
+    }
+
+    function draw() {
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      // Tabellenblatt
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#dfe5ec"; ctx.lineWidth = 1;
+      for (let x = -scroll; x < W; x += COL) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, GROUND); ctx.stroke(); }
+      for (let y = ROW; y < GROUND; y += ROW) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      // Spaltenköpfe A, B, C … laufen mit
+      ctx.fillStyle = "#e8eef6"; ctx.fillRect(0, 0, W, ROW);
+      ctx.fillStyle = "#5a6573"; ctx.font = "bold 12px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const first = Math.floor((dist - scroll + 0.0001) / COL);
+      for (let k = 0, x = -scroll; x < W; k++, x += COL) {
+        const n = first + k;
+        let s = "", m = n;
+        do { s = String.fromCharCode(65 + (m % 26)) + s; m = Math.floor(m / 26) - 1; } while (m >= 0);
+        ctx.fillText(s, x + COL / 2, ROW / 2);
+      }
+      // Boden
+      ctx.fillStyle = "#16324f"; ctx.fillRect(0, GROUND, W, H - GROUND);
+      ctx.fillStyle = "#9cc3ef"; ctx.font = "12px system-ui, sans-serif"; ctx.textAlign = "left";
+      ctx.fillText("=SUMME(Spaß)", 12, GROUND + 20);
+
+      // ✔ zum Sammeln
+      ctx.font = "bold 20px system-ui, sans-serif"; ctx.textAlign = "center";
+      coins.forEach((m) => {
+        ctx.fillStyle = "#2e7d32"; ctx.beginPath(); ctx.arc(m.x, m.y, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.fillText("✔", m.x, m.y + 1);
+      });
+      // Fehler-Blöcke
+      ctx.font = "bold 11px ui-monospace, monospace";
+      obs.forEach((o) => {
+        ctx.fillStyle = "#fde2e1"; ctx.fillRect(o.x, GROUND - o.h, o.w, o.h);
+        ctx.strokeStyle = "#c62828"; ctx.lineWidth = 2; ctx.strokeRect(o.x + 1, GROUND - o.h + 1, o.w - 2, o.h - 2);
+        ctx.fillStyle = "#c62828"; ctx.fillText(o.t, o.x + o.w / 2, GROUND - o.h / 2 + 1);
+      });
+      // Spieler: die gelbe Zelle mit Ausfüllkästchen
+      const px = 60;
+      ctx.fillStyle = "#ffcc33"; ctx.fillRect(px, p.y, SIZE, SIZE);
+      ctx.strokeStyle = "#16324f"; ctx.lineWidth = 3; ctx.strokeRect(px + 1.5, p.y + 1.5, SIZE - 3, SIZE - 3);
+      ctx.fillStyle = "#16324f"; ctx.fillRect(px + SIZE - 5, p.y + SIZE - 5, 7, 7);
+    }
+
+    // Steuerung
+    const down = (ev) => {
+      if (mode !== "run") return;
+      holding = true; jump();
+      ev.preventDefault();
+    };
+    const up = () => { holding = false; };
+    cv.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    document.addEventListener("keydown", (ev) => {
+      if (!el.offsetParent || ev.repeat) return;
+      if (ev.key === " " || ev.key === "ArrowUp") {
+        if (mode === "run") { holding = true; jump(); ev.preventDefault(); }
+        else if (mode === "start" || mode === "dead") { const b = over.querySelector(".spiel-go"); if (b && document.activeElement !== b) { ev.preventDefault(); run(); } }
+      }
+    });
+    document.addEventListener("keyup", (ev) => { if (ev.key === " " || ev.key === "ArrowUp") holding = false; });
+    over.addEventListener("click", (ev) => {
+      if (ev.target.closest(".spiel-go")) run();
+      else if (ev.target.closest(".spiel-calc")) {
+        const after = opts.after && document.getElementById(opts.after);
+        if (after) after.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (ev.target.closest(".spiel-neu")) {
+        st.redo = true; save();
+        store.set("register:" + opts.key, "{}");
+        location.hash = "";
+        window.scrollTo(0, 0);
+        location.reload();
+      }
+    });
+
+    // Zeit wieder auffüllen, wenn der Lernblock nach „neu starten“ wieder geschafft ist
+    document.addEventListener("register-done", (ev) => {
+      if (ev.detail === (opts.nachfuellen || "check") && st.redo) {
+        st.left = MAX; st.redo = false; save();
+        startScreen(); hud(); draw();
+      }
+    });
+
+    window.addEventListener("resize", () => { resize(); draw(); });
+    // Der Reiter ist anfangs versteckt: Größe erst messen, wenn er sichtbar wird
+    new ResizeObserver(() => { resize(); draw(); }).observe(cv);
+
+    resize();
+    reset();
+    if (st.left <= 0) zeitUm(); else startScreen();
+    hud();
+    draw();
+  }
+
+  window.Spiel = Spiel;
+})();

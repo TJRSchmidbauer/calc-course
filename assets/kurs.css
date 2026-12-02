@@ -499,3 +499,27 @@ details.woerter td { text-align: start; }
 .reg-nr { margin-left: auto; align-self: center; flex: none; padding: 4px 10px; border-radius: 10px; background: var(--navy); color: var(--surface);
   font-size: 22px; font-weight: 800; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .reg-nr { display: none; } }
+
+/* Erklär-Animation (anim.js) */
+.anim { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface-2); margin: 10px 0 14px; }
+.anim-say { min-height: 3em; font-weight: 600; font-size: 1.05rem; line-height: 1.45; padding: 4px 4px 10px; color: var(--navy); }
+.anim-say.pop { animation: fb-pop .45s ease-out; }
+.anim-calc { pointer-events: none; }
+.anim-ctl { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.anim-dots { display: flex; gap: 6px; }
+.anim-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.anim-dots i.on { background: var(--accent); }
+.mc-input.anim-typing { outline: 2px solid var(--accent); }
+
+/* Belohnungs-Minispiel (spiel.js) */
+.spiel-top { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 700; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.spiel-zeit { color: var(--plus); }
+.spiel-feld { position: relative; border-radius: 12px; overflow: hidden; border: 2px solid var(--navy); }
+.spiel-feld canvas { display: block; width: 100%; aspect-ratio: 8 / 3; min-height: 200px; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.spiel-over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 12px;
+  background: rgba(22, 50, 79, .82); color: #fff; }
+.spiel-over[hidden] { display: none; }
+.spiel-over p { margin: 0; }
+.spiel-titel { font-size: 1.4rem; font-weight: 800; }
+.spiel-klein { font-size: .9rem; opacity: .9; max-width: 34em; margin-top: 8px !important; }
+@media print { .anim, .spiel { display: none; } }
