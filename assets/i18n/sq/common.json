@@ -294,5 +294,10 @@
  "Richtig ist": "E sakta është",
  "Richtig!": "E saktë!",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Përgjigju saktë pyetjes. Atëherë merr një jetë mbrapsht.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Mbaruan të gjitha jetët? Me një përgjigje të saktë merr një jetë mbrapsht – dy herë për raund."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Mbaruan të gjitha jetët? Me një përgjigje të saktë merr një jetë mbrapsht – dy herë për raund.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "Katër pyetje. E ke kuptuar? Atëherë të pret miniloja.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Minilojë <span class=\"chip\">5 min</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Ia dole! Ke <strong>5 minuta</strong> kohë loje. Pastaj vazhdon në Calc.",
+ "🎬 So geht es in Calc": "🎬 Kështu bëhet në Calc",
+ "Calc meldet einen Fehler.": "Calc njofton një gabim."
 }

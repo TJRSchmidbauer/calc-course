@@ -294,5 +294,10 @@
  "Richtig ist": "Tačno je",
  "Richtig!": "Tačno!",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Tačno odgovori na pitanje. Onda dobiješ jedan život nazad.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Svi životi potrošeni? S tačnim odgovorom vraćaš jedan život – dvaput po rundi."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Svi životi potrošeni? S tačnim odgovorom vraćaš jedan život – dvaput po rundi.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "Četiri pitanja. Jesi li razumio? Onda te čeka mini-igra.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Mini-igra <span class=\"chip\">5 min</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Uspio si! Imaš <strong>5 minuta</strong> za igru. Nakon toga nastavljaš u Calcu.",
+ "🎬 So geht es in Calc": "🎬 Ovako se to radi u Calcu",
+ "Calc meldet einen Fehler.": "Calc javlja grešku."
 }

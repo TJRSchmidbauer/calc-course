@@ -294,5 +294,10 @@
  "Richtig ist": "Đáp án đúng là",
  "Richtig!": "Đúng rồi!",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Trả lời đúng câu hỏi. Khi đó bạn được thêm lại một mạng.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Hết mạng rồi? Trả lời đúng là bạn lấy lại một mạng – hai lần mỗi ván."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Hết mạng rồi? Trả lời đúng là bạn lấy lại một mạng – hai lần mỗi ván.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "Bốn câu hỏi. Bạn đã hiểu chưa? Nếu rồi thì trò chơi nhỏ đang chờ.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Trò chơi nhỏ <span class=\"chip\">5 phút</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Xong rồi! Bạn có <strong>5 phút</strong> chơi. Sau đó tiếp tục trong Calc.",
+ "🎬 So geht es in Calc": "🎬 Trong Calc làm như thế này",
+ "Calc meldet einen Fehler.": "Calc báo lỗi."
 }

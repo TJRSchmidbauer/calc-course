@@ -294,5 +294,10 @@
  "Richtig ist": "جواب درست",
  "Richtig!": "درست است!",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "به سؤال درست جواب بده. آن‌وقت یک جان پس می‌گیری.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "همهٔ جان‌ها تمام شد؟ با یک جواب درست یک جان پس می‌گیری – دو بار در هر دور."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "همهٔ جان‌ها تمام شد؟ با یک جواب درست یک جان پس می‌گیری – دو بار در هر دور.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "چهار سؤال. فهمیدی؟ پس بازی کوچک منتظر توست.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> بازی کوچک <span class=\"chip\">5 دقیقه</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "آفرین! <strong>5 دقیقه</strong> وقت بازی داری. بعد در Calc ادامه می‌دهی.",
+ "🎬 So geht es in Calc": "🎬 در Calc این‌طور انجام می‌شود",
+ "Calc meldet einen Fehler.": "Calc یک خطا گزارش می‌دهد."
 }

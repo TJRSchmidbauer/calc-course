@@ -294,5 +294,10 @@
  "Richtig ist": "La bonne réponse est",
  "Richtig!": "Juste !",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Réponds correctement à la question. Tu récupères alors une vie.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Plus de vies ? Avec une bonne réponse, tu récupères une vie – deux fois par partie."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Plus de vies ? Avec une bonne réponse, tu récupères une vie – deux fois par partie.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "Quatre questions. Tu as compris ? Alors le mini-jeu t'attend.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Mini-jeu <span class=\"chip\">5 min</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Bravo ! Tu as <strong>5 minutes</strong> de jeu. Ensuite, tu continues dans Calc.",
+ "🎬 So geht es in Calc": "🎬 Voici comment faire dans Calc",
+ "Calc meldet einen Fehler.": "Calc signale une erreur."
 }

@@ -294,5 +294,10 @@
  "Richtig ist": "Prawidłowo jest",
  "Richtig!": "Dobrze!",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Odpowiedz poprawnie na pytanie. Wtedy odzyskasz jedno życie.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Wszystkie życia stracone? Poprawną odpowiedzią odzyskasz jedno życie – dwa razy na rundę."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Wszystkie życia stracone? Poprawną odpowiedzią odzyskasz jedno życie – dwa razy na rundę.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "Cztery pytania. Rozumiesz? To czeka na ciebie minigra.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Minigra <span class=\"chip\">5 min</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Udało się! Masz <strong>5 minut</strong> na grę. Potem pracujesz dalej w Calc.",
+ "🎬 So geht es in Calc": "🎬 Tak to działa w Calc",
+ "Calc meldet einen Fehler.": "Calc zgłasza błąd."
 }

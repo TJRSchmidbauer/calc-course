@@ -294,5 +294,10 @@
  "Richtig ist": "The right answer is",
  "Richtig!": "Correct!",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Answer the question correctly. Then you get a life back.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "No lives left? With a correct answer you get a life back – twice per round."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "No lives left? With a correct answer you get a life back – twice per round.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "Four questions. Did you understand it? Then the mini game is waiting.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Mini game <span class=\"chip\">5 min</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Well done! You have <strong>5 minutes</strong> of playing time. After that, you continue in Calc.",
+ "🎬 So geht es in Calc": "🎬 This is how it works in Calc",
+ "Calc meldet einen Fehler.": "Calc reports an error."
 }

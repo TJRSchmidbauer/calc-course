@@ -294,5 +294,10 @@
  "Richtig ist": "الصحيح هو",
  "Richtig!": "صحيح!",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "أجب عن السؤال إجابة صحيحة. عندها تستعيد روحًا واحدة.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "انتهت كل الأرواح؟ بإجابة صحيحة تستعيد روحًا واحدة – مرتين في كل جولة."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "انتهت كل الأرواح؟ بإجابة صحيحة تستعيد روحًا واحدة – مرتين في كل جولة.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "أربعة أسئلة. هل فهمت؟ إذن تنتظرك اللعبة الصغيرة.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> لعبة صغيرة <span class=\"chip\">5 د</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "أحسنت! لديك <strong>5 دقائق</strong> للّعب. بعدها تتابع العمل في Calc.",
+ "🎬 So geht es in Calc": "🎬 هكذا يتم ذلك في Calc",
+ "Calc meldet einen Fehler.": "Calc يُبلغ عن خطأ."
 }

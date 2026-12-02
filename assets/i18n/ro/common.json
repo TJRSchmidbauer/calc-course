@@ -294,5 +294,10 @@
  "Richtig ist": "Corect este",
  "Richtig!": "Corect!",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Răspunde corect la întrebare. Atunci primești o viață înapoi.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Nu mai ai vieți? Cu un răspuns corect îți iei o viață înapoi – de două ori pe rundă."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Nu mai ai vieți? Cu un răspuns corect îți iei o viață înapoi – de două ori pe rundă.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "Patru întrebări. Ai înțeles? Atunci te așteaptă mini-jocul.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Mini-joc <span class=\"chip\">5 min</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Gata! Ai <strong>5 minute</strong> de joc. După aceea continui în Calc.",
+ "🎬 So geht es in Calc": "🎬 Așa se face în Calc",
+ "Calc meldet einen Fehler.": "Calc semnalează o eroare."
 }

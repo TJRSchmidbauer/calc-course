@@ -294,5 +294,10 @@
  "Richtig ist": "Правильно",
  "Richtig!": "Верно!",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Ответь на вопрос правильно. Тогда получишь одну жизнь обратно.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Все жизни потеряны? Правильным ответом вернёшь себе жизнь – два раза за раунд."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Все жизни потеряны? Правильным ответом вернёшь себе жизнь – два раза за раунд.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "Четыре вопроса. Ты всё понял? Тогда тебя ждёт мини-игра.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Мини-игра <span class=\"chip\">5 мин</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Готово! У тебя <strong>5 минут</strong> на игру. Потом продолжаешь в Calc.",
+ "🎬 So geht es in Calc": "🎬 Вот как это работает в Calc",
+ "Calc meldet einen Fehler.": "Calc сообщает об ошибке."
 }

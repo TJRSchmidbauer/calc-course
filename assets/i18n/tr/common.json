@@ -294,5 +294,10 @@
  "Richtig ist": "Doğrusu",
  "Richtig!": "Doğru!",
  "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Soruyu doğru cevapla. O zaman bir can geri alırsın.",
- "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Bütün canlar bitti mi? Doğru bir cevapla bir can geri alırsın – her turda iki kez."
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Bütün canlar bitti mi? Doğru bir cevapla bir can geri alırsın – her turda iki kez.",
+ "Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.": "Dört soru. Anladın mı? O zaman mini oyun seni bekliyor.",
+ "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Mini oyun <span class=\"chip\">5 dk</span>",
+ "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Başardın! <strong>5 dakika</strong> oyun süren var. Sonra Calc'ta devam ediyorsun.",
+ "🎬 So geht es in Calc": "🎬 Calc'ta böyle yapılır",
+ "Calc meldet einen Fehler.": "Calc bir hata bildiriyor."
 }
