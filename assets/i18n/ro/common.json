@@ -286,5 +286,13 @@
  "Spiel": "Joc",
  "Leben": "Vieți",
  "Dein Bestwert": "Cel mai bun scor al tău",
- "Alle Leben weg!": "Nu mai ai nicio viață!"
+ "Alle Leben weg!": "Nu mai ai nicio viață!",
+ "Rettung": "Salvare",
+ "Nein danke": "Nu, mulțumesc",
+ "Weiter spielen": "Joacă mai departe",
+ "Leider falsch.": "Din păcate, greșit.",
+ "Richtig ist": "Corect este",
+ "Richtig!": "Corect!",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Răspunde corect la întrebare. Atunci primești o viață înapoi.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Nu mai ai vieți? Cu un răspuns corect îți iei o viață înapoi – de două ori pe rundă."
 }

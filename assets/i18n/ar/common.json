@@ -286,5 +286,13 @@
  "Spiel": "اللعبة",
  "Leben": "الأرواح",
  "Dein Bestwert": "أفضل نتيجة لك",
- "Alle Leben weg!": "انتهت كل الأرواح!"
+ "Alle Leben weg!": "انتهت كل الأرواح!",
+ "Rettung": "إنقاذ",
+ "Nein danke": "لا، شكرًا",
+ "Weiter spielen": "تابع اللعب",
+ "Leider falsch.": "للأسف خطأ.",
+ "Richtig ist": "الصحيح هو",
+ "Richtig!": "صحيح!",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "أجب عن السؤال إجابة صحيحة. عندها تستعيد روحًا واحدة.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "انتهت كل الأرواح؟ بإجابة صحيحة تستعيد روحًا واحدة – مرتين في كل جولة."
 }

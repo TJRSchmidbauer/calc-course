@@ -286,5 +286,13 @@
  "Spiel": "Игра",
  "Leben": "Жизни",
  "Dein Bestwert": "Твой лучший результат",
- "Alle Leben weg!": "Все жизни потеряны!"
+ "Alle Leben weg!": "Все жизни потеряны!",
+ "Rettung": "Спасение",
+ "Nein danke": "Нет, спасибо",
+ "Weiter spielen": "Играть дальше",
+ "Leider falsch.": "К сожалению, неверно.",
+ "Richtig ist": "Правильно",
+ "Richtig!": "Верно!",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Ответь на вопрос правильно. Тогда получишь одну жизнь обратно.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Все жизни потеряны? Правильным ответом вернёшь себе жизнь – два раза за раунд."
 }

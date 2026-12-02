@@ -286,5 +286,13 @@
  "Spiel": "بازی",
  "Leben": "جان‌ها",
  "Dein Bestwert": "بهترین امتیاز تو",
- "Alle Leben weg!": "همهٔ جان‌ها تمام شد!"
+ "Alle Leben weg!": "همهٔ جان‌ها تمام شد!",
+ "Rettung": "نجات",
+ "Nein danke": "نه، ممنون",
+ "Weiter spielen": "ادامهٔ بازی",
+ "Leider falsch.": "متأسفانه غلط است.",
+ "Richtig ist": "جواب درست",
+ "Richtig!": "درست است!",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "به سؤال درست جواب بده. آن‌وقت یک جان پس می‌گیری.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "همهٔ جان‌ها تمام شد؟ با یک جواب درست یک جان پس می‌گیری – دو بار در هر دور."
 }

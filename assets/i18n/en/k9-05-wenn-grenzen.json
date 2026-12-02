@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "Click C4: B1 became B2 – and there is no limit in B2. Set the anchor: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Bonus:</strong> Click B1 and type <code>70%</code>. What happens?",
  "Grenzen": "Limits",
- "Akku-Check": "Battery check"
+ "Akku-Check": "Battery check",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "At the cinema, C4 contains <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. B4 contains 14. What is the result?",
+ "6 € aus $B$1": "6 € from $B$1",
+ "9 € aus $B$2": "9 € from $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 is not less than 14. So you get the Sonst part: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "Which check fits “at most 100”?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "“At most 100” means: 100 is still allowed. So <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "C3 contains <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. You drag it to C4. What is in C4 then?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 moves along to B4. $B$1 stays fixed.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "All formulas calculate with <code>$E$2</code>. You change the limit in E2 from 15 to 16. What else do you have to do?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Nothing. All results change immediately.",
+ "Jede Formel neu schreiben.": "Rewrite every formula.",
+ "Die Formeln noch einmal nach unten ziehen.": "Drag the formulas down again.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "The formulas take the limit from E2. If E2 changes, Calc recalculates everything."
 }

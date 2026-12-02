@@ -286,5 +286,13 @@
  "Spiel": "Trò chơi",
  "Leben": "Mạng",
  "Dein Bestwert": "Điểm cao nhất của bạn",
- "Alle Leben weg!": "Hết mạng rồi!"
+ "Alle Leben weg!": "Hết mạng rồi!",
+ "Rettung": "Cứu",
+ "Nein danke": "Không, cảm ơn",
+ "Weiter spielen": "Chơi tiếp",
+ "Leider falsch.": "Tiếc quá, sai rồi.",
+ "Richtig ist": "Đáp án đúng là",
+ "Richtig!": "Đúng rồi!",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Trả lời đúng câu hỏi. Khi đó bạn được thêm lại một mạng.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Hết mạng rồi? Trả lời đúng là bạn lấy lại một mạng – hai lần mỗi ván."
 }

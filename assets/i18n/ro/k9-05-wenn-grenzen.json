@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "Dă clic pe C4: B1 a devenit B2 – iar în B2 nu e nicio limită. Pune ancora: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Bonus:</strong> Dă clic pe B1 și scrie <code>70%</code>. Ce se întâmplă?",
  "Grenzen": "Limite",
- "Akku-Check": "Verificarea bateriei"
+ "Akku-Check": "Verificarea bateriei",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "La cinema, în C4 este <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. În B4 este 14. Ce rezultă?",
+ "6 € aus $B$1": "6 € din $B$1",
+ "9 € aus $B$2": "9 € din $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 nu e mai mic decât 14. De aceea vine partea Sonst: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "Ce verificare se potrivește cu „cel mult 100”?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "„Cel mult 100” înseamnă: 100 e încă permis. De aceea <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "În C3 este <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. O tragi în C4. Ce este atunci în C4?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 se mută odată cu ea la B4. $B$1 rămâne fix.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "Toate formulele calculează cu <code>$E$2</code>. Schimbi limita din E2 de la 15 la 16. Ce mai trebuie să faci?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Nimic. Toate rezultatele se schimbă imediat.",
+ "Jede Formel neu schreiben.": "Să rescrii fiecare formulă.",
+ "Die Formeln noch einmal nach unten ziehen.": "Să tragi din nou formulele în jos.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "Formulele iau limita din E2. Dacă E2 se schimbă, Calc recalculează totul."
 }

@@ -286,5 +286,13 @@
  "Spiel": "Гра",
  "Leben": "Життя",
  "Dein Bestwert": "Твій найкращий результат",
- "Alle Leben weg!": "Життя закінчилися!"
+ "Alle Leben weg!": "Життя закінчилися!",
+ "Rettung": "Порятунок",
+ "Nein danke": "Ні, дякую",
+ "Weiter spielen": "Грати далі",
+ "Leider falsch.": "На жаль, неправильно.",
+ "Richtig ist": "Правильно",
+ "Richtig!": "Правильно!",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Дай правильну відповідь. Тоді отримаєш одне життя назад.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Життя закінчилися? Правильною відповіддю повернеш собі одне життя – двічі за раунд."
 }

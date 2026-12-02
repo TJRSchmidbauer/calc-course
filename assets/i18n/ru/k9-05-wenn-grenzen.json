@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "Щёлкни по C4: B1 стала B2 – а в B2 нет границы. Поставь якорь: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Бонус:</strong> Щёлкни по B1 и введи <code>70%</code>. Что произойдёт?",
  "Grenzen": "Границы",
- "Akku-Check": "Проверка батареи"
+ "Akku-Check": "Проверка батареи",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "В кинотеатре в C4 стоит <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. В B4 стоит 14. Что получится?",
+ "6 € aus $B$1": "6 € из $B$1",
+ "9 € aus $B$2": "9 € из $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 не меньше 14. Поэтому получается часть Sonst: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "Какая проверка подходит к «не больше 100»?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "«Не больше 100» значит: 100 ещё можно. Поэтому <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "В C3 стоит <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. Ты тянешь её в C4. Что тогда стоит в C4?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 сдвигается к B4. $B$1 остаётся на месте.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "Все формулы считают с <code>$E$2</code>. Ты меняешь границу в E2 с 15 на 16. Что ещё нужно сделать?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Ничего. Все результаты сразу меняются.",
+ "Jede Formel neu schreiben.": "Переписать каждую формулу.",
+ "Die Formeln noch einmal nach unten ziehen.": "Ещё раз протянуть формулы вниз.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "Формулы берут границу из E2. Если E2 меняется, Calc всё пересчитывает."
 }

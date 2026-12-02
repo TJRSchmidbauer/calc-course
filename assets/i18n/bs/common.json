@@ -286,5 +286,13 @@
  "Spiel": "Igra",
  "Leben": "Životi",
  "Dein Bestwert": "Tvoj najbolji rezultat",
- "Alle Leben weg!": "Svi životi su potrošeni!"
+ "Alle Leben weg!": "Svi životi su potrošeni!",
+ "Rettung": "Spas",
+ "Nein danke": "Ne, hvala",
+ "Weiter spielen": "Igraj dalje",
+ "Leider falsch.": "Nažalost, netačno.",
+ "Richtig ist": "Tačno je",
+ "Richtig!": "Tačno!",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Tačno odgovori na pitanje. Onda dobiješ jedan život nazad.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Svi životi potrošeni? S tačnim odgovorom vraćaš jedan život – dvaput po rundi."
 }

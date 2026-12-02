@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "Bấm vào C4: B1 đã thành B2 – mà trong B2 không có mốc. Hãy đặt neo: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Thưởng:</strong> Bấm vào B1 và gõ <code>70%</code>. Điều gì xảy ra?",
  "Grenzen": "Mốc",
- "Akku-Check": "Kiểm tra pin"
+ "Akku-Check": "Kiểm tra pin",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "Ở rạp chiếu phim, trong C4 là <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. Trong B4 là 14. Kết quả là gì?",
+ "6 € aus $B$1": "6 € từ $B$1",
+ "9 € aus $B$2": "9 € từ $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 không nhỏ hơn 14. Vì vậy ra phần Sonst: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "Phép kiểm tra nào hợp với „nhiều nhất 100“?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "„Nhiều nhất 100“ nghĩa là: 100 vẫn được phép. Vì vậy dùng <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "Trong C3 là <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. Bạn kéo nó xuống C4. Khi đó trong C4 là gì?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 dịch theo thành B4. $B$1 giữ cố định.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "Mọi công thức đều tính với <code>$E$2</code>. Bạn đổi mốc trong E2 từ 15 thành 16. Bạn còn phải làm gì nữa?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Không gì cả. Mọi kết quả đổi ngay lập tức.",
+ "Jede Formel neu schreiben.": "Viết lại từng công thức.",
+ "Die Formeln noch einmal nach unten ziehen.": "Kéo các công thức xuống lần nữa.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "Các công thức lấy mốc từ E2. Khi E2 đổi, Calc tính lại tất cả."
 }

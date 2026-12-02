@@ -286,5 +286,13 @@
  "Spiel": "Gra",
  "Leben": "Życia",
  "Dein Bestwert": "Twój najlepszy wynik",
- "Alle Leben weg!": "Wszystkie życia stracone!"
+ "Alle Leben weg!": "Wszystkie życia stracone!",
+ "Rettung": "Ratunek",
+ "Nein danke": "Nie, dziękuję",
+ "Weiter spielen": "Graj dalej",
+ "Leider falsch.": "Niestety źle.",
+ "Richtig ist": "Prawidłowo jest",
+ "Richtig!": "Dobrze!",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Odpowiedz poprawnie na pytanie. Wtedy odzyskasz jedno życie.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Wszystkie życia stracone? Poprawną odpowiedzią odzyskasz jedno życie – dwa razy na rundę."
 }

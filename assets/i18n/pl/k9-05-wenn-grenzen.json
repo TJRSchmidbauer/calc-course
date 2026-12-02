@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "Kliknij C4: B1 zmieniło się w B2 – a w B2 nie ma progu. Wstaw kotwicę: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Bonus:</strong> Kliknij B1 i wpisz <code>70%</code>. Co się dzieje?",
  "Grenzen": "Progi",
- "Akku-Check": "Sprawdzanie baterii"
+ "Akku-Check": "Sprawdzanie baterii",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "W kinie w C4 jest <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. W B4 jest 14. Jaki będzie wynik?",
+ "6 € aus $B$1": "6 € z $B$1",
+ "9 € aus $B$2": "9 € z $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 nie jest mniejsze niż 14. Dlatego wychodzi część Sonst: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "Które sprawdzenie pasuje do „najwyżej 100”?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "„Najwyżej 100” znaczy: 100 jest jeszcze dozwolone. Dlatego <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "W C3 jest <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. Przeciągasz ją do C4. Co jest wtedy w C4?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 przesuwa się do B4. $B$1 zostaje na miejscu.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "Wszystkie formuły liczą z <code>$E$2</code>. Zmieniasz próg w E2 z 15 na 16. Co jeszcze musisz zrobić?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Nic. Wszystkie wyniki zmieniają się od razu.",
+ "Jede Formel neu schreiben.": "Napisać każdą formułę od nowa.",
+ "Die Formeln noch einmal nach unten ziehen.": "Jeszcze raz przeciągnąć formuły w dół.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "Formuły biorą próg z E2. Gdy E2 się zmienia, Calc wszystko przelicza."
 }

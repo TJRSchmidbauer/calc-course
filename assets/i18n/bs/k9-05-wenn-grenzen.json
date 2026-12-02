@@ -102,5 +102,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "Klikni na C4: od B1 je postalo B2 – a u B2 nema granice. Stavi sidro: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Bonus:</strong> Klikni na B1 i upiši <code>70%</code>. Šta se desi?",
  "Grenzen": "Granice",
- "Akku-Check": "Provjera baterije"
+ "Akku-Check": "Provjera baterije",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "U kinu u C4 stoji <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. U B4 stoji 14. Šta izađe?",
+ "6 € aus $B$1": "6 € iz $B$1",
+ "9 € aus $B$2": "9 € iz $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 nije manje od 14. Zato dolazi dio Sonst: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "Koja provjera odgovara za „najviše 100“?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "„Najviše 100“ znači: 100 je još dozvoljeno. Zato <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "U C3 stoji <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. Povučeš je do C4. Šta onda stoji u C4?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 se pomjeri na B4. $B$1 ostaje fiksno.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "Sve formule računaju sa <code>$E$2</code>. Mijenjaš granicu u E2 sa 15 na 16. Šta još moraš uraditi?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Ništa. Svi rezultati se odmah mijenjaju.",
+ "Jede Formel neu schreiben.": "Ponovo napisati svaku formulu.",
+ "Die Formeln noch einmal nach unten ziehen.": "Još jednom povući formule nadolje.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "Formule uzimaju granicu iz E2. Kad se E2 promijeni, Calc sve ponovo izračuna."
 }

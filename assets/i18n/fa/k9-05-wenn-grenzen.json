@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "روی C4 کلیک کن: B1 شد B2 – و در B2 مرزی نیست. لنگر بگذار: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>جایزه:</strong> روی B1 کلیک کن و <code>70%</code> را بنویس. چه می‌شود؟",
  "Grenzen": "مرزها",
- "Akku-Check": "بررسی باتری"
+ "Akku-Check": "بررسی باتری",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "در سینما در C4 فرمول <code>=WENN(B4&lt;14;$B$1;$B$2)</code> است. در B4 عدد 14 است. نتیجه چه می‌شود؟",
+ "6 € aus $B$1": "6 € از $B$1",
+ "9 € aus $B$2": "9 € از $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 کوچک‌تر از 14 نیست. برای همین بخش Sonst می‌آید: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "کدام بررسی با «حداکثر 100» جور است؟",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "«حداکثر 100» یعنی: 100 هنوز مجاز است. برای همین <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "در C3 فرمول <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code> است. آن را تا C4 می‌کشی. آن‌وقت در C4 چه هست؟",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 همراه آن به B4 می‌رود. $B$1 ثابت می‌ماند.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "همهٔ فرمول‌ها با <code>$E$2</code> حساب می‌کنند. مرز را در E2 از 15 به 16 تغییر می‌دهی. دیگر چه کار باید بکنی؟",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "هیچ کاری. همهٔ نتیجه‌ها فوراً تغییر می‌کنند.",
+ "Jede Formel neu schreiben.": "هر فرمول را از نو نوشتن.",
+ "Die Formeln noch einmal nach unten ziehen.": "فرمول‌ها را دوباره به پایین کشیدن.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "فرمول‌ها مرز را از E2 می‌گیرند. اگر E2 تغییر کند، Calc همه چیز را دوباره حساب می‌کند."
 }

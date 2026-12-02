@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "انقر على C4: صارت B1 هي B2 – ولا يوجد حدّ في B2. ضع المرساة: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>إضافة:</strong> انقر على B1 واكتب <code>70%</code>. ماذا يحدث؟",
  "Grenzen": "الحدود",
- "Akku-Check": "فحص البطارية"
+ "Akku-Check": "فحص البطارية",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "في السينما توجد في C4 الصيغة <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. وفي B4 الرقم 14. ما النتيجة؟",
+ "6 € aus $B$1": "6 € من $B$1",
+ "9 € aus $B$2": "9 € من $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 ليست أصغر من 14. لذلك يأتي جزء Sonst: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "أي فحص يناسب «100 على الأكثر»؟",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "«100 على الأكثر» يعني: 100 ما زالت مسموحة. لذلك <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "في C3 توجد <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. تسحبها إلى C4. ماذا يوجد عندها في C4؟",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 تنتقل معها إلى B4. و$B$1 تبقى ثابتة.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "كل الصيغ تحسب باستخدام <code>$E$2</code>. تغيّر الحدّ في E2 من 15 إلى 16. ماذا يجب أن تفعل أيضًا؟",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "لا شيء. كل النتائج تتغيّر فورًا.",
+ "Jede Formel neu schreiben.": "إعادة كتابة كل صيغة.",
+ "Die Formeln noch einmal nach unten ziehen.": "سحب الصيغ إلى الأسفل مرة أخرى.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "الصيغ تأخذ الحدّ من E2. إذا تغيّرت E2 يعيد Calc حساب كل شيء."
 }

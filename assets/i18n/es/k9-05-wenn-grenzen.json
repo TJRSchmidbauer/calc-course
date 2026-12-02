@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "Haz clic en C4: B1 se ha convertido en B2, y en B2 no hay ningún límite. Pon el ancla: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Extra:</strong> haz clic en B1 y escribe <code>70%</code>. ¿Qué pasa?",
  "Grenzen": "Límites",
- "Akku-Check": "Control de batería"
+ "Akku-Check": "Control de batería",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "En el cine, C4 contiene <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. B4 contiene 14. ¿Qué sale?",
+ "6 € aus $B$1": "6 € de $B$1",
+ "9 € aus $B$2": "9 € de $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 no es menor que 14. Por eso sale la parte Sonst: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "¿Qué comprobación corresponde a «como máximo 100»?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "«Como máximo 100» significa: 100 todavía está permitido. Por eso <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "C3 contiene <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. La arrastras a C4. ¿Qué hay entonces en C4?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 se mueve con ella a B4. $B$1 se queda fijo.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "Todas las fórmulas calculan con <code>$E$2</code>. Cambias el límite en E2 de 15 a 16. ¿Qué más tienes que hacer?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Nada. Todos los resultados cambian enseguida.",
+ "Jede Formel neu schreiben.": "Volver a escribir cada fórmula.",
+ "Die Formeln noch einmal nach unten ziehen.": "Arrastrar otra vez las fórmulas hacia abajo.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "Las fórmulas toman el límite de E2. Si E2 cambia, Calc lo recalcula todo."
 }

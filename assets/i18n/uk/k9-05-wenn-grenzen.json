@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "Клацни на C4: B1 стало B2 – а в B2 немає межі. Постав якір: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Бонус:</strong> Клацни на B1 і введи <code>70%</code>. Що станеться?",
  "Grenzen": "Межі",
- "Akku-Check": "Перевірка батареї"
+ "Akku-Check": "Перевірка батареї",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "У кінотеатрі в C4 стоїть <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. У B4 стоїть 14. Що вийде?",
+ "6 € aus $B$1": "6 € з $B$1",
+ "9 € aus $B$2": "9 € з $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 не менше за 14. Тому виходить частина Sonst: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "Яка перевірка підходить до «щонайбільше 100»?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "«Щонайбільше 100» означає: 100 ще можна. Тому <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "У C3 стоїть <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. Ти тягнеш її до C4. Що тоді стоїть у C4?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 переміщується до B4. $B$1 залишається на місці.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "Усі формули рахують з <code>$E$2</code>. Ти змінюєш межу в E2 з 15 на 16. Що ще треба зробити?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Нічого. Усі результати змінюються одразу.",
+ "Jede Formel neu schreiben.": "Переписати кожну формулу.",
+ "Die Formeln noch einmal nach unten ziehen.": "Ще раз протягнути формули вниз.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "Формули беруть межу з E2. Якщо E2 змінюється, Calc усе перераховує."
 }

@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "Clique sur C4 : B1 est devenu B2 – et il n'y a pas de limite dans B2. Mets l'ancre : <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Bonus :</strong> clique sur B1 et tape <code>70%</code>. Que se passe-t-il ?",
  "Grenzen": "Limites",
- "Akku-Check": "Contrôle de batterie"
+ "Akku-Check": "Contrôle de batterie",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "Au cinéma, C4 contient <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. B4 contient 14. Quel est le résultat ?",
+ "6 € aus $B$1": "6 € de $B$1",
+ "9 € aus $B$2": "9 € de $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 n'est pas plus petit que 14. Donc on obtient la partie Sonst : $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "Quel contrôle correspond à « au maximum 100 » ?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "« Au maximum 100 » signifie : 100 est encore permis. Donc <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "C3 contient <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. Tu la tires vers C4. Qu'y a-t-il alors dans C4 ?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 se déplace avec elle vers B4. $B$1 reste fixe.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "Toutes les formules calculent avec <code>$E$2</code>. Tu changes la limite dans E2 de 15 à 16. Que dois-tu encore faire ?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Rien. Tous les résultats changent tout de suite.",
+ "Jede Formel neu schreiben.": "Réécrire chaque formule.",
+ "Die Formeln noch einmal nach unten ziehen.": "Tirer encore une fois les formules vers le bas.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "Les formules prennent la limite dans E2. Si E2 change, Calc recalcule tout."
 }

@@ -286,5 +286,13 @@
  "Spiel": "Juego",
  "Leben": "Vidas",
  "Dein Bestwert": "Tu mejor puntuación",
- "Alle Leben weg!": "¡Te has quedado sin vidas!"
+ "Alle Leben weg!": "¡Te has quedado sin vidas!",
+ "Rettung": "Rescate",
+ "Nein danke": "No, gracias",
+ "Weiter spielen": "Seguir jugando",
+ "Leider falsch.": "Lo siento, incorrecto.",
+ "Richtig ist": "Lo correcto es",
+ "Richtig!": "¡Correcto!",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Responde bien a la pregunta. Así recuperas una vida.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "¿Sin vidas? Con una respuesta correcta recuperas una vida, dos veces por ronda."
 }

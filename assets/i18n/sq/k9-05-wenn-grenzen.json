@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "Kliko C4: B1 u bë B2 – dhe në B2 nuk ka kufi. Vendos spirancën: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Bonus:</strong> Kliko B1 dhe shkruaj <code>70%</code>. Çfarë ndodh?",
  "Grenzen": "Kufijtë",
- "Akku-Check": "Kontrolli i baterisë"
+ "Akku-Check": "Kontrolli i baterisë",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "Në kinema, në C4 është <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. Në B4 është 14. Çfarë del?",
+ "6 € aus $B$1": "6 € nga $B$1",
+ "9 € aus $B$2": "9 € nga $B$2",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14 nuk është më i vogël se 14. Prandaj vjen pjesa Sonst: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "Cili kontroll i përshtatet „më së shumti 100”?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "„Më së shumti 100” do të thotë: 100 lejohet ende. Prandaj <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "Në C3 është <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. E tërheq te C4. Çfarë është atëherë në C4?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3 zhvendoset bashkë te B4. $B$1 mbetet i fiksuar.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "Të gjitha formulat llogaritin me <code>$E$2</code>. E ndryshon kufirin në E2 nga 15 në 16. Çfarë duhet të bësh më?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Asgjë. Të gjitha rezultatet ndryshojnë menjëherë.",
+ "Jede Formel neu schreiben.": "Ta rishkruash çdo formulë.",
+ "Die Formeln noch einmal nach unten ziehen.": "T'i tërheqësh formulat sërish poshtë.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "Formulat e marrin kufirin nga E2. Kur ndryshon E2, Calc i rillogarit të gjitha."
 }

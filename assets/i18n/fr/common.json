@@ -286,5 +286,13 @@
  "Spiel": "Jeu",
  "Leben": "Vies",
  "Dein Bestwert": "Ton meilleur score",
- "Alle Leben weg!": "Plus de vies !"
+ "Alle Leben weg!": "Plus de vies !",
+ "Rettung": "Sauvetage",
+ "Nein danke": "Non merci",
+ "Weiter spielen": "Continuer à jouer",
+ "Leider falsch.": "Dommage, c'est faux.",
+ "Richtig ist": "La bonne réponse est",
+ "Richtig!": "Juste !",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Réponds correctement à la question. Tu récupères alors une vie.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Plus de vies ? Avec une bonne réponse, tu récupères une vie – deux fois par partie."
 }

@@ -286,5 +286,13 @@
  "Spiel": "Oyun",
  "Leben": "Can",
  "Dein Bestwert": "En iyi skorun",
- "Alle Leben weg!": "Bütün canlar bitti!"
+ "Alle Leben weg!": "Bütün canlar bitti!",
+ "Rettung": "Kurtarma",
+ "Nein danke": "Hayır, teşekkürler",
+ "Weiter spielen": "Oynamaya devam et",
+ "Leider falsch.": "Maalesef yanlış.",
+ "Richtig ist": "Doğrusu",
+ "Richtig!": "Doğru!",
+ "Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.": "Soruyu doğru cevapla. O zaman bir can geri alırsın.",
+ "Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.": "Bütün canlar bitti mi? Doğru bir cevapla bir can geri alırsın – her turda iki kez."
 }

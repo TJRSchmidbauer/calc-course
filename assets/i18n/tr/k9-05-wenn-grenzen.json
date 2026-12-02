@@ -103,5 +103,18 @@
  "Klick C4 an: Aus B1 wurde B2 – und in B2 steht keine Grenze. Setz den Anker: $B$1": "C4'e tıkla: B1, B2 olmuş – ve B2'de sınır yok. Çapayı koy: <code>$B$1</code>",
  "Bonus: Klick B1 an und tippe 70%. Was passiert?": "<strong>Bonus:</strong> B1'e tıkla ve <code>70%</code> yaz. Ne olur?",
  "Grenzen": "Sınırlar",
- "Akku-Check": "Pil kontrolü"
+ "Akku-Check": "Pil kontrolü",
+ "Im Kino steht in C4 =WENN(B4<14;$B$1;$B$2). In B4 steht 14. Was kommt heraus?": "Sinemada C4'te <code>=WENN(B4&lt;14;$B$1;$B$2)</code> var. B4'te 14 var. Sonuç ne olur?",
+ "6 € aus $B$1": "$B$1'den 6 €",
+ "9 € aus $B$2": "$B$2'den 9 €",
+ "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2.": "14, 14'ten küçük değildir. Bu yüzden Sonst kısmı gelir: $B$2.",
+ "Welche Prüfung passt zu „höchstens 100“?": "„En fazla 100“ için hangi kontrol uygun?",
+ "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=.": "„En fazla 100“ demek: 100 hâlâ izinli. Bu yüzden <code>&lt;=</code>.",
+ "In C3 steht =WENN(B3<$B$1;\"laden!\";\"ok\"). Du ziehst sie nach C4. Was steht dann in C4?": "C3'te <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code> var. Onu C4'e sürüklüyorsun. O zaman C4'te ne olur?",
+ "B3 wandert mit zu B4. $B$1 bleibt fest.": "B3, B4'e kayar. $B$1 sabit kalır.",
+ "Alle Formeln rechnen mit $E$2. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?": "Bütün formüller <code>$E$2</code> ile hesaplıyor. E2'deki sınırı 15'ten 16'ya değiştiriyorsun. Başka ne yapman gerekir?",
+ "Nichts. Alle Ergebnisse ändern sich sofort.": "Hiçbir şey. Bütün sonuçlar hemen değişir.",
+ "Jede Formel neu schreiben.": "Her formülü yeniden yazmak.",
+ "Die Formeln noch einmal nach unten ziehen.": "Formülleri bir kez daha aşağı sürüklemek.",
+ "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu.": "Formüller sınırı E2'den alır. E2 değişirse Calc her şeyi yeniden hesaplar."
 }
