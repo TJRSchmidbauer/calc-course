@@ -524,3 +524,11 @@ details.woerter td { text-align: start; }
 .spiel-klein { font-size: .9rem; opacity: .9; max-width: 34em; margin-top: 8px !important; }
 @media print { .anim, .spiel { display: none; } }
 .spiel-leben { color: #c62828; letter-spacing: 2px; }
+/* Rettungsfrage: das Feld wächst mit dem Text, das Spiel bleibt dahinter stehen */
+.spiel-feld.frage canvas { position: absolute; inset: 0; height: 100%; min-height: 0; aspect-ratio: auto; }
+.spiel-feld.frage .spiel-over { position: relative; min-height: 300px; padding: 16px 12px; background: rgba(22, 50, 79, .94); }
+.spiel-frage { font-weight: 700; font-size: 1.05rem; max-width: 36em; margin-top: 6px !important; }
+.spiel-frage code, .spiel-over code { background: rgba(255,255,255,.15); color: #fff; padding: 0 4px; border-radius: 4px; }
+.spiel-antworten { display: flex; flex-direction: column; gap: 6px; width: min(100%, 30em); margin: 4px 0; }
+.spiel-antwort { background: #fff; color: var(--navy); text-align: left; }
+.spiel-over .spiel-antwort code { background: #e8eef6; color: var(--navy); }

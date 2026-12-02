@@ -3,6 +3,8 @@
    Ohne Ton. Pro Lektion höchstens opts.minuten Spielzeit (gezählt wird nur, während eine Runde läuft).
    Ist die Zeit um, gibt es neue Zeit nur, wenn man den Lernblock noch einmal durcharbeitet:
    „Lernblock neu starten“ setzt das Register zurück; ist der Kurz-Check wieder geschafft, ist die Zeit wieder voll.
+   Rettung: Sind alle Leben weg, darf man sich bis zu zweimal pro Runde mit einer Frage aus opts.fragen
+   (Format wie beim Kurz-Check: {q, options, right, why}) ein Leben zurückholen. Falsch = Runde vorbei.
    Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
 (function () {
   "use strict";
@@ -10,7 +12,8 @@
 
   /**
    * el: leeres div im letzten Reiter
-   * opts: { key: "k9-05" (wie beim Register), minuten: 5, nachfuellen: "check" (Register-Schritt, der die Zeit wieder auffüllt), after: "ueben" }
+   * opts: { key: "k9-05" (wie beim Register), minuten: 5, nachfuellen: "check" (Register-Schritt, der die Zeit wieder auffüllt), after: "ueben",
+   *         fragen: [{q, options, right, why}] (Rettungsfragen zur Lektion, optional) }
    */
   function Spiel(el, opts = {}) {
     const store = window.Kurs.store;
@@ -26,10 +29,12 @@
     el.innerHTML =
       '<div class="spiel-top"><span class="spiel-zeit"></span><span class="spiel-leben"></span><span class="spiel-punkte"></span><span class="spiel-rekord"></span></div>' +
       '<div class="spiel-feld"><canvas></canvas><div class="spiel-over"></div></div>' +
-      `<p class="note spiel-hilfe">${T("Springen: Leertaste, Pfeil nach oben oder aufs Spielfeld tippen. Lang drücken = höher springen.")}</p>`;
+      `<p class="note spiel-hilfe">${T("Springen: Leertaste, Pfeil nach oben oder aufs Spielfeld tippen. Lang drücken = höher springen.")}` +
+      ((opts.fragen || []).length ? " " + T("Alle Leben weg? Mit einer richtigen Antwort holst du dir ein Leben zurück – zweimal pro Runde.") : "") + "</p>";
     const cv = el.querySelector("canvas");
     const ctx = cv.getContext("2d");
     const over = el.querySelector(".spiel-over");
+    const feld = el.querySelector(".spiel-feld");
     const zeitEl = el.querySelector(".spiel-zeit");
     const punkteEl = el.querySelector(".spiel-punkte");
     const lebenEl = el.querySelector(".spiel-leben");
@@ -40,9 +45,13 @@
     let W = 640, scale = 1;
     const LEBEN = 3;
     const FEHLER = ["#WERT!", "#NAME?", "#DIV/0!", "#BEZUG!", "###"];
+    const RETTUNGEN = 2;
+    const fragen = opts.fragen || [];
+    let stapel = [];   // gemischte Fragen; erst wenn alle dran waren, kommt eine Frage wieder
+    const mische = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-    let mode = "start";   // start · run · dead · zeit
-    let p, obs, coins, speed, dist, score, holding, spawnIn, coinIn, scroll, last, leben, schutz;
+    let mode = "start";   // start · run · frage · weiter · dead · zeit
+    let p, obs, coins, speed, dist, score, holding, spawnIn, coinIn, scroll, last, leben, schutz, gerettet, frage;
 
     function resize() {
       const w = cv.clientWidth || 640, dpr = window.devicePixelRatio || 1;
@@ -57,7 +66,7 @@
       obs = []; coins = [];
       speed = 210; dist = 0; score = 0; scroll = 0;
       spawnIn = 1.2; coinIn = 0.8; holding = false;
-      leben = LEBEN; schutz = 0;   // schutz: Sekunden nach einem Treffer, in denen nichts passiert
+      leben = LEBEN; schutz = 0; gerettet = 0;   // schutz: Sekunden nach einem Treffer, in denen nichts passiert
     }
 
     function fmtZeit(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
@@ -77,7 +86,7 @@
     }
     const bestwert = () => `<p>🏆 ${T("Dein Bestwert")}: <strong>${best}</strong></p>`;
 
-    function zeige(html) { over.innerHTML = html; over.hidden = !html; }
+    function zeige(html) { over.innerHTML = html; over.hidden = !html; feld.classList.remove("frage"); }
 
     function startScreen() {
       mode = "start";
@@ -111,14 +120,57 @@
       requestAnimationFrame(loop);
     }
 
-    function crash() {
+    function crash(vorher = "") {
       mode = "dead";
       const s = Math.floor(score);
       const rekord = merke();
       hud();
-      zeige(`<p class="spiel-titel">${rekord ? "🏆 " + T("Neuer Rekord!") : T("Alle Leben weg!")}</p>` +
+      zeige(vorher + `<p class="spiel-titel">${rekord ? "🏆 " + T("Neuer Rekord!") : T("Alle Leben weg!")}</p>` +
         `<p>${T("Punkte")}: <strong>${s}</strong></p>` + (rekord ? "" : bestwert()) +
         `<button type="button" class="btn spiel-go">↺ ${T("Nochmal")}</button>`);
+    }
+
+    // Rettungsfrage: Timer steht still (die Schleife läuft nicht), Antworten in neuer Reihenfolge
+    function rettung() {
+      mode = "frage";
+      gerettet += 1;
+      if (!stapel.length) stapel = mische(fragen);
+      const f = stapel.pop();
+      const reihe = mische(f.options.map((_, k) => k));
+      frage = { f, reihe };
+      zeige(`<p class="spiel-titel">💡 ${T("Rettung")} ${gerettet}/${RETTUNGEN}</p>` +
+        `<p class="spiel-klein">${T("Beantworte die Frage richtig. Dann bekommst du ein Leben zurück.")}</p>` +
+        `<p class="spiel-frage">${T(f.q)}</p>` +
+        `<div class="spiel-antworten">${reihe.map((k) => `<button type="button" class="btn secondary spiel-antwort" data-k="${k}">${T(f.options[k])}</button>`).join("")}</div>` +
+        `<button type="button" class="btn spiel-nein">${T("Nein danke")}</button>`);
+      feld.classList.add("frage");
+      // kein Fokus auf eine Antwort: wer beim Treffer noch die Leertaste hält, würde sonst ungewollt antworten
+      if (document.activeElement && el.contains(document.activeElement)) document.activeElement.blur();
+    }
+
+    function antwort(k) {
+      const f = frage.f;
+      if (k === f.right) {
+        mode = "weiter";
+        zeige(`<p class="spiel-titel">✔ ${T("Richtig!")} ❤</p>` + (f.why ? `<p class="spiel-klein">${T(f.why)}</p>` : "") +
+          `<button type="button" class="btn spiel-weiter">▶ ${T("Weiter spielen")}</button>`);
+        feld.classList.add("frage");
+        const b = over.querySelector(".spiel-weiter"); if (b) b.focus({ preventScroll: true });
+        return;
+      }
+      crash(`<p><strong>✘ ${T("Leider falsch.")}</strong> ${T("Richtig ist")}: ${T(f.options[f.right])}</p>` +
+        (f.why ? `<p class="spiel-klein">${T(f.why)}</p>` : ""));
+      feld.classList.add("frage");
+    }
+
+    function weiter() {
+      leben = 1; schutz = 2;
+      obs = obs.filter((o) => o.x > 60 + 220);   // Platz vor der Zelle, damit man nicht sofort wieder trifft
+      mode = "run";
+      zeige("");
+      hud();
+      last = performance.now();
+      requestAnimationFrame(loop);
     }
 
     function jump() {
@@ -174,7 +226,7 @@
           o.hit = true;
           leben -= 1;
           hud();
-          if (leben <= 0) { draw(); crash(); return; }
+          if (leben <= 0) { draw(); if (fragen.length && gerettet < RETTUNGEN) rettung(); else crash(); return; }
           schutz = 1.5;   // kurz unverwundbar, der Block blinkt
         }
       }
@@ -264,6 +316,9 @@
     document.addEventListener("keyup", (ev) => { if (ev.key === " " || ev.key === "ArrowUp") holding = false; });
     over.addEventListener("click", (ev) => {
       if (ev.target.closest(".spiel-go")) run();
+      else if (ev.target.closest(".spiel-antwort") && mode === "frage") antwort(+ev.target.closest(".spiel-antwort").dataset.k);
+      else if (ev.target.closest(".spiel-nein") && mode === "frage") crash();
+      else if (ev.target.closest(".spiel-weiter") && mode === "weiter") weiter();
       else if (ev.target.closest(".spiel-calc")) {
         const after = opts.after && document.getElementById(opts.after);
         if (after) after.scrollIntoView({ behavior: "smooth", block: "start" });

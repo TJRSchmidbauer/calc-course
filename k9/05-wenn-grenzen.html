@@ -22,14 +22,14 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=2da3f7e72e">
+<link rel="stylesheet" href="../assets/kurs.css?v=989e5fd996">
 <script src="../assets/i18n.js?v=e2dd6b353a" data-page="k9-05-wenn-grenzen" data-langs="de,en,uk,ar,ru,tr,fa,ro,sq,pl,vi,fr,es,bs"></script>
 <script src="../assets/kurs.js?v=2bce36b407"></script>
 <script src="../assets/minicalc.js?v=5ec8dedc65" defer></script>
 <script src="../assets/wdh.js?v=5e83a5da7d" defer></script>
 <script src="../assets/register.js?v=f5015f104c" defer></script>
 <script src="../assets/anim.js?v=01869e7fce" defer></script>
-<script src="../assets/spiel.js?v=dc42adf58e" defer></script>
+<script src="../assets/spiel.js?v=3c16c9bae5" defer></script>
 </head>
 <body>
 
@@ -413,7 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
   akku(calc2, "start");
 
   /* ---------- 5 · Quiz ---------- */
-  quiz(document.getElementById("quiz"), [
+  const check = [
     { q: "In B5 steht 10. Was zeigt <code>=WENN(B5&gt;10;\"viel\";\"wenig\")</code>?",
       options: ["viel", "wenig", "eine Fehlermeldung"], right: 1,
       why: "10 ist nicht größer als 10. Die Prüfung stimmt nicht, also kommt der Sonst-Teil.",
@@ -430,10 +430,26 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["<code>=WENN(B6&gt;=$B$2;\"0\";\"B3\")</code>", "<code>=WENN(B6&gt;=$B$2;0;B3)</code>", "<code>=WENN(B6&gt;=$B$2;0;\"B3\")</code>"], right: 1,
       why: "Zahlen und Zellen stehen ohne Anführungszeichen. \"B3\" wäre nur der Text B3.",
       miss: ["In Anführungszeichen wird alles Text, auch die 0.", null, "<code>\"B3\"</code> zeigt nur die Buchstaben B3, nicht den Betrag."] },
-  ], { onDone: () => Register.done("check") });
+  ];
+  quiz(document.getElementById("quiz"), check, { onDone: () => Register.done("check") });
 
   /* ---------- ★ · Minispiel als Belohnung ---------- */
-  Spiel(document.getElementById("spiel1"), { key: "k9-05", minuten: 5, nachfuellen: "check", after: "ueben" });
+  // Rettungsfragen: der Kurz-Check plus neue Fragen zur Lektion
+  const rettung = check.concat([
+    { q: "Im Kino steht in C4 <code>=WENN(B4&lt;14;$B$1;$B$2)</code>. In B4 steht 14. Was kommt heraus?",
+      options: ["6 € aus $B$1", "9 € aus $B$2", "eine Fehlermeldung"], right: 1,
+      why: "14 ist nicht kleiner als 14. Darum kommt der Sonst-Teil: $B$2." },
+    { q: "Welche Prüfung passt zu „höchstens 100“?",
+      options: ["<code>B5&gt;100</code>", "<code>B5&lt;=100</code>", "<code>B5&lt;100</code>"], right: 1,
+      why: "„Höchstens 100“ heißt: 100 ist noch erlaubt. Darum <=." },
+    { q: "In C3 steht <code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>. Du ziehst sie nach C4. Was steht dann in C4?",
+      options: ["<code>=WENN(B4&lt;$B$1;\"laden!\";\"ok\")</code>", "<code>=WENN(B4&lt;$B$2;\"laden!\";\"ok\")</code>", "<code>=WENN(B3&lt;$B$1;\"laden!\";\"ok\")</code>"], right: 0,
+      why: "B3 wandert mit zu B4. $B$1 bleibt fest." },
+    { q: "Alle Formeln rechnen mit <code>$E$2</code>. Du änderst die Grenze in E2 von 15 auf 16. Was musst du noch tun?",
+      options: ["Nichts. Alle Ergebnisse ändern sich sofort.", "Jede Formel neu schreiben.", "Die Formeln noch einmal nach unten ziehen."], right: 0,
+      why: "Die Formeln holen die Grenze aus E2. Ändert sich E2, rechnet Calc alles neu." },
+  ]);
+  Spiel(document.getElementById("spiel1"), { key: "k9-05", minuten: 5, nachfuellen: "check", after: "ueben", fragen: rettung });
 });
 </script>
 <script>
