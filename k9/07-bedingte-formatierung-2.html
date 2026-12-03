@@ -87,15 +87,15 @@
   <div id="lernen">
   <!-- 1 · Einstieg mit Vorhersage -->
   <section class="card" id="problem" data-tab="Start" data-wait>
-    <h2><span class="step-no">1</span> Akku-Ampel <span class="chip">4 Min</span></h2>
-    <p class="lead">🔋 Ende der Pause: Wer muss sein Handy laden? Calc soll die Akkus färben wie eine Ampel. Dafür gibt es zwei Bedingungen. Du musst nichts eintippen.</p>
+    <h2><span class="step-no">1</span> Energie-Ampel <span class="chip">4 Min</span></h2>
+    <p class="lead">🎮 Im Game hat jede Spielfigur Lebensenergie. Calc soll die Energie färben wie eine Ampel. Dafür gibt es zwei Bedingungen. Du musst nichts eintippen.</p>
     <div id="calc1"></div>
     <div class="dlg" aria-label="Regeln für B2:B4">
       <div class="dlg-title">Bedingte Formatierung für <strong>B2:B4</strong></div>
       <div class="dlg-rule"><div class="dlg-n">Bedingung 1</div><div class="dlg-line">Zellwert ist <strong>kleiner als 50%</strong> → <span class="dlg-prev cf-neutral">Neutral</span></div></div>
       <div class="dlg-rule"><div class="dlg-n">Bedingung 2</div><div class="dlg-line">Zellwert ist <strong>kleiner als 20%</strong> → <span class="dlg-prev cf-bad">Schlecht</span></div></div>
     </div>
-    <p><strong>Überleg:</strong> Welche Farbe bekommt der Akku mit <strong>15 %</strong>?</p>
+    <p><strong>Überleg:</strong> Welche Farbe bekommt der Ritter mit <strong>15 %</strong>?</p>
     <div class="choices" id="predict">
       <button type="button" class="choice" data-v="gelb">gelb</button>
       <button type="button" class="choice" data-v="rot">rot</button>
@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const akku = ["B2", "B3", "B4"];
   let order = [{ op: "<", a: 0.5, style: "neutral" }, { op: "<", a: 0.2, style: "bad" }];
   const calc1 = new MiniCalc(document.getElementById("calc1"), {
-    cols: 2, rows: 4, cells: { A1: "Handy", B1: "Akku", A2: "Lea", B2: "15 %", A3: "Tom", B3: "35 %", A4: "Ben", B4: "80 %" },
+    cols: 2, rows: 4, cells: { A1: "Spielfigur", B1: "Energie", A2: "Ritter", B2: "15 %", A3: "Hexe", B3: "35 %", A4: "Roboter", B4: "80 %" },
     styles: { A1: "head", B1: "head" }, select: "B2",
   });
   // ⇅ steht unter der Rückmeldung (am Handy wäre er über der Frage aus dem Bild)
@@ -263,8 +263,8 @@ document.addEventListener("DOMContentLoaded", () => {
     Regeln.apply(calc1, akku, order);
     document.getElementById("calc1").scrollIntoView({ behavior: "smooth", block: "center" });
     feedback(fb1, order[0].style === "bad"
-      ? T("✔ Jetzt steht „kleiner als 20 %“ zuerst – und Lea ist rot. Die strengste Bedingung gehört nach oben.")
-      : T("Wieder die alte Reihenfolge: Lea ist gelb."), order[0].style === "bad" ? "ok" : "info");
+      ? T("✔ Jetzt steht „kleiner als 20 %“ zuerst – und der Ritter ist rot. Die strengste Bedingung gehört nach oben.")
+      : T("Wieder die alte Reihenfolge: Der Ritter ist gelb."), order[0].style === "bad" ? "ok" : "info");
   });
   const predict = document.getElementById("predict");
   predict.addEventListener("click", (ev) => {
@@ -288,13 +288,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const fehlt = [{ op: "=", a: "fehlt", style: "bad" }];
   Anim(document.getElementById("anim1"), {
     calc: { cols: 3, rows: 5, decimal: "comma", formats: { B: "pct" }, select: "B3",
-      cells: { A1: "Laden unter:", B1: "20 %", A2: "Name", B2: "Akku", C2: "Kabel", A3: "Lea", B3: "15 %", C3: "dabei", A4: "Tom", B4: "35 %", C4: "fehlt", A5: "Ben", B5: "80 %", C5: "dabei" },
+      cells: { A1: "Heiltrank unter:", B1: "20 %", A2: "Spielfigur", B2: "Energie", C2: "Schild", A3: "Ritter", B3: "15 %", C3: "dabei", A4: "Hexe", B4: "35 %", C4: "fehlt", A5: "Roboter", B5: "80 %", C5: "dabei" },
       styles: { A1: "label", B1: "fix", A2: "head", B2: "head", C2: "head" } },
-    intro: "Schau zu: drei Tricks für die Akku-Ampel. Klick auf Start.",
+    intro: "Schau zu: drei Tricks für die Energie-Ampel. Klick auf Start.",
     steps: [
       { say: "Zwei Bedingungen für B3:B5: 1. kleiner als 50 % → gelb · 2. kleiner als 20 % → rot.",
         run: async (h) => { h.flash(akku2); await h.wait(600); Regeln.apply(h.c, akku2, [gelb, rotZahl]); await h.wait(500); } },
-      { say: "Lea hat 15 % – und ist gelb! Calc nimmt die <strong>erste</strong> Bedingung, die passt.",
+      { say: "Der Ritter hat 15 % – und ist gelb! Calc nimmt die <strong>erste</strong> Bedingung, die passt.",
         run: async (h) => { h.select("B3"); h.flash(["B3"]); await h.wait(800); } },
       { say: "<strong>Trick ①:</strong> Die strengste Bedingung nach oben. 1. kleiner als 20 % → rot · 2. kleiner als 50 % → gelb.",
         run: async (h) => { await h.wait(500); Regeln.apply(h.c, akku2, [rotZahl, gelb]); h.flash(["B3"]); await h.wait(600); } },
@@ -302,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
         run: async (h) => { h.flash(kabel); await h.wait(600); Regeln.apply(h.c, kabel, fehlt); h.select("C4"); await h.wait(500); } },
       { say: "<strong>Trick ③:</strong> Die Grenze steht in B1. Im Dialog steht dann <code>$B$1</code> statt 20 %.",
         run: async (h) => { h.select("B1"); h.flash(["B1"]); await h.wait(700); Regeln.apply(h.c, akku2, [rotZelle, gelb]); await h.wait(400); } },
-      { say: "Neue Regel: Laden schon unter 40 %. Du änderst nur B1 – Tom wird auch rot.",
+      { say: "Neue Regel: Heiltrank schon unter 40 %. Du änderst nur B1 – die Hexe wird auch rot.",
         run: async (h) => { await h.type("B1", "40 %"); Regeln.apply(h.c, akku2, [rotZelle, gelb]); h.flash(["B4"]); await h.wait(600); } },
       { say: "Ändert sich die Grenze, färbt Calc alles neu. 🎉",
         run: async (h) => { await h.wait(400); } },
@@ -313,17 +313,17 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- 3 · Regel-Labor in 3 Stufen ---------- */
   const fb2 = document.getElementById("fb2"), task2 = document.getElementById("task2"), chips = document.getElementById("chips2");
   const stages = [
-    { title: "Stufe 1 · Akku-Ampel", range: "B2:B7",
-      cells: { A1: "Handy", B1: "Akku", A2: "Lea", B2: "15 %", A3: "Tom", B3: "64 %", A4: "Mia", B4: "8 %", A5: "Ali", B5: "45 %", A6: "Dana", B6: "50 %", A7: "Gina", B7: "20 %" },
+    { title: "Stufe 1 · Energie-Ampel", range: "B2:B7",
+      cells: { A1: "Spielfigur", B1: "Energie", A2: "Ritter", B2: "15 %", A3: "Hexe", B3: "64 %", A4: "Drache", B4: "8 %", A5: "Elfe", B5: "45 %", A6: "Pirat", B6: "50 %", A7: "Roboter", B7: "20 %" },
       list: ["B2", "B3", "B4", "B5", "B6", "B7"], formats: { B: "pct" },
       text: "Rot unter 20 %, gelb unter 50 %, grün ab 50 %. Lege <strong>drei Bedingungen</strong> an (Hinzufügen) und klick OK. Prozent tippst du so: <code>20%</code>",
       target: (v, c) => (v < 0.2 ? "bad" : v < 0.5 ? "neutral" : "good"),
       hint: (res, c, rules) => {
         if (rules.some((r) => (typeof r.a === "number" && r.a > 1) || (typeof r.b === "number" && r.b > 1)))
           return T("Ohne %-Zeichen ist 20 für Calc 2000 %. Tippe die Grenzen so: <code>20%</code> und <code>50%</code>.");
-        if (res.B4 === "neutral") return T("Mia (8 %) ist gelb statt rot: Die Bedingung „kleiner als 20 %“ muss <strong>zuerst</strong> kommen.");
-        if (res.B6 !== "good") return T("Dana hat genau 50 % – das ist schon grün: <strong>größer oder gleich</strong> 50 %.");
-        if (res.B7 !== "neutral") return T("Gina hat genau 20 % – das ist nicht mehr rot, sondern gelb.");
+        if (res.B4 === "neutral") return T("Der Drache (8 %) ist gelb statt rot: Die Bedingung „kleiner als 20 %“ muss <strong>zuerst</strong> kommen.");
+        if (res.B6 !== "good") return T("Der Pirat hat genau 50 % – das ist schon grün: <strong>größer oder gleich</strong> 50 %.");
+        if (res.B7 !== "neutral") return T("Der Roboter hat genau 20 % – das ist nicht mehr rot, sondern gelb.");
         return T("Noch nicht ganz. Prüfe Reihenfolge, Zahlen und Vorlagen.");
       },
       done: "✔ Die Ampel leuchtet richtig!" },
