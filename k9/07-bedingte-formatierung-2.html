@@ -28,6 +28,9 @@
 <script src="../assets/minicalc.js?v=5ec8dedc65" defer></script>
 <script src="../assets/wdh.js?v=5e83a5da7d" defer></script>
 <script src="../assets/regeln.js?v=3fdc897ab9" defer></script>
+<script src="../assets/register.js?v=f5015f104c" defer></script>
+<script src="../assets/anim.js?v=01869e7fce" defer></script>
+<script src="../assets/spiel.js?v=3c16c9bae5" defer></script>
 </head>
 <body>
 
@@ -61,7 +64,6 @@
       <span class="chip">⏱ ca. 37 Minuten</span>
       <span class="chip">Vorwissen: Bedingte Formatierung 1, WENN 3</span>
     </div>
-    <p class="erklaerung">Jetzt färbt Calc mit mehreren Regeln: grün, gelb und rot wie eine Ampel. Du lernst, warum die Reihenfolge der Regeln wichtig ist. Du färbst auch Text und nimmst eine Grenze aus einer Zelle.</p>
   </section>
 
   <!-- Calc-Wörter: kleine Wortliste (DaZ) -->
@@ -81,16 +83,12 @@
     </table>
   </details>
 
-  <!-- 0 · Weißt du noch? -->
-  <section class="card wdh" id="wdh">
-    <h2><span class="step-no">↺</span> Weißt du noch? <span class="chip">2 Min</span></h2>
-    <p class="lead">Zwei Aufgaben zu früheren Bausteinen. Ohne Nachschauen!</p>
-    <div id="wdh-box"></div>
-  </section>
-
-  <!-- 1 · Vorhersage -->
-  <section class="card" id="problem">
-    <h2><span class="step-no">1</span> Das Problem <span class="chip">5 Min</span></h2>
+  <!-- Lernschritte als Register (register.js) -->
+  <div id="lernen">
+  <!-- 1 · Einstieg mit Vorhersage -->
+  <section class="card" id="problem" data-tab="Start" data-wait>
+    <h2><span class="step-no">1</span> Akku-Ampel <span class="chip">4 Min</span></h2>
+    <p class="lead">🔋 Ende der Pause: Wer muss sein Handy laden? Calc soll die Akkus färben wie eine Ampel. Dafür gibt es zwei Bedingungen. Du musst nichts eintippen.</p>
     <div id="calc1"></div>
     <div class="dlg" aria-label="Regeln für B2:B4">
       <div class="dlg-title">Bedingte Formatierung für <strong>B2:B4</strong></div>
@@ -104,24 +102,29 @@
       <button type="button" class="choice" data-v="beide">halb gelb, halb rot</button>
     </div>
     <p class="fb" id="fb1" aria-live="polite"></p>
+    <div class="btn-row" id="tausch" hidden><button type="button" class="btn">⇅ Reihenfolge tauschen</button></div>
+    <p class="note">🏁 Heute baust du eine Ampel mit drei Farben. Am Ende des Lernblocks wartet ein Minispiel auf dich.</p>
   </section>
 
-  <!-- 2 · Erklärung -->
-  <section class="card" id="erklaerung">
-    <h2><span class="step-no">2</span> Drei neue Tricks <span class="chip">5 Min</span></h2>
-    <figure class="video">
-      <video controls playsinline muted preload="metadata" src="../videos/k9-07-bedingte-formatierung-2.mp4"></video>
-      <figcaption><strong>Kurzvideo:</strong> Die Akku-Ampel</figcaption>
-    </figure>
+  <!-- 0 · Weißt du noch? -->
+  <section class="card wdh" id="wdh" data-tab="Weißt du noch?" data-wait>
+    <h2><span class="step-no">↺</span> Weißt du noch? <span class="chip">2 Min</span></h2>
+    <p class="lead">Zwei Aufgaben zu früheren Bausteinen. Ohne Nachschauen!</p>
+    <div id="wdh-box"></div>
+  </section>
+
+  <!-- 2 · Erklärung als Animation -->
+  <section class="card" id="erklaerung" data-tab="Tricks" data-wait>
+    <h2><span class="step-no">2</span> Drei neue Tricks <span class="chip">6 Min</span></h2>
+    <div id="anim1"></div>
     <div class="rule"><strong>①</strong> Calc nimmt die <strong>erste</strong> Bedingung, die passt. Darum: die strengste zuerst.</div>
     <div class="rule"><strong>②</strong> Text im Dialog in Anführungszeichen: <code>"fehlt"</code> – wie bei WENN.</div>
     <div class="rule"><strong>③</strong> Grenze aus einer Zelle: als Wert <code>$B$1</code> eintragen – mit <code>$</code>, wie bei WENN 3.</div>
     <p class="note">Falsche Reihenfolge? <strong>Format → Bedingt → Verwalten … → Bearbeiten</strong>. Dort kannst du Bedingungen nach oben und unten schieben.</p>
-
   </section>
 
   <!-- 3 · Ausprobieren -->
-  <section class="card" id="ausprobieren">
+  <section class="card" id="ausprobieren" data-tab="Regel-Labor" data-wait>
     <h2><span class="step-no">3</span> Regel-Labor in 3 Stufen <span class="chip">10 Min</span></h2>
     <div class="stufen" id="chips2"></div>
     <div id="calc2"></div>
@@ -129,19 +132,40 @@
     <p class="lead" id="task2"></p>
     <div class="btn-row"><button class="btn" type="button" id="next2">Nächste Stufe →</button></div>
     <p class="fb" id="fb2" aria-live="polite"></p>
+    <details class="spicker">
+      <summary><span class="t">📋 Spicker: Ampel, Text und Grenzen</span></summary>
+      <ul>
+        <li>Ampel: 1. kleiner als 20% → Schlecht · 2. kleiner als 50% → Neutral · 3. größer oder gleich 50% → Gut</li>
+        <li>Text im Dialog in Anführungszeichen: Zellwert ist · gleich · <code>"fehlt"</code></li>
+        <li>Grenze aus einer Zelle: als Wert <code>$B$2</code> eintragen – mit <code>$</code>, wie bei WENN.</li>
+      </ul>
+    </details>
   </section>
 
   <!-- 4 · Kurz-Check -->
-  <section class="card" id="check">
+  <section class="card" id="check" data-tab="Kurz-Check" data-wait>
     <h2><span class="step-no">4</span> Kurz-Check <span class="chip">3 Min</span></h2>
-    <p class="lead">Vier Fragen. Hast du es verstanden?</p>
+    <p class="lead">Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.</p>
     <div id="quiz"></div>
   </section>
+
+  <!-- 5 · Belohnung -->
+  <section class="card" id="spiel" data-tab="Spiel">
+    <h2><span class="step-no">★</span> Minispiel <span class="chip">5 Min</span></h2>
+    <p class="lead">Geschafft! Du hast <strong>5 Minuten</strong> Spielzeit. Danach geht es in Calc weiter.</p>
+    <div id="spiel1"></div>
+  </section>
+  </div>
 
   <!-- 5 · In Calc: Pflicht, Plus, Freiwillig – eine Aufgabe = eine Datei mit FERTIG-Feld -->
   <section class="card calc-block" id="ueben">
     <h2><span class="step-no">5</span> Jetzt in LibreOffice Calc <span class="chip">12 Min</span></h2>
     <p class="lead">Jede Aufgabe ist eine eigene Datei. Oben in der Datei steht <strong>✔ FERTIG!</strong>, wenn alles stimmt. Zeig es deiner Lehrkraft.</p>
+    <h3 class="sub">🎬 So geht es in Calc</h3>
+    <figure class="video">
+      <video controls playsinline muted preload="metadata" src="../videos/k9-07-bedingte-formatierung-2.mp4"></video>
+      <figcaption><strong>Kurzvideo:</strong> Die Akku-Ampel</figcaption>
+    </figure>
     <h3 class="sub"><span class="badge basis">Pflicht</span> Das machen alle</h3>
     <div class="dl">
       <a href="../downloads/k9-07-bedingte-formatierung-2-1.ods" download>
@@ -225,21 +249,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const { feedback, quiz } = window.Kurs;
   const T = (x) => (window.T ? window.T(x) : x);
 
-  /* ---------- 1 · Vorhersage: Reihenfolge ---------- */
+  /* ---------- 1 · Einstieg: Reihenfolge ---------- */
   const fb1 = document.getElementById("fb1");
   const akku = ["B2", "B3", "B4"];
   let order = [{ op: "<", a: 0.5, style: "neutral" }, { op: "<", a: 0.2, style: "bad" }];
   const calc1 = new MiniCalc(document.getElementById("calc1"), {
     cols: 2, rows: 4, cells: { A1: "Handy", B1: "Akku", A2: "Lea", B2: "15 %", A3: "Tom", B3: "35 %", A4: "Ben", B4: "80 %" },
     styles: { A1: "head", B1: "head" }, select: "B2",
-    actions: [{ label: "⇅ Reihenfolge tauschen", onClick: (c) => {
-      if (!predict.querySelector(".choice:disabled")) { feedback(fb1, T("Erst oben eine Antwort wählen."), "info"); return; }
-      order = [order[1], order[0]];
-      Regeln.apply(c, akku, order);
-      feedback(fb1, order[0].style === "bad"
-        ? T("✔ Jetzt steht „kleiner als 20 %“ zuerst – und Lea ist rot. Die strengste Bedingung gehört nach oben.")
-        : T("Wieder die alte Reihenfolge: Lea ist gelb."), order[0].style === "bad" ? "ok" : "info");
-    } }],
+  });
+  // ⇅ steht unter der Rückmeldung (am Handy wäre er über der Frage aus dem Bild)
+  document.querySelector("#tausch button").addEventListener("click", () => {
+    order = [order[1], order[0]];
+    Regeln.apply(calc1, akku, order);
+    document.getElementById("calc1").scrollIntoView({ behavior: "smooth", block: "center" });
+    feedback(fb1, order[0].style === "bad"
+      ? T("✔ Jetzt steht „kleiner als 20 %“ zuerst – und Lea ist rot. Die strengste Bedingung gehört nach oben.")
+      : T("Wieder die alte Reihenfolge: Lea ist gelb."), order[0].style === "bad" ? "ok" : "info");
   });
   const predict = document.getElementById("predict");
   predict.addEventListener("click", (ev) => {
@@ -249,9 +274,40 @@ document.addEventListener("DOMContentLoaded", () => {
     predict.querySelector('[data-v="gelb"]').classList.add("right");
     if (b.dataset.v !== "gelb") b.classList.add("wrong");
     Regeln.apply(calc1, akku, order);
+    document.getElementById("tausch").hidden = false;
+    Register.done("problem");
     feedback(fb1, (b.dataset.v === "gelb" ? T("✔ Genau – gelb!") + " " : "") +
       T("Calc prüft von oben nach unten: 15 % ist kleiner als 50 % – <strong>Bedingung 1 passt schon</strong>. Bedingung 2 wird gar nicht mehr angeschaut.") + " " +
       T("Klick auf <strong>⇅ Reihenfolge tauschen</strong>."), b.dataset.v === "gelb" ? "ok" : "hint");
+  });
+
+  /* ---------- 2 · Erklär-Animation: drei Tricks an einer Tabelle ---------- */
+  const akku2 = ["B3", "B4", "B5"], kabel = ["C3", "C4", "C5"];
+  const gelb = { op: "<", a: 0.5, style: "neutral" };
+  const rotZahl = { op: "<", a: 0.2, style: "bad" }, rotZelle = { op: "<", a: { ref: "$B$1" }, style: "bad" };
+  const fehlt = [{ op: "=", a: "fehlt", style: "bad" }];
+  Anim(document.getElementById("anim1"), {
+    calc: { cols: 3, rows: 5, decimal: "comma", formats: { B: "pct" }, select: "B3",
+      cells: { A1: "Laden unter:", B1: "20 %", A2: "Name", B2: "Akku", C2: "Kabel", A3: "Lea", B3: "15 %", C3: "dabei", A4: "Tom", B4: "35 %", C4: "fehlt", A5: "Ben", B5: "80 %", C5: "dabei" },
+      styles: { A1: "label", B1: "fix", A2: "head", B2: "head", C2: "head" } },
+    intro: "Schau zu: drei Tricks für die Akku-Ampel. Klick auf Start.",
+    steps: [
+      { say: "Zwei Bedingungen für B3:B5: 1. kleiner als 50 % → gelb · 2. kleiner als 20 % → rot.",
+        run: async (h) => { h.flash(akku2); await h.wait(600); Regeln.apply(h.c, akku2, [gelb, rotZahl]); await h.wait(500); } },
+      { say: "Lea hat 15 % – und ist gelb! Calc nimmt die <strong>erste</strong> Bedingung, die passt.",
+        run: async (h) => { h.select("B3"); h.flash(["B3"]); await h.wait(800); } },
+      { say: "<strong>Trick ①:</strong> Die strengste Bedingung nach oben. 1. kleiner als 20 % → rot · 2. kleiner als 50 % → gelb.",
+        run: async (h) => { await h.wait(500); Regeln.apply(h.c, akku2, [rotZahl, gelb]); h.flash(["B3"]); await h.wait(600); } },
+      { say: "<strong>Trick ②:</strong> Text färben. Spalte C: Zellwert ist · gleich · <code>\"fehlt\"</code> → rot. Text steht in Anführungszeichen.",
+        run: async (h) => { h.flash(kabel); await h.wait(600); Regeln.apply(h.c, kabel, fehlt); h.select("C4"); await h.wait(500); } },
+      { say: "<strong>Trick ③:</strong> Die Grenze steht in B1. Im Dialog steht dann <code>$B$1</code> statt 20 %.",
+        run: async (h) => { h.select("B1"); h.flash(["B1"]); await h.wait(700); Regeln.apply(h.c, akku2, [rotZelle, gelb]); await h.wait(400); } },
+      { say: "Neue Regel: Laden schon unter 40 %. Du änderst nur B1 – Tom wird auch rot.",
+        run: async (h) => { await h.type("B1", "40 %"); Regeln.apply(h.c, akku2, [rotZelle, gelb]); h.flash(["B4"]); await h.wait(600); } },
+      { say: "Ändert sich die Grenze, färbt Calc alles neu. 🎉",
+        run: async (h) => { await h.wait(400); } },
+    ],
+    onDone: () => Register.done("erklaerung"),
   });
 
   /* ---------- 3 · Regel-Labor in 3 Stufen ---------- */
@@ -310,6 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const ok = S.list.every((a) => (res[a] || null) === S.target(calc.get(a), calc)) && (!S.check || S.check(rules));
       if (!ok) { if (src !== "edit") feedback(fb2, S.hint(res, calc, rules), "hint"); return; }
       if (k === 2 && src === "edit" && calc.get("B1") !== 15) {
+        Register.done("ausprobieren");
         feedback(fb2, T(`🏆 Grenze ${calc.get("B1")} – und alles hat sich von selbst umgefärbt. Alle 3 Stufen geschafft!`), "ok"); return;
       }
       solved = true;
@@ -325,8 +382,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   load(0);
 
-  /* ---------- 5 · Quiz ---------- */
-  quiz(document.getElementById("quiz"), [
+  /* ---------- 4 · Quiz ---------- */
+  const check = [
     { q: "Bedingung 1: kleiner als 50 → gelb. Bedingung 2: kleiner als 20 → rot. Welche Farbe hat 10?",
       options: ["gelb", "rot", "orange – die Farben mischen sich"], right: 0,
       why: "10 ist kleiner als 50 – Bedingung 1 passt schon. Die erste passende Bedingung gewinnt.",
@@ -343,7 +400,26 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["größer oder gleich 50%", "größer oder gleich 50", "größer als 50%"], right: 0,
       why: "„ab 50 %“ – 50 % gehört dazu. Wie bei WENN: >=.",
       miss: [null, "50 ohne % heißt für Calc 5000 %. Schreib 50% oder 0,5.", "Bei „größer als“ gehört 50 % nicht dazu."] },
+  ];
+  quiz(document.getElementById("quiz"), check, { onDone: () => Register.done("check") });
+
+  /* ---------- ★ · Minispiel als Belohnung ---------- */
+  // Rettungsfragen: der Kurz-Check plus neue Fragen zur Lektion
+  const rettung = check.concat([
+    { q: "Bedingung 1: kleiner als 20 % → rot. Bedingung 2: kleiner als 50 % → gelb. Welche Farbe hat 35 %?",
+      options: ["gelb", "rot", "keine Farbe"], right: 0,
+      why: "35 % ist nicht kleiner als 20 %. Bedingung 2 passt: gelb." },
+    { q: "Wie tippst du im Dialog 20 Prozent?",
+      options: ["20%", "20", "\"20\""], right: 0,
+      why: "Ohne %-Zeichen ist 20 für Calc 2000 %." },
+    { q: "Die Ampel zeigt falsche Farben. Wo änderst du die Reihenfolge der Bedingungen?",
+      options: ["Format → Bedingt → Verwalten …", "Daten → Sortieren", "Format → Zellen …"], right: 0,
+      why: "Unter Verwalten → Bearbeiten schiebst du Bedingungen nach oben oder unten." },
+    { q: "Im Dialog steht <code>$B$1</code>. Du änderst die Grenze in B1. Was passiert?",
+      options: ["Calc färbt alles neu.", "Nichts. Du musst die Regel neu anlegen.", "Calc meldet einen Fehler."], right: 0,
+      why: "Die Regel schaut auf B1. Ändert sich B1, färbt Calc sofort neu." },
   ]);
+  Spiel(document.getElementById("spiel1"), { key: "k9-07", minuten: 5, nachfuellen: "check", after: "ueben", fragen: rettung });
 });
 </script>
 <script>
@@ -362,7 +438,13 @@ document.addEventListener("DOMContentLoaded", () => {
       check: Wdh.checks.wenn({ cell: "A2", at: "B2", number: true, cases: [[12, 5], [20, 8], [14, 8]],
         edge: [14, "„Unter 14“ heißt: 14 zählt nicht mehr. Nimm <code>&lt;</code>."] }),
       why: "Zahlen stehen ohne Anführungszeichen. So kann Calc weiterrechnen." }
-  ]);
+  ], { onDone: () => Register.done("wdh") });
+});
+</script>
+<script>
+/* Register erst bauen, wenn alle Übungen fertig aufgebaut sind */
+document.addEventListener("DOMContentLoaded", () => {
+  Register(document.getElementById("lernen"), { key: "k9-07", after: "ueben", nr: "9.7" });
 });
 </script>
 </body>
