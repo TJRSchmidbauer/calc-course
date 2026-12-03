@@ -532,3 +532,8 @@ details.woerter td { text-align: start; }
 .spiel-antworten { display: flex; flex-direction: column; gap: 6px; width: min(100%, 30em); margin: 4px 0; }
 .spiel-antwort { background: #fff; color: var(--navy); text-align: left; }
 .spiel-over .spiel-antwort code { background: #e8eef6; color: var(--navy); }
+
+/* 9.8 Trainingstag: die sieben Level */
+.level-liste { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0 12px; list-style: none; counter-reset: lv; }
+.level-liste li { counter-increment: lv; background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 4px 12px; font-size: .92rem; }
+.level-liste li::before { content: counter(lv) " · "; font-weight: 700; }

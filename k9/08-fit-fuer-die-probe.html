@@ -22,13 +22,15 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/kurs.css?v=989e5fd996">
+<link rel="stylesheet" href="../assets/kurs.css?v=7f29f4705b">
 <script src="../assets/i18n.js?v=e2dd6b353a" data-page="k9-08-fit-fuer-die-probe" data-langs="de,en,uk,ar,ru,tr,fa,ro,sq,pl,vi,fr,es,bs"></script>
 <script src="../assets/kurs.js?v=2bce36b407"></script>
 <script src="../assets/minicalc.js?v=5ec8dedc65" defer></script>
 <script src="../assets/wdh.js?v=5e83a5da7d" defer></script>
 <script src="../assets/regeln.js?v=3fdc897ab9" defer></script>
+<script src="../assets/register.js?v=f5015f104c" defer></script>
 <script src="../assets/stufen.js?v=ba3941b765" defer></script>
+<script src="../assets/spiel.js?v=3c16c9bae5" defer></script>
 </head>
 <body>
 
@@ -62,7 +64,6 @@
       <span class="chip">⏱ ca. 35 Minuten</span>
       <span class="chip">Wiederholung: alles aus Klasse 9</span>
     </div>
-    <p class="erklaerung">Was kannst du schon sicher? Was musst du noch üben? Das findest du hier heraus. Du löst gemischte Aufgaben wie in der Probe. Zum Schluss machst du eine Übungsprobe in Calc.</p>
   </section>
 
   <!-- Calc-Wörter: kleine Wortliste (DaZ) -->
@@ -83,16 +84,36 @@
     </table>
   </details>
 
-  <!-- 1 · Lernstand -->
-  <section class="card" id="stand">
-    <h2><span class="step-no">1</span> Wo stehst du? <span class="chip">3 Min</span></h2>
-    <p class="lead">Sieben Aufgaben, eine zu jedem Baustein. Es zählt dein <strong>erster</strong> Versuch. Verbessern darfst du danach trotzdem. Am Ende siehst du, was du noch wiederholen sollst. Es gibt keine Note.</p>
-    <div id="dash"></div>
+  <!-- Lernschritte als Register (register.js) -->
+  <div id="lernen">
+  <!-- 1 · Einstieg mit Schätzung -->
+  <section class="card" id="problem" data-tab="Start" data-wait>
+    <h2><span class="step-no">1</span> Trainingstag <span class="chip">2 Min</span></h2>
+    <p class="lead">🎮 Sieben Level hast du schon geschafft – vom Fehlerdetektiv bis zur Ampel. Heute ist Trainingstag. Was kannst du sicher? Was übst du noch? Es gibt keine Note.</p>
+    <ol class="level-liste">
+      <li>Fehlerdetektiv</li><li>Prozentrechnung</li><li>WENN 1</li><li>WENN 2</li><li>WENN 3</li><li>Bedingte Formatierung 1</li><li>Bedingte Formatierung 2</li>
+    </ol>
+    <p><strong>Überleg:</strong> Wie viele Level sitzen bei dir noch sicher?</p>
+    <div class="choices" id="predict">
+      <button type="button" class="choice" data-v="0-2">0 bis 2</button>
+      <button type="button" class="choice" data-v="3-5">3 bis 5</button>
+      <button type="button" class="choice" data-v="6-7">6 oder 7</button>
+    </div>
+    <p class="fb" id="fb1" aria-live="polite"></p>
+    <p class="note">🏁 Danach würfelst du Aufgaben wie in der Probe. Am Ende des Lernblocks wartet ein Minispiel auf dich.</p>
   </section>
 
-  <!-- 2 · Aufgaben-Würfel -->
-  <section class="card" id="wuerfel">
-    <h2><span class="step-no">2</span> Aufgaben-Würfel <span class="chip">10 Min</span></h2>
+  <!-- 2 · Lernstand -->
+  <section class="card" id="stand" data-tab="Wo stehst du?" data-wait>
+    <h2><span class="step-no">2</span> Wo stehst du? <span class="chip">3 Min</span></h2>
+    <p class="lead">Sieben Aufgaben, eine zu jedem Level. Es zählt dein <strong>erster</strong> Versuch. Verbessern darfst du danach trotzdem. Am Ende siehst du, was du noch wiederholen sollst.</p>
+    <div id="dash"></div>
+    <p class="fb" id="fbSchaetz" aria-live="polite"></p>
+  </section>
+
+  <!-- 3 · Aufgaben-Würfel -->
+  <section class="card" id="wuerfel" data-tab="Würfel" data-wait>
+    <h2><span class="step-no">3</span> Aufgaben-Würfel <span class="chip">12 Min</span></h2>
     <div id="calc2"></div>
     <p class="fb" id="fb2" aria-live="polite"></p>
     <h3 class="sub">Und eine Farb-Aufgabe</h3>
@@ -104,16 +125,24 @@
     <p class="note">Jedes Mal andere Zahlen und Fragen – du kannst so lange üben, wie du willst.</p>
   </section>
 
-  <!-- 3 · Große Wiederholung -->
-  <section class="card" id="check">
-    <h2><span class="step-no">3</span> Große Wiederholung <span class="chip">5 Min</span></h2>
-    <p class="lead">Acht Fragen quer durch Klasse 9.</p>
+  <!-- 4 · Große Wiederholung -->
+  <section class="card" id="check" data-tab="Wiederholung" data-wait>
+    <h2><span class="step-no">4</span> Große Wiederholung <span class="chip">5 Min</span></h2>
+    <p class="lead">Acht Fragen quer durch Klasse 9. Hast du es geschafft? Dann wartet das Minispiel.</p>
     <div id="quiz"></div>
   </section>
 
+  <!-- 5 · Belohnung -->
+  <section class="card" id="spiel" data-tab="Spiel">
+    <h2><span class="step-no">★</span> Minispiel <span class="chip">5 Min</span></h2>
+    <p class="lead">Geschafft! Du hast <strong>5 Minuten</strong> Spielzeit. Danach geht es in Calc weiter.</p>
+    <div id="spiel1"></div>
+  </section>
+  </div>
+
   <!-- 4 · Übungsprobe in Calc -->
   <section class="card calc-block" id="ueben">
-    <h2><span class="step-no">4</span> Übungsprobe in Calc <span class="chip">15 Min</span></h2>
+    <h2><span class="step-no">5</span> Übungsprobe in Calc <span class="chip">15 Min</span></h2>
     <p class="lead">Arbeite wie in einer echten Probe: allein und ohne Merkzettel. Jedes ✔ ist ein Punkt. Auf dem Startblatt rechnet Calc deine Punkte zusammen – und mit WENN deine Note.</p>
     <h3 class="sub"><span class="badge basis">Pflicht</span> Das machen alle</h3>
     <div class="dl">
@@ -180,7 +209,38 @@ document.addEventListener("DOMContentLoaded", () => {
   const { feedback, quiz, store } = window.Kurs;
   const T = (x) => (window.T ? window.T(x) : x);
 
-  /* ---------- 2 · Aufgaben-Würfel ---------- */
+  /* ---------- 1 · Einstieg: Schätzung (wird nach „Wo stehst du?“ verglichen) ---------- */
+  const fb1 = document.getElementById("fb1");
+  const predict = document.getElementById("predict");
+  const SKEY = "calc-k9-fit-schaetzung";
+  const zeigeWahl = (v) => {
+    predict.querySelectorAll(".choice").forEach((x) => { x.disabled = true; x.classList.toggle("right", x.dataset.v === v); });
+  };
+  predict.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".choice");
+    if (!b || b.disabled) return;
+    store.set(SKEY, b.dataset.v);
+    zeigeWahl(b.dataset.v);
+    Register.done("problem");
+    feedback(fb1, T("Gemerkt! Im nächsten Reiter prüfst du es: eine Aufgabe zu jedem Level. Dann siehst du, ob deine Schätzung stimmt."), "ok");
+  });
+  if (store.get(SKEY)) zeigeWahl(store.get(SKEY));
+  // nach „Wo stehst du?“: Schätzung und Ergebnis vergleichen – immer ermutigend
+  window.vergleicheSchaetzung = () => {
+    const v = store.get(SKEY), fb = document.getElementById("fbSchaetz");
+    let wrong = [];
+    try { wrong = JSON.parse(store.get("calc-k9-fit") || "[]"); } catch (e) { wrong = []; }
+    if (!v || !Array.isArray(wrong)) return;
+    const good = 7 - wrong.length;
+    const [lo, hi] = v.split("-").map(Number);
+    if (good > hi) feedback(fb, T(`Du hast ${v.replace("-", " bis ")} geschätzt und ${good} von 7 geschafft. Du kannst mehr, als du denkst! 💪`), "ok");
+    else if (good < lo) feedback(fb, T(`Du hast ${v.replace("-", " bis ")} geschätzt und ${good} von 7 geschafft. Gut, dass du es jetzt weißt – heute ist genau die richtige Zeit zum Üben.`), "info");
+    else feedback(fb, T(`Du hast ${v.replace("-", " bis ")} geschätzt und ${good} von 7 geschafft. Gut eingeschätzt! 🎯`), "ok");
+  };
+
+  /* ---------- 3 · Aufgaben-Würfel ---------- */
+  let formelnFertig = false, farbeFertig = false;
+  const wuerfelFertig = () => { if (formelnFertig && farbeFertig) Register.done("wuerfel"); };
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const pick = (arr) => arr[rnd(0, arr.length - 1)];
   const eur = (x) => x.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -224,7 +284,8 @@ document.addEventListener("DOMContentLoaded", () => {
     box2.innerHTML = "";
     const order = gens.map((_, i) => i).sort(() => Math.random() - 0.5);
     Stufen(box2, document.getElementById("fb2"), order.map((i) => gens[i]()).map((L, j, all) =>
-      Object.assign(L, { done: j === all.length - 1 ? T("🏆 Alle Formel-Aufgaben geschafft! Jetzt noch die Farb-Aufgabe darunter.") : T("✔ Richtig!") })));
+      Object.assign(L, { done: j === all.length - 1 ? T("🏆 Alle Formel-Aufgaben geschafft! Jetzt noch die Farb-Aufgabe darunter.") : T("✔ Richtig!") })),
+      { onDone: () => { formelnFertig = true; wuerfelFertig(); } });
   };
   /* Farb-Aufgabe: bedingte Formatierung mit Zufallswerten, ein Wert liegt genau auf der Grenze */
   const fb2f = document.getElementById("fb2f");
@@ -257,6 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
       onOk: (rules, res) => {
         if (!rules.length) return;
         if (cells.every((a) => (res[a] || null) === K.target(calc.get(a)))) {
+          farbeFertig = true; wuerfelFertig();
           feedback(fb2f, T("🏆 Richtig gefärbt – auch die Grenze! Würfel neue Aufgaben oder ab in die Übungsprobe."), "ok"); return;
         }
         if (cells.some((a) => res[a] && res[a] !== K.style)) { feedback(fb2f, T("Die Farbe stimmt nicht. Prüfe die Vorlage."), "hint"); return; }
@@ -270,7 +332,7 @@ document.addEventListener("DOMContentLoaded", () => {
   farbe();
 
   /* ---------- 4 · Große Wiederholung ---------- */
-  quiz(document.getElementById("quiz"), [
+  const check = [
     { q: "Eine Zelle zeigt <code>#DIV/0!</code>. Was ist los?",
       options: ["Es wird durch 0 oder eine leere Zelle geteilt", "Die Zahl ist zu groß", "Text in einer Formel"], right: 0,
       why: "DIV = dividieren. Durch 0 kann man nicht teilen.",
@@ -303,7 +365,26 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["gelb", "rot"], right: 0,
       why: "Die erste passende Bedingung gewinnt. Darum gehört die strengste nach oben.",
       miss: [null, "10 passt zu beiden. Aber Bedingung 1 kommt zuerst und gewinnt."] },
+  ];
+  quiz(document.getElementById("quiz"), check, { onDone: () => Register.done("check") });
+
+  /* ---------- ★ · Minispiel als Belohnung ---------- */
+  // Rettungsfragen: die große Wiederholung plus neue Fragen quer durch Klasse 9
+  const rettung = check.concat([
+    { q: "Eine Zelle zeigt <code>###</code>. Was hilft?",
+      options: ["Die Spalte breiter machen.", "Die Formel löschen.", "Durch 0 teilen."], right: 0,
+      why: "### heißt: Die Zahl passt nicht in die Spalte." },
+    { q: "Preis in B5, Rabatt 20 % in B2. Welche Formel rechnet den neuen Preis?",
+      options: ["<code>=B5*(1-$B$2)</code>", "<code>=B5-20</code>", "<code>=B5*$B$2</code>"], right: 0,
+      why: "100 % − 20 % = 80 % bleiben übrig." },
+    { q: "In B5 steht 12, in B1 auch 12. Was zeigt <code>=WENN(B5&gt;=$B$1;\"ja\";\"nein\")</code>?",
+      options: ["ja", "nein", "<code>#NAME?</code>"], right: 0,
+      why: "&gt;= heißt größer oder gleich. 12 ist gleich 12." },
+    { q: "Welche Vorlage färbt die Zelle rot?",
+      options: ["Schlecht", "Gut", "Neutral"], right: 0,
+      why: "Gut = grün · Neutral = gelb · Schlecht = rot" },
   ]);
+  Spiel(document.getElementById("spiel1"), { key: "k9-08", minuten: 5, nachfuellen: "check", after: "ueben", fragen: rettung });
 });
 </script>
 <script>
@@ -343,12 +424,19 @@ document.addEventListener("DOMContentLoaded", () => {
       why: "Die bedingte Formatierung prüft jede Zahl neu und passt die Farbe selbst an.",
       miss: ["Die Farbe vom Farbeimer bleibt, auch wenn sich die Note ändert.", null, "WENN schreibt ein Ergebnis in eine Zelle. Färben kann WENN nicht."] },
     { type: "wahl", href: "07-bedingte-formatierung-2.html", title: "7 · Bedingte Formatierung 2",
-      q: "Akku-Ampel: unter 50 % gelb, unter 20 % rot. Welche Regel muss <strong>oben</strong> stehen, damit 15 % rot wird?",
+      q: "Energie-Ampel: unter 50 % gelb, unter 20 % rot. Welche Regel muss <strong>oben</strong> stehen, damit 15 % rot wird?",
       options: ["kleiner als 20 % → rot", "kleiner als 50 % → gelb", "Das ist egal."], right: 0,
       why: "Calc nimmt die erste Regel, die passt. Die strengere Regel kommt nach oben.",
-      miss: [null, "15 % ist auch kleiner als 50 %. Dann bleibt der Akku gelb.", "Calc nimmt die erste Regel, die passt. Die Reihenfolge ist wichtig."] },
+      miss: [null, "15 % ist auch kleiner als 50 %. Dann bleibt die Zelle gelb.", "Calc nimmt die erste Regel, die passt. Die Reihenfolge ist wichtig."] },
   ], { mode: "diagnose", key: "k9-fit", allGood: "🏆 Alles sitzt. Weiter mit dem Aufgaben-Würfel!",
-       tip: "Lies dort das Merke und mach das Labor noch einmal. Dann komm hierher zurück." });
+       tip: "Lies dort das Merke und mach das Labor noch einmal. Dann komm hierher zurück.",
+       onDone: () => setTimeout(() => { if (window.vergleicheSchaetzung) window.vergleicheSchaetzung(); Register.done("stand"); }, 0) });
+});
+</script>
+<script>
+/* Register erst bauen, wenn alle Übungen fertig aufgebaut sind */
+document.addEventListener("DOMContentLoaded", () => {
+  Register(document.getElementById("lernen"), { key: "k9-08", after: "ueben", nr: "9.8" });
 });
 </script>
 </body>
