@@ -300,5 +300,6 @@
  "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Готово! У тебе <strong>5 хвилин</strong> часу на гру. Потім продовжуєш у Calc.",
  "🎬 So geht es in Calc": "🎬 Ось як це працює в Calc",
  "Calc meldet einen Fehler.": "Calc повідомляє про помилку.",
- "Daten → Sortieren": "Daten → Sortieren (Дані → Сортувати)"
+ "Daten → Sortieren": "Daten → Sortieren (Дані → Сортувати)",
+ "Gut = grün · Neutral = gelb · Schlecht = rot": "Gut = зелений · Neutral = жовтий · Schlecht = червоний"
 }

@@ -300,5 +300,6 @@
  "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "أحسنت! لديك <strong>5 دقائق</strong> للّعب. بعدها تتابع العمل في Calc.",
  "🎬 So geht es in Calc": "🎬 هكذا يتم ذلك في Calc",
  "Calc meldet einen Fehler.": "Calc يُبلغ عن خطأ.",
- "Daten → Sortieren": "Daten → Sortieren (بيانات ← فرز)"
+ "Daten → Sortieren": "Daten → Sortieren (بيانات ← فرز)",
+ "Gut = grün · Neutral = gelb · Schlecht = rot": "Gut = أخضر · Neutral = أصفر · Schlecht = أحمر"
 }

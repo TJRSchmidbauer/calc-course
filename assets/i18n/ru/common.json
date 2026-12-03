@@ -300,5 +300,6 @@
  "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Готово! У тебя <strong>5 минут</strong> на игру. Потом продолжаешь в Calc.",
  "🎬 So geht es in Calc": "🎬 Вот как это работает в Calc",
  "Calc meldet einen Fehler.": "Calc сообщает об ошибке.",
- "Daten → Sortieren": "Daten → Sortieren (Данные → Сортировка)"
+ "Daten → Sortieren": "Daten → Sortieren (Данные → Сортировка)",
+ "Gut = grün · Neutral = gelb · Schlecht = rot": "Gut = зелёный · Neutral = жёлтый · Schlecht = красный"
 }
