@@ -24,7 +24,15 @@
     let reached = Math.min(Math.max(saved.reached || 0, 0), panels.length - 1);   // weitester Reiter
     let cur = reached;
 
-    const save = () => store.set(key, JSON.stringify({ reached, done: [...done].filter((id) => wait.has(id)) }));
+    // n und fertig liest die Startseite (Fortschritt auf den Karten, „Weiter, wo du warst“).
+    // Gespeichert wird erst, wenn man wirklich weiterkommt – ein Browser ohne Gedächtnis zeigt dort nichts.
+    const save = () => {
+      const last = panels[panels.length - 1].id;
+      const fertig = reached === panels.length - 1 && done.has(last);
+      store.set(key, JSON.stringify({ reached, done: [...done].filter((id) => wait.has(id)), n: panels.length, fertig }));
+      if (opts.key) store.set("calc-zuletzt", opts.key);
+    };
+    const hadState = store.get(key) !== null;
 
     const bar = document.createElement("div");
     bar.className = "reg-tabs";
@@ -119,6 +127,7 @@
     });
 
     show(cur, false);
+    if (hadState) save();   // ältere Stände um n/fertig ergänzen, diese Lektion als zuletzt besucht merken
   }
 
   /** Meldet: Schritt mit dieser id ist bearbeitet – „Weiter“ erscheint. */

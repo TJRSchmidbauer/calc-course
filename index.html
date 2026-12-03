@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="assets/kurs.css?v=7f29f4705b">
 <script src="assets/i18n.js?v=e2dd6b353a" data-page="index" data-langs="de,en,uk,ar,ru,tr,fa,ro,sq,pl,vi,fr,es,bs"></script>
 <script src="assets/kurs.js?v=2bce36b407"></script>
+<script src="assets/start.js?v=2bb21b0843"></script>
 <style>
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
   .unit { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; }
@@ -62,6 +63,103 @@
     .jg-tab .voll, .jg-label { display: none; }
     .jg-tabs { padding: 6px 6px 0; gap: 4px; }
   }
+
+  /* ---------- Startseite: Kopf mit lebendiger Mini-Tabelle ---------- */
+  .start-hero { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; align-items: center; padding-top: 22px; }
+  .start-hero .lead { font-size: 18px; color: var(--text); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+  #weiter[hidden] { display: none; }
+  .weiter-btn { display: inline-flex; align-items: center; gap: 12px; margin-top: 14px; padding: 10px 18px 10px 12px; border-radius: 14px;
+    background: var(--basis); color: #fff; text-decoration: none; box-shadow: var(--shadow); }
+  .weiter-btn:hover { filter: brightness(1.08); }
+  .weiter-btn .w-play { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.22); font-size: 15px; flex: none; }
+  .weiter-btn small { display: block; font-size: 13px; opacity: .9; }
+  .weiter-btn strong { font-size: 17px; }
+  :root[data-theme="dark"] .weiter-btn { color: #0d1a10; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .weiter-btn { color: #0d1a10; } }
+  .demo { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px; }
+  .demo .ui { margin: 0; font-size: 13px; }
+  .demo .ui-bar > span { padding: 4px 7px; }
+  .demo .ui-ref { width: 30px; font-weight: 700; }
+  .demo .ui-fx { color: var(--muted); font-style: italic; }
+  .demo .ui-in { min-height: 1.4em; white-space: nowrap; overflow: hidden; }
+  .demo .ui-grid th, .demo .ui-grid td { height: 24px; padding: 0 5px; white-space: nowrap; }
+  .demo .ui-grid td { text-align: start; }
+  .demo .ui-grid td[data-c^="B"] { text-align: end; font-variant-numeric: tabular-nums; }
+  .demo .ui-grid { table-layout: fixed; }
+  .demo .ui-grid th:first-child { width: 24px; }
+  .demo .ui-grid th:nth-child(2) { width: 34%; }
+  .demo .ui-grid th:nth-child(3), .demo .ui-grid th:nth-child(4) { width: 29%; }
+  .demo .ui-grid td { overflow: hidden; }
+  .demo td.kopf { font-weight: 700; }
+  .demo td.rng { background: var(--info-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+  .demo td.ok { background: var(--ok-bg); color: var(--ok-fg); font-weight: 700; }
+  .demo td.no { background: #fbd5d3; color: #9b1c17; font-weight: 700; }
+  :root[data-theme="dark"] .demo td.no { background: #4a1f1d; color: #ffb4ae; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .demo td.no { background: #4a1f1d; color: #ffb4ae; } }
+  .demo td.pop { animation: d-pop .45s ease-out; }
+  @keyframes d-pop { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  .d-chart { display: block; width: 100%; height: auto; margin-top: 6px; }
+  .d-chart text { font-size: 13px; fill: var(--muted); text-anchor: middle; }
+  .d-axis { stroke: var(--line); stroke-width: 1.5; }
+  .d-bar { --h: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--h)); transition: transform .7s cubic-bezier(.2,.8,.3,1.2); }
+  .d-bar.b1 { fill: var(--ch1); } .d-bar.b2 { fill: var(--ch2); } .d-bar.b3 { fill: var(--ch3); }
+  .demo-cap { min-height: 2.6em; margin: 4px 2px 0; font-size: 14.5px; font-weight: 700; color: var(--navy); }
+  .demo-cap.neu { animation: d-cap .35s ease-out; }
+  @keyframes d-cap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .demo td.pop, .demo-cap.neu { animation: none; } .d-bar { transition: none; } }
+  @media (max-width: 760px) {
+    .start-hero { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .demo { max-width: 380px; }
+    .d-chart { display: none; }
+  }
+  .note.after-units { margin: 18px 2px 0; }
+
+  /* ---------- Lektionskarten mit Bild ---------- */
+  #jg-k8 { --c: var(--basis); }
+  #jg-k9 { --c: var(--accent); }
+  #zusatz { --c: var(--expedition); }
+  .unit { position: relative; min-height: 76px; padding-inline-start: 80px; align-items: center; transition: transform .12s, box-shadow .12s, border-color .12s; }
+  a.unit:hover { border-color: var(--c); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .unit::before, .unit::after { content: ""; position: absolute; inset-inline-start: 12px; top: 50%; width: 52px; height: 52px; margin-top: -26px; border-radius: 14px; }
+  .unit::before { background: color-mix(in srgb, var(--c) 13%, var(--surface)); }
+  .unit::after { background: var(--c); -webkit-mask: var(--ico) center / 30px no-repeat; mask: var(--ico) center / 30px no-repeat; }
+  .unit .no, a.unit .no, #zusatz a.unit .no { position: absolute; inset-inline-start: 5px; top: 50%; margin-top: 11px; z-index: 1; width: auto; min-width: 22px; height: 22px;
+    padding: 0 5px; border-radius: 11px; font-size: 12.5px; background: var(--c); color: var(--surface); border: 2px solid var(--surface); box-sizing: content-box; }
+  #zusatz a.unit .no { font-size: 11px; }
+  .unit strong { font-size: 16.5px; }
+  .unit.spiel strong::after { content: " 🎮"; font-size: 14px; }
+  /* Fortschritt (nur wenn der Browser sich etwas gemerkt hat) */
+  .unit.dran { background-image: linear-gradient(var(--c), var(--c)); background-repeat: no-repeat; background-size: var(--p, 0%) 4px; background-position: 0 100%; }
+  [dir="rtl"] .unit.dran { background-position: 100% 100%; }
+  .unit.fertig .no { font-size: 0 !important; background: var(--basis); }
+  .unit.fertig .no::after { content: "✓"; font-size: 13px; font-weight: 900; }
+  .unit.fertig { border-color: color-mix(in srgb, var(--basis) 50%, var(--line)); }
+  .unit[data-ico="zellen"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='16' rx='2'/><path d='M9 4v16M15 4v16M3 9.3h18M3 14.7h18'/><rect x='9' y='9.3' width='6' height='5.4' stroke-width='3.2'/></svg>"); }
+  .unit[data-ico="formel"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3 9.5h7M3 14.5h7M17.5 4.5v8M13.5 8.5h8M13.5 18.5h8'/></svg>"); }
+  .unit[data-ico="summe"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M18 5H6.5l6.5 7-6.5 7H18'/></svg>"); }
+  .unit[data-ico="ausfuellen"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3' width='11' height='7' rx='1.5'/><rect x='13' y='8' width='4' height='4' rx='.5' stroke-width='1.6'/><path d='M15 14v7M11.5 17.5 15 21l3.5-3.5'/><path d='M4 14h6M4 18h4' stroke-dasharray='2 2'/></svg>"); }
+  .unit[data-ico="anker"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='2.2'/><path d='M12 7.2V21M8 11h8M4.5 14c0 4 3.3 7 7.5 7s7.5-3 7.5-7'/></svg>"); }
+  .unit[data-ico="diagramm"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3 20.5h18'/><path d='M6.5 20v-6M10.5 20V9M14.5 20v-8M18.5 20V5' stroke-width='3'/></svg>"); }
+  .unit[data-ico="bus"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='3.5' width='16' height='14' rx='3'/><path d='M4 11h16M9 3.5v7.5M15 3.5v7.5'/><circle cx='8' cy='19.5' r='1.6'/><circle cx='16' cy='19.5' r='1.6'/></svg>"); }
+  .unit[data-ico="lupe"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><circle cx='10' cy='10' r='6.5'/><path d='M15 15l6 6M10 6.8v3.8M10 13.1v.2'/></svg>"); }
+  .unit[data-ico="prozent"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M19 5 5 19'/><circle cx='7' cy='7' r='2.6'/><circle cx='17' cy='17' r='2.6'/></svg>"); }
+  .unit[data-ico="frage"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.5 21.5 12 12 21.5 2.5 12z'/><path d='M9.8 10a2.3 2.3 0 1 1 3 2.2c-.5.2-.8.6-.8 1.1v.4M12 16.3v.2'/></svg>"); }
+  .unit[data-ico="weg"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M12 21v-8M12 13 5.5 6.5M12 13l6.5-6.5M5 11V6h5M19 11V6h-5'/></svg>"); }
+  .unit[data-ico="grenze"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3 11h18' stroke-dasharray='2.5 2.5'/><path d='M3 18l4.5-4 3.5 2.5 4-8.5 2.5 3L21 6'/></svg>"); }
+  .unit[data-ico="roller"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='3.5' y='3' width='14' height='6' rx='1.5'/><path d='M17.5 6h3v5.5H12V14'/><rect x='10.3' y='14' width='3.4' height='7' rx='1'/></svg>"); }
+  .unit[data-ico="ampel"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='7.5' y='2' width='9' height='20' rx='3'/><circle cx='12' cy='7' r='1.8'/><circle cx='12' cy='12' r='1.8'/><circle cx='12' cy='17' r='1.8'/></svg>"); }
+  .unit[data-ico="probe"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='4' width='14' height='17' rx='2'/><path d='M9 4V2.8h6V4M8.8 13l2.3 2.3 4.4-4.6'/></svg>"); }
+  .unit[data-ico="striche"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 5v14M9.5 5v14M13.5 5v14M17.5 5v14M3 16.5 20 7.5'/></svg>"); }
+  .unit[data-ico="geldbeutel"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='7' width='18' height='13' rx='2.5'/><path d='M6 7l9.5-3.5L17 7M15.5 13.5h2.5'/></svg>"); }
+  .unit[data-ico="trichter"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3 4.5h18l-7 8.5v6l-4 2v-8z'/></svg>"); }
+  .unit[data-ico="drucker"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M7 9V3h10v6'/><rect x='3' y='9' width='18' height='8' rx='2'/><path d='M7 14h10v7H7z'/></svg>"); }
+  .unit[data-ico="schein"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='2.5' y='6' width='19' height='12' rx='2'/><circle cx='12' cy='12' r='2.8'/><path d='M6 9v.1M18 15v.1'/></svg>"); }
+  .unit[data-ico="handy"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='7' y='2.5' width='10' height='19' rx='2.2'/><path d='M10.8 18h2.4'/></svg>"); }
+  .unit[data-ico="nachschlagen"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='11' height='16' rx='1.5'/><path d='M3 9.3h11M3 14.7h11M8.5 4v16M14 12h7M18 8.5l3.5 3.5-3.5 3.5'/></svg>"); }
+  .unit[data-ico="kalender"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2'/></svg>"); }
+  .unit[data-ico="text"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M2.5 19 7.5 5l5 14M4.3 14h6.4'/><circle cx='17.5' cy='15.5' r='3.3'/><path d='M20.8 11.5v7.5'/></svg>"); }
+  .unit[data-ico="wuerfel"] { --ico: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='3.5'/><path d='M8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01' stroke-width='3.2'/></svg>"); }
 </style>
 </head>
 <body>
@@ -73,10 +171,39 @@
   </div>
 </header>
 <main class="wrap">
-  <section class="hero" style="padding-top:24px">
-    <h1>Tabellenkalkulation lernen – Schritt für Schritt</h1>
-    <p class="lead">Hier lernst du LibreOffice Calc Schritt für Schritt. Jeder Baustein hat eine kurze Erklärung, eine Übung hier im Browser und eine Übungsdatei. Die Datei zeigt dir selbst, ob du richtig liegst. Lösungen gibt es auch.</p>
-    <p class="note">Die Übungen hier im Browser gehen sofort, ohne etwas zu installieren. Für die Übungsdateien brauchst du LibreOffice – kostenlos für Windows, Mac und Linux auf <a href="https://de.libreoffice.org/download/download/">libreoffice.org</a>.</p>
+  <section class="hero start-hero">
+    <div class="hero-text">
+      <h1>Tabellenkalkulation lernen – Schritt für Schritt</h1>
+      <p class="lead">Calc rechnet für dich – du musst ihm nur sagen, wie. Hier lernst du das Schritt für Schritt: mit Übungen im Browser und Übungsdateien, die dir selbst zeigen, ob du richtig liegst.</p>
+      <div class="chips">
+        <span class="chip">Klasse 8 und 9</span>
+        <span class="chip">läuft im Browser, auch am Handy</span>
+        <span class="chip">🎮 Minispiel als Belohnung</span>
+      </div>
+      <div id="weiter" hidden></div>
+    </div>
+    <figure class="demo" id="demo" aria-hidden="true">
+      <div class="ui">
+        <div class="ui-bar"><span class="ui-ref"></span><span class="ui-fx">ƒx</span><span class="ui-in"></span></div>
+        <table class="ui-grid">
+          <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+          <tr><th>1</th><td class="kopf">Kinoabend</td><td class="kopf">Preis</td><td></td></tr>
+          <tr><th>2</th><td>Ticket</td><td data-c="B2">9,50 €</td><td></td></tr>
+          <tr><th>3</th><td>Popcorn</td><td data-c="B3">4,50 €</td><td></td></tr>
+          <tr><th>4</th><td>Getränk</td><td data-c="B4">3,00 €</td><td></td></tr>
+          <tr><th>5</th><td class="kopf">Summe</td><td data-c="B5"></td><td data-c="C5"></td></tr>
+          <tr><th>6</th><td>Budget</td><td>20,00 €</td><td></td></tr>
+        </table>
+      </div>
+      <svg class="d-chart" viewBox="0 0 300 96" role="presentation">
+        <line x1="10" y1="76" x2="290" y2="76" class="d-axis"/>
+        <rect class="d-bar b1" x="35" y="6" width="56" height="70" rx="3"/>
+        <rect class="d-bar b2" x="122" y="6" width="56" height="70" rx="3"/>
+        <rect class="d-bar b3" x="209" y="6" width="56" height="70" rx="3"/>
+        <text x="63" y="92">Ticket</text><text x="150" y="92">Popcorn</text><text x="237" y="92">Getränk</text>
+      </svg>
+      <figcaption class="demo-cap"></figcaption>
+    </figure>
   </section>
 
   <nav class="jg-tabs" aria-label="Wähle deine Klasse">
@@ -91,27 +218,27 @@
   <section class="card jg" id="jg-k8" role="tabpanel" data-jg="k8">
     <h2>Klasse 8 · Grundlagen</h2>
     <div class="grid">
-      <a class="unit" data-key="k8-01" href="k8/01-erste-schritte.html"><span class="no">1</span><span><strong>Erste Schritte</strong><small>Zellen, Eingeben, Formatieren</small></span></a>
-      <a class="unit" data-key="k8-02" href="k8/02-erste-formeln.html"><span class="no">2</span><span><strong>Erste Formeln</strong><small>=, Grundrechenarten, Zellbezug statt Zahl</small></span></a>
-      <a class="unit" data-key="k8-03" href="k8/03-funktionen.html"><span class="no">3</span><span><strong>Funktionen</strong><small>SUMME, MITTELWERT, MIN, MAX</small></span></a>
-      <a class="unit" data-key="k8-04" href="k8/04-ausfuellen.html"><span class="no">4</span><span><strong>Ausfüllen</strong><small>Formeln ziehen, relative Bezüge</small></span></a>
-      <a class="unit" data-key="k8-05" href="k8/05-absolute-bezuege.html"><span class="no">5</span><span><strong>Absolute Bezüge</strong><small>Das $ als Anker</small></span></a>
-      <a class="unit" data-key="k8-06" href="k8/06-diagramme.html"><span class="no">6</span><span><strong>Diagramme</strong><small>Das passende Diagramm wählen</small></span></a>
-      <a class="unit" data-key="k8-07" href="k8/07-projekt-klassenfahrt.html"><span class="no">7–8</span><span><strong>Projekt</strong><small>Klassenfahrt planen</small></span></a>
+      <a class="unit" data-ico="zellen" data-key="k8-01" href="k8/01-erste-schritte.html"><span class="no">1</span><span><strong>Erste Schritte</strong><small>Zellen, Eingeben, Formatieren</small></span></a>
+      <a class="unit" data-ico="formel" data-key="k8-02" href="k8/02-erste-formeln.html"><span class="no">2</span><span><strong>Erste Formeln</strong><small>=, Grundrechenarten, Zellbezug statt Zahl</small></span></a>
+      <a class="unit" data-ico="summe" data-key="k8-03" href="k8/03-funktionen.html"><span class="no">3</span><span><strong>Funktionen</strong><small>SUMME, MITTELWERT, MIN, MAX</small></span></a>
+      <a class="unit" data-ico="ausfuellen" data-key="k8-04" href="k8/04-ausfuellen.html"><span class="no">4</span><span><strong>Ausfüllen</strong><small>Formeln ziehen, relative Bezüge</small></span></a>
+      <a class="unit spiel" data-ico="anker" data-key="k8-05" href="k8/05-absolute-bezuege.html"><span class="no">5</span><span><strong>Absolute Bezüge</strong><small>Das $ als Anker</small></span></a>
+      <a class="unit" data-ico="diagramm" data-key="k8-06" href="k8/06-diagramme.html"><span class="no">6</span><span><strong>Diagramme</strong><small>Das passende Diagramm wählen</small></span></a>
+      <a class="unit" data-ico="bus" data-key="k8-07" href="k8/07-projekt-klassenfahrt.html"><span class="no">7–8</span><span><strong>Projekt</strong><small>Klassenfahrt planen</small></span></a>
     </div>
   </section>
 
   <section class="card jg" id="jg-k9" role="tabpanel" data-jg="k9">
     <h2>Klasse 9 · Vertiefung</h2>
     <div class="grid">
-      <a class="unit" data-key="k9-01" href="k9/01-fehlerdetektiv.html"><span class="no">1</span><span class="t"><strong>Fehlerdetektiv</strong><small>Wiederholung Klasse 8</small></span></a>
-      <a class="unit" data-key="k9-02" href="k9/02-prozentrechnung.html"><span class="no">2</span><span class="t"><strong>Prozentrechnung</strong><small>Rabatt, Mehrwertsteuer</small></span></a>
-      <a class="unit" data-key="k9-03" href="k9/03-wenn.html"><span class="no">3</span><span class="t"><strong>WENN 1</strong><small>Calc stellt eine Ja/Nein-Frage</small></span></a>
-      <a class="unit" data-key="k9-04" href="k9/04-wenn-rechnen.html"><span class="no">4</span><span class="t"><strong>WENN 2</strong><small>Dann und Sonst rechnen</small></span></a>
-      <a class="unit" data-key="k9-05" href="k9/05-wenn-grenzen.html"><span class="no">5</span><span class="t"><strong>WENN 3</strong><small>Grenzen in Zellen, Probe-Training</small></span></a>
-      <a class="unit" data-key="k9-06" href="k9/06-bedingte-formatierung.html"><span class="no">6</span><span class="t"><strong>Bedingte Formatierung 1</strong><small>Calc färbt selbst</small></span></a>
-      <a class="unit" data-key="k9-07" href="k9/07-bedingte-formatierung-2.html"><span class="no">7</span><span class="t"><strong>Bedingte Formatierung 2</strong><small>Ampel, Text, Grenzen</small></span></a>
-      <a class="unit" href="k9/08-fit-fuer-die-probe.html"><span class="no">8</span><span class="t"><strong>Fit für die Probe</strong><small>Übungsprobe, Aufgaben-Würfel</small></span></a>
+      <a class="unit" data-ico="lupe" data-key="k9-01" href="k9/01-fehlerdetektiv.html"><span class="no">1</span><span class="t"><strong>Fehlerdetektiv</strong><small>Wiederholung Klasse 8</small></span></a>
+      <a class="unit" data-ico="prozent" data-key="k9-02" href="k9/02-prozentrechnung.html"><span class="no">2</span><span class="t"><strong>Prozentrechnung</strong><small>Rabatt, Mehrwertsteuer</small></span></a>
+      <a class="unit" data-ico="frage" data-key="k9-03" href="k9/03-wenn.html"><span class="no">3</span><span class="t"><strong>WENN 1</strong><small>Calc stellt eine Ja/Nein-Frage</small></span></a>
+      <a class="unit" data-ico="weg" data-key="k9-04" href="k9/04-wenn-rechnen.html"><span class="no">4</span><span class="t"><strong>WENN 2</strong><small>Dann und Sonst rechnen</small></span></a>
+      <a class="unit spiel" data-ico="grenze" data-key="k9-05" href="k9/05-wenn-grenzen.html"><span class="no">5</span><span class="t"><strong>WENN 3</strong><small>Grenzen in Zellen, Probe-Training</small></span></a>
+      <a class="unit spiel" data-ico="roller" data-key="k9-06" href="k9/06-bedingte-formatierung.html"><span class="no">6</span><span class="t"><strong>Bedingte Formatierung 1</strong><small>Calc färbt selbst</small></span></a>
+      <a class="unit spiel" data-ico="ampel" data-key="k9-07" href="k9/07-bedingte-formatierung-2.html"><span class="no">7</span><span class="t"><strong>Bedingte Formatierung 2</strong><small>Ampel, Text, Grenzen</small></span></a>
+      <a class="unit spiel" data-ico="probe" data-key="k9-08" href="k9/08-fit-fuer-die-probe.html"><span class="no">8</span><span class="t"><strong>Fit für die Probe</strong><small>Übungsprobe, Aufgaben-Würfel</small></span></a>
     </div>
   </section>
 
@@ -120,18 +247,19 @@
     <h2>Zusatzmodule · freiwillig</h2>
     <p class="lead">Für alle, die mehr wollen – nach Klasse 9 oder zwischendurch. Jedes Modul steht für sich.</p>
     <div class="grid">
-      <a class="unit" href="extra/01-zaehlenwenn.html"><span class="no">★</span><span class="t"><strong>ZÄHLENWENN</strong><small>Zählen, was passt</small></span></a>
-      <a class="unit" href="extra/02-haushaltsbuch.html"><span class="no">★</span><span class="t"><strong>Haushaltsbuch</strong><small>Mein Geld im Griff</small></span></a>
-      <a class="unit" href="extra/03-sortieren-filtern.html"><span class="no">★</span><span class="t"><strong>Sortieren &amp; Filtern</strong><small>Große Tabellen bändigen</small></span></a>
-      <a class="unit" href="extra/04-drucken.html"><span class="no">★</span><span class="t"><strong>Drucken wie ein Profi</strong><small>Alles auf eine Seite</small></span></a>
-      <a class="unit" href="extra/05-brutto-netto.html"><span class="no">★</span><span class="t"><strong>Brutto und Netto</strong><small>Was bleibt vom Ausbildungsgehalt?</small></span></a>
-      <a class="unit" href="extra/06-handyvertrag.html"><span class="no">★</span><span class="t"><strong>Handyvertrag-Vergleich</strong><small>Projekt: Welcher Tarif passt?</small></span></a>
-      <a class="unit" href="extra/07-sverweis.html"><span class="no">★</span><span class="t"><strong>SVERWEIS</strong><small>Calc schlägt nach</small></span></a>
-      <a class="unit" href="extra/08-datum.html"><span class="no">★</span><span class="t"><strong>Datum &amp; Zeit</strong><small>Wie viele Tage bis zu den Ferien?</small></span></a>
-      <a class="unit" href="extra/09-text.html"><span class="no">★</span><span class="t"><strong>Text-Tricks</strong><small>Namen und E-Mail-Adressen bauen</small></span></a>
-      <a class="unit" href="extra/10-zufall.html"><span class="no">★</span><span class="t"><strong>Zufall &amp; Spiele</strong><small>Würfel, Glücksrad, Lotto</small></span></a>
+      <a class="unit" data-ico="striche" href="extra/01-zaehlenwenn.html"><span class="no">★</span><span class="t"><strong>ZÄHLENWENN</strong><small>Zählen, was passt</small></span></a>
+      <a class="unit" data-ico="geldbeutel" href="extra/02-haushaltsbuch.html"><span class="no">★</span><span class="t"><strong>Haushaltsbuch</strong><small>Mein Geld im Griff</small></span></a>
+      <a class="unit" data-ico="trichter" href="extra/03-sortieren-filtern.html"><span class="no">★</span><span class="t"><strong>Sortieren &amp; Filtern</strong><small>Große Tabellen bändigen</small></span></a>
+      <a class="unit" data-ico="drucker" href="extra/04-drucken.html"><span class="no">★</span><span class="t"><strong>Drucken wie ein Profi</strong><small>Alles auf eine Seite</small></span></a>
+      <a class="unit" data-ico="schein" href="extra/05-brutto-netto.html"><span class="no">★</span><span class="t"><strong>Brutto und Netto</strong><small>Was bleibt vom Ausbildungsgehalt?</small></span></a>
+      <a class="unit" data-ico="handy" href="extra/06-handyvertrag.html"><span class="no">★</span><span class="t"><strong>Handyvertrag-Vergleich</strong><small>Projekt: Welcher Tarif passt?</small></span></a>
+      <a class="unit" data-ico="nachschlagen" href="extra/07-sverweis.html"><span class="no">★</span><span class="t"><strong>SVERWEIS</strong><small>Calc schlägt nach</small></span></a>
+      <a class="unit" data-ico="kalender" href="extra/08-datum.html"><span class="no">★</span><span class="t"><strong>Datum &amp; Zeit</strong><small>Wie viele Tage bis zu den Ferien?</small></span></a>
+      <a class="unit" data-ico="text" href="extra/09-text.html"><span class="no">★</span><span class="t"><strong>Text-Tricks</strong><small>Namen und E-Mail-Adressen bauen</small></span></a>
+      <a class="unit" data-ico="wuerfel" href="extra/10-zufall.html"><span class="no">★</span><span class="t"><strong>Zufall &amp; Spiele</strong><small>Würfel, Glücksrad, Lotto</small></span></a>
     </div>
   </section>
+    <p class="note after-units">Die Übungen hier im Browser gehen sofort, ohne etwas zu installieren. Für die Übungsdateien brauchst du LibreOffice – kostenlos für Windows, Mac und Linux auf <a href="https://de.libreoffice.org/download/download/">libreoffice.org</a>.</p>
 </main>
 <footer>
   <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
