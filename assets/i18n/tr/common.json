@@ -299,5 +299,6 @@
  "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Mini oyun <span class=\"chip\">5 dk</span>",
  "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Başardın! <strong>5 dakika</strong> oyun süren var. Sonra Calc'ta devam ediyorsun.",
  "🎬 So geht es in Calc": "🎬 Calc'ta böyle yapılır",
- "Calc meldet einen Fehler.": "Calc bir hata bildiriyor."
+ "Calc meldet einen Fehler.": "Calc bir hata bildiriyor.",
+ "Daten → Sortieren": "Daten → Sortieren (Veri → Sırala)"
 }

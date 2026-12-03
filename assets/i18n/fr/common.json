@@ -299,5 +299,6 @@
  "★ Minispiel 5 Min": "<span class=\"step-no\">★</span> Mini-jeu <span class=\"chip\">5 min</span>",
  "Geschafft! Du hast 5 Minuten Spielzeit. Danach geht es in Calc weiter.": "Bravo ! Tu as <strong>5 minutes</strong> de jeu. Ensuite, tu continues dans Calc.",
  "🎬 So geht es in Calc": "🎬 Voici comment faire dans Calc",
- "Calc meldet einen Fehler.": "Calc signale une erreur."
+ "Calc meldet einen Fehler.": "Calc signale une erreur.",
+ "Daten → Sortieren": "Daten → Sortieren (Données → Trier)"
 }
