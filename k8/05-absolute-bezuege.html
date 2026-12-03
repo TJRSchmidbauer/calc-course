@@ -28,6 +28,8 @@
 <script src="../assets/minicalc.js?v=5ec8dedc65" defer></script>
 <script src="../assets/register.js?v=f5015f104c" defer></script>
 <script src="../assets/wdh.js?v=5e83a5da7d" defer></script>
+<script src="../assets/anim.js?v=01869e7fce" defer></script>
+<script src="../assets/spiel.js?v=3c16c9bae5" defer></script>
 </head>
 <body>
 
@@ -61,7 +63,6 @@
       <span class="chip">⏱ ca. 37 Minuten</span>
       <span class="chip">Vorwissen: Formeln ausfüllen</span>
     </div>
-    <p class="erklaerung">Beim Ziehen wandert die Formel mit. Meistens ist das richtig. Aber manche Zellen sollen für alle Zeilen gelten, zum Beispiel der Stundenlohn. Mit dem <code>$</code> hältst du so eine Zelle fest.</p>
   </section>
 
   <!-- Calc-Wörter: kleine Wortliste (DaZ) -->
@@ -83,17 +84,10 @@
 
   <!-- Lernschritte als Register (register.js) -->
   <div id="lernen">
-  <!-- 0 · Weißt du noch? -->
-  <section class="card wdh" id="wdh" data-tab="Weißt du noch?" data-wait>
-    <h2><span class="step-no">↺</span> Weißt du noch? <span class="chip">2 Min</span></h2>
-    <p class="lead">Zwei Aufgaben zu früheren Bausteinen. Ohne Nachschauen!</p>
-    <div id="wdh-box"></div>
-  </section>
-
   <!-- 1 · Vorhersage -->
-  <section class="card" id="problem" data-tab="Das Problem" data-wait>
-    <h2><span class="step-no">1</span> Das Problem <span class="chip">5 Min</span></h2>
-    <p class="lead">Lena jobbt in den Ferien in einer Eisdiele und bekommt 11 € pro Stunde. In C5 hat sie ihren Verdienst für Montag ausgerechnet: <code>=B5*B2</code> → 4 × 11 € = 44 €. Du musst nichts eintippen.</p>
+  <section class="card" id="problem" data-tab="Start" data-wait>
+    <h2><span class="step-no">1</span> Lenas Ferienjob <span class="chip">4 Min</span></h2>
+    <p class="lead">🍦 Lena jobbt in den Ferien in einer Eisdiele und bekommt 11 € pro Stunde. In C5 hat sie ihren Verdienst für Montag ausgerechnet: <code>=B5*B2</code> → 4 × 11 € = 44 €. Du musst nichts eintippen.</p>
     <div class="bild-wrap" id="bild1"></div>
     <div id="calc1" hidden></div>
     <p><strong>Überleg:</strong> Lena zieht die Formel nach unten bis C9. Was steht dann in <strong>C6</strong> (Dienstag)?</p>
@@ -104,15 +98,20 @@
       <button type="button" class="choice" data-v="?">Keine Ahnung – zeig's mir!</button>
     </div>
     <p class="fb" id="fb1" aria-live="polite"></p>
+    <p class="note">🏁 Heute lernst du den Anker <code>$</code>: Damit rechnet jede Zeile richtig. Am Ende des Lernblocks wartet ein Minispiel auf dich.</p>
+  </section>
+
+  <!-- 0 · Weißt du noch? -->
+  <section class="card wdh" id="wdh" data-tab="Weißt du noch?" data-wait>
+    <h2><span class="step-no">↺</span> Weißt du noch? <span class="chip">2 Min</span></h2>
+    <p class="lead">Zwei Aufgaben zu früheren Bausteinen. Ohne Nachschauen!</p>
+    <div id="wdh-box"></div>
   </section>
 
   <!-- 2 · Erklärung -->
-  <section class="card" id="erklaerung" data-tab="Anker">
-    <h2><span class="step-no">2</span> Die Lösung: das $-Zeichen <span class="chip">5 Min</span></h2>
-    <figure class="video">
-      <video controls playsinline muted preload="metadata" src="../videos/k8-05-absolute-bezuege.mp4"></video>
-      <figcaption><strong>Kurzvideo:</strong> Das $ in 30 Sekunden</figcaption>
-    </figure>
+  <section class="card" id="erklaerung" data-tab="Anker" data-wait>
+    <h2><span class="step-no">2</span> Die Lösung: das $-Zeichen <span class="chip">6 Min</span></h2>
+    <div id="anim1"></div>
     <div class="rule">⚓ Das <code>$</code> ist ein <strong>Anker</strong>.<br><code>$B$2</code> bleibt beim Ausfüllen immer <code>B2</code>.</div>
 
     <p class="recall">💡 <strong>Du kennst das schon:</strong> Ziehst du eine Formel nach unten, zählt Calc die Zeilennummern mit: 5 → 6 → 7.<br>Für die Stunden passt das. Für den Lohn in <strong>B2</strong> passt es <strong>nicht</strong>.</p>
@@ -173,8 +172,15 @@
   <!-- 4 · Kurz-Check -->
   <section class="card" id="check" data-tab="Kurz-Check" data-wait>
     <h2><span class="step-no">4</span> Kurz-Check <span class="chip">5 Min</span></h2>
-    <p class="lead">Vier Fragen. Hast du es verstanden? Dann geht es weiter in Calc.</p>
+    <p class="lead">Vier Fragen. Hast du es verstanden? Dann wartet das Minispiel.</p>
     <div id="quiz"></div>
+  </section>
+
+  <!-- 5 · Belohnung -->
+  <section class="card" id="spiel" data-tab="Spiel">
+    <h2><span class="step-no">★</span> Minispiel <span class="chip">5 Min</span></h2>
+    <p class="lead">Geschafft! Du hast <strong>5 Minuten</strong> Spielzeit. Danach geht es in Calc weiter.</p>
+    <div id="spiel1"></div>
   </section>
   </div>
 
@@ -182,6 +188,11 @@
   <section class="card calc-block" id="ueben">
     <h2><span class="step-no">5</span> Jetzt in LibreOffice Calc <span class="chip">15 Min</span></h2>
     <p class="lead">Jede Aufgabe ist eine eigene Datei. Oben in der Datei steht <strong>✔ FERTIG!</strong>, wenn alles stimmt. Zeig es deiner Lehrkraft.</p>
+    <h3 class="sub">🎬 So geht es in Calc</h3>
+    <figure class="video">
+      <video controls playsinline muted preload="metadata" src="../videos/k8-05-absolute-bezuege.mp4"></video>
+      <figcaption><strong>Kurzvideo:</strong> Das $ in 30 Sekunden</figcaption>
+    </figure>
     <h3 class="sub"><span class="badge basis">Pflicht</span> Das machen alle</h3>
     <div class="dl">
       <a href="../downloads/k8-05-absolute-bezuege-1.ods" download>
@@ -320,6 +331,29 @@ document.addEventListener("DOMContentLoaded", () => {
       b.dataset.v === "0" ? "ok" : "hint");
   });
 
+  /* ---------- 2 · Erklär-Animation an derselben Tabelle ---------- */
+  Anim(document.getElementById("anim1"), {
+    calc: Object.assign(ferienjob(""), { select: "C5" }),
+    intro: "Schau zu: Warum geht beim Ziehen etwas schief – und wie hilft das $? Klick auf Start.",
+    steps: [
+      { say: "In C5 rechnet Lena: Stunden mal Stundenlohn.",
+        run: async (h) => { await h.type("C5", "=B5*B2"); } },
+      { say: "Sie zieht die Formel nach unten bis C9. Schau auf Spalte C!",
+        run: async (h) => { await h.fill("C5", down); } },
+      { say: "C6 zeigt 0 €. Aus B2 wurde <strong>B3</strong> – und B3 ist leer. Der Bezug auf den Lohn ist mitgewandert.",
+        run: async (h) => { h.select("C6"); h.flash(["B3", "C6"]); await h.wait(900); } },
+      { say: "Die Lösung: Das <code>$</code> ist ein <strong>Anker</strong>. In C5 steht jetzt <code>$B$2</code>.",
+        run: async (h) => { await h.type("C5", "=B5*$B$2"); } },
+      { say: "Noch einmal nach unten ziehen …",
+        run: async (h) => { await h.fill("C5", down); } },
+      { say: "Jetzt stimmt jeder Tag. B5 wandert mit zu B6, B7 … <code>$B$2</code> bleibt beim Lohn.",
+        run: async (h) => { h.select("C7"); h.flash(["B2", "C7"]); await h.wait(900); } },
+      { say: "Lena bekommt mehr Lohn: 12,50 €. Sie ändert nur B2 – alles rechnet neu. 🎉",
+        run: async (h) => { await h.type("B2", "12,50"); h.flash(["C5", "C6", "C7", "C8", "C9"]); await h.wait(600); } },
+    ],
+    onDone: () => Register.done("erklaerung"),
+  });
+
   /* ---------- 3 · Ausprobieren ---------- */
   const fb2 = document.getElementById("fb2");
   let filled = false, solved = false;
@@ -382,8 +416,8 @@ document.addEventListener("DOMContentLoaded", () => {
     feedback(fb2, `Klick mal C6 an: Da steht <code>${c.getRaw("C6")}</code>. Der Bezug auf den Stundenlohn ist mitgewandert! Setze in C5 das Anker-Zeichen, z. B. <code>=B5*$B$2</code>, und fülle neu aus.`, "hint");
   });
 
-  /* ---------- 5 · Quiz ---------- */
-  quiz(document.getElementById("quiz"), [
+  /* ---------- 4 · Quiz ---------- */
+  const check = [
     { q: "Der Preis für ein Kinoticket steht in <code>D2</code>. Welche Formel in E5 kannst du für alle Zeilen nach unten ziehen?",
       options: ["<code>=C5*D2</code>", "<code>=C5*$D$2</code>", "<code>=$C$5*$D$2</code>"], right: 1,
       why: "Der Preis steht nur einmal in D2. Darum bekommt D2 den Anker, C5 wandert mit.",
@@ -400,7 +434,26 @@ document.addEventListener("DOMContentLoaded", () => {
       options: ["<kbd>F4</kbd>", "<kbd>Umschalt</kbd> + <kbd>F4</kbd>", "<kbd>Strg</kbd> + <kbd>$</kbd>"], right: 1,
       why: "In LibreOffice Calc ist es Umschalt+F4.",
       miss: ["Fast! Es fehlt eine Taste.", null, "Diese Kombination gibt es nicht."] },
-  ], { onDone: () => Register.done("check") });
+  ];
+  quiz(document.getElementById("quiz"), check, { onDone: () => Register.done("check") });
+
+  /* ---------- ★ · Minispiel als Belohnung ---------- */
+  // Rettungsfragen: der Kurz-Check plus neue Fragen zur Lektion
+  const rettung = check.concat([
+    { q: "In C5 steht <code>=B5*B2</code>. Du ziehst die Formel nach C6. Was steht dann in C6?",
+      options: ["<code>=B6*B3</code>", "<code>=B6*B2</code>", "<code>=B5*B2</code>"], right: 0,
+      why: "Ohne $ wandern beide Bezüge eine Zeile mit." },
+    { q: "Was bedeutet das <code>$</code> in <code>$B$2</code>?",
+      options: ["B2 bleibt beim Ausfüllen fest.", "In B2 steht ein Geldbetrag.", "B2 wird gelöscht."], right: 0,
+      why: "Das $ ist ein Anker – kein Euro-Zeichen." },
+    { q: "Alle Formeln rechnen mit <code>$B$2</code>. Der Stundenlohn ändert sich. Was musst du tun?",
+      options: ["Nur B2 ändern.", "Jede Formel neu schreiben.", "Die Formeln löschen."], right: 0,
+      why: "Alle Formeln holen den Lohn aus B2. Eine Zelle ändern – alles rechnet neu." },
+    { q: "Der Lohn steht in B2. Welche Formel in C5 kannst du nach unten ziehen?",
+      options: ["<code>=B5*$B$2</code>", "<code>=$B$5*B2</code>", "<code>=B5*11</code>"], right: 0,
+      why: "Die Stunden wandern mit, der Lohn bleibt fest. Eine feste Zahl in der Formel rechnet bei einer Lohnerhöhung falsch." },
+  ]);
+  Spiel(document.getElementById("spiel1"), { key: "k8-05", minuten: 5, nachfuellen: "check", after: "ueben", fragen: rettung });
 });
 </script>
 <script>
