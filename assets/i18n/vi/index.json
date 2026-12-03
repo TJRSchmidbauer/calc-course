@@ -1,10 +1,6 @@
 {
  "Calc-Kurs · Tabellenkalkulation lernen": "Khóa học Calc · Học bảng tính",
  "Tabellenkalkulation lernen – Schritt für Schritt": "Học bảng tính – từng bước một",
- "Hier lernst du LibreOffice Calc Schritt für Schritt. Jeder Baustein hat eine kurze Erklärung, eine Übung hier im Browser und eine Übungsdatei. Die Datei zeigt dir selbst, ob du richtig liegst. Lösungen gibt es auch.": "Ở đây bạn học LibreOffice Calc từng bước một. Mỗi phần có một lời giải thích ngắn, một bài tập ngay tại đây trên trình duyệt và một tệp bài tập. Chính tệp đó cho bạn biết bạn làm đúng hay chưa. Cũng có lời giải.",
- "Basis": "Basis (cơ bản)",
- "Plus": "Plus",
- "Freiwillig": "Freiwillig (tự chọn)",
  "Die Übungen hier im Browser gehen sofort, ohne etwas zu installieren. Für die Übungsdateien brauchst du LibreOffice – kostenlos für Windows, Mac und Linux auf libreoffice.org.": "Các bài tập ở đây trên trình duyệt chạy được ngay, không cần cài đặt gì. Để mở tệp bài tập, bạn cần LibreOffice – miễn phí cho Windows, Mac và Linux tại <a href=\"https://de.libreoffice.org/download/download/\">libreoffice.org</a>.",
  "Wähle deine Klasse:": "Chọn lớp của bạn:",
  "Klasse 8": "<span class=\"voll\">Lớp </span>8<span class=\"prog\"></span>",
@@ -39,5 +35,17 @@
  "4WENN 2Dann und Sonst rechnen": "<span class=\"no\">4</span><span class=\"t\"><strong>WENN 2</strong> (NẾU 2)<small>Tính toán trong Dann và Sonst (thì/nếu không)</small></span>",
  "5WENN 3Grenzen in Zellen, Probe-Training": "<span class=\"no\">5</span><span class=\"t\"><strong>WENN 3</strong> (NẾU 3)<small>Mốc nằm trong ô, luyện thi</small></span>",
  "6Bedingte Formatierung 1Calc färbt selbst": "<span class=\"no\">6</span><span class=\"t\"><strong>Bedingte Formatierung 1</strong> (định dạng có điều kiện)<small>Calc tự tô màu</small></span>",
- "7Bedingte Formatierung 2Ampel, Text, Grenzen": "<span class=\"no\">7</span><span class=\"t\"><strong>Bedingte Formatierung 2</strong><small>Đèn giao thông, chữ, mốc</small></span>"
+ "7Bedingte Formatierung 2Ampel, Text, Grenzen": "<span class=\"no\">7</span><span class=\"t\"><strong>Bedingte Formatierung 2</strong><small>Đèn giao thông, chữ, mốc</small></span>",
+ "Calc rechnet für dich – du musst ihm nur sagen, wie. Hier lernst du das Schritt für Schritt: mit Übungen im Browser und Übungsdateien, die dir selbst zeigen, ob du richtig liegst.": "Calc tính giúp em – em chỉ cần bảo nó tính thế nào. Ở đây em học điều đó từng bước: với bài tập trên trình duyệt và tệp bài tập tự cho em biết mình làm đúng chưa.",
+ "Klasse 8 und 9": "Lớp 8 và 9",
+ "läuft im Browser, auch am Handy": "chạy trên trình duyệt, cả trên điện thoại",
+ "🎮 Minispiel als Belohnung": "🎮 Trò chơi nhỏ làm phần thưởng",
+ "Weiter, wo du warst:": "Tiếp tục chỗ em đang học:",
+ "Als Nächstes:": "Tiếp theo:",
+ "1. Formel eintippen": "1. Gõ công thức",
+ "2. Enter – Calc rechnet.": "2. Enter – Calc tính.",
+ "3. WENN prüft: Passt das ins Budget?": "3. WENN (NẾU) kiểm tra: Có vừa ngân sách không?",
+ "4. Popcorn wird teurer …": "4. Bỏng ngô đắt hơn …",
+ "… und alles rechnet von selbst neu.": "… và mọi thứ tự tính lại.",
+ "Formel rein – Calc rechnet. Ändert sich eine Zahl, rechnet alles neu.": "Nhập công thức – Calc tính. Khi một số thay đổi, mọi thứ tính lại."
 }
