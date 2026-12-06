@@ -8,6 +8,9 @@ on:
       - 'tools/clean-workbooks.py'
       - 'tools/repair-gridcraft.py'
       - '.github/workflows/prepare-materials.yml'
+concurrency:
+  group: prepare-course-main
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
