@@ -1,5 +1,22 @@
-/* Adapted course theme, CC BY-SA 4.0 */
-:root,:root[data-theme="light"]{--bg:#f7f3eb;--surface:#fffdf8;--surface-2:#eee8dd;--text:#292824;--muted:#625e56;--line:#d9d0c2;--navy:#34312d;--accent:#99502b;--basis:#476c54;--expedition:#765b82;--radius:12px}
-:root[data-theme="dark"]{--bg:#211f1c;--surface:#2c2925;--surface-2:#37322d;--text:#f6eee1;--muted:#c9bdad;--line:#51483d;--navy:#f2d5be;--accent:#f1ad83;--basis:#9bc6a5}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#211f1c;--surface:#2c2925;--surface-2:#37322d;--text:#f6eee1;--muted:#c9bdad;--line:#51483d;--navy:#f2d5be;--accent:#f1ad83;--basis:#9bc6a5}}
-.top{background:#292824!important}.top .wrap{padding-top:7px;padding-bottom:7px}.ts-logo{font-size:26px;letter-spacing:-.08em;line-height:1;font-weight:800}.top .ts-logo span{color:#e69b70;opacity:1;font-weight:800}.wrap{max-width:1080px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d78958;outline-offset:3px}.gridcraft-link{display:inline-block;padding:8px 14px;background:#e69b70;color:#292824;border-radius:8px;font-weight:700;text-decoration:none}.gridcraft-note{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);margin:14px 0}
+/* schmidbauer.io brand manual, 17 October 2026. CC BY-SA 4.0 */
+:root,:root[data-theme="light"]{--bg:#FBF4EC;--surface:#fffaf5;--surface-2:#f3e7da;--text:#2E2A28;--muted:#62564f;--line:#cbbcb0;--navy:#2E2A28;--accent:#A0502C;--basis:#A0502C;--expedition:#A0502C;--plus:#A0502C;--mehr:#A0502C;--ch1:#F6B48F;--ch2:#E8836B;--shadow:none;--radius:10px;--brand-dot:#E8836B;--focus:#A0502C}
+:root[data-theme="dark"]{--bg:#2E2A28;--surface:#39332f;--surface-2:#443b35;--text:#FBF4EC;--muted:#e3d4c7;--line:#88786b;--navy:#FBF4EC;--accent:#F6B48F;--basis:#F6B48F;--expedition:#F6B48F;--mehr:#F6B48F;--plus:#F6B48F;--focus:#F6B48F}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2E2A28;--surface:#39332f;--surface-2:#443b35;--text:#FBF4EC;--muted:#e3d4c7;--line:#88786b;--navy:#FBF4EC;--accent:#F6B48F;--basis:#F6B48F;--expedition:#F6B48F;--mehr:#F6B48F;--plus:#F6B48F;--focus:#F6B48F}}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("fonts/atkinson-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("fonts/atkinson-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+body,button,input,select,textarea{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3,.ts-logo{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500}
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.top{background:#2E2A28!important}.top .wrap{padding-top:6px;padding-bottom:6px;min-height:52px}.top .brand{gap:10px}.ts-logo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:7px;background:#F6B48F;color:#2E2A28;font-size:23px;letter-spacing:-.05em;line-height:1}.ts-logo span,.top .ts-logo span{color:#E8836B!important;opacity:1;font-weight:500}.wrap{max-width:1080px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.top :focus-visible{outline-color:#F6B48F}
+button,.btn,.choice,.theme-btn,.lang-btn,.gridcraft-link,.toolbar a{min-height:44px}
+.gridcraft-link{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;background:#F6B48F;color:#2E2A28!important;border:1px solid #A0502C;border-radius:8px;font-weight:700;text-decoration:none}
+.gridcraft-note{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);margin:14px 0}
+.original-workbook{font-size:.875rem;display:inline-block;padding:8px}
+.unit{background-image:none!important;transition:none!important}.unit.dran{border-bottom:4px solid var(--accent)}.unit.fertig{border-bottom:4px solid var(--ok-fg)}.jg-tabs{position:static!important;background:#2E2A28!important}.jg-tab[aria-selected="true"]{color:var(--text)!important}.jg-tab{min-height:44px}
+.badge,.path li.now span,a.unit .no,#zusatz a.unit .no,.weiter-btn{background:#F6B48F!important;color:#2E2A28!important}.step-no{background:#F6B48F!important;color:#2E2A28!important}
+.skip-course{position:absolute;left:8px;top:-100px;z-index:100;background:#FBF4EC;color:#2E2A28;padding:10px}.skip-course:focus{top:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:600px){.card{padding:14px}.top .brand{font-size:15px}.gridcraft-note .gridcraft-link{width:100%}.toolbar button{min-height:44px}}
