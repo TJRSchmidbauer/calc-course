@@ -58,7 +58,7 @@ try {
  await check('C1','=TEXT(DATUM(2026;12;6);"TTTT")','=TEXT(DATE(2026,12,6),"[$-407]dddd")','Sonntag');
  await check('C2','=TEXT(1,5;"0,00")','=TEXT(1.5,"[$-407]0.00")','1,50');
  await check('C3','=TEXT(1234,5;"#.##0,00")','=TEXT(1234.5,"[$-407]#,##0.00")','1.234,50');
- await check('C4','=TEXT(DATUM(2026;12;6);"TT.MM.JJJJ")','=TEXT(DATE(2026,12,6),"[$-407]dd.mm.yyyy")','06.12.2026');
+ await check('C4','=TEXT(DATUM(2026;12;6);"TT.MM.JJJJ")','=TEXT(DATE(2026,12,6),"[$-407]dd.MM.yyyy")','06.12.2026');
  await check('C5','=IDENTISCH("a";"A")','=EXACT("a","A")',false);
  await check('C6','=FEHLER.TYP(1/0)','=ERROR.TYPE(1/0)',2);
  await check('C7','=ZELLE("row";B3)','=CELL("row",B3)',3);
