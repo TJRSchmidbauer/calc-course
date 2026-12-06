@@ -71,6 +71,8 @@ def fix_regex(s):
     return s
 def fix_formula(s,filename,cell):
     s=fix_regex(s)
+    if filename.startswith("x01-zaehlenwenn") and cell=="A27" and "zählt nur passende" in s:
+        return '"SUMMEWENN(Bereich;Kriterium;Summenbereich) zählt nur passende Beträge zusammen."'
     s=re.sub(r'("(?:<=|>=|<>|<|>|=)-?\d+),(\d+")',r'\1.\2',s)
     s=re.sub(r'TEXT\(([^,()]+),"TTTT"\)',r'CHOOSE(WEEKDAY(\1,2),"Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag")',s,flags=re.I)
     if 'mehr-puzzle' in filename and cell=="B16" and "SUMPRODUCT" in s:
