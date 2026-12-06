@@ -10,11 +10,12 @@ try {
  ['regression','extra/11-regression.html','#plot circle'],
  ['physik-kurvenlabor','extra/12-physik-regression.html','#plot polyline'],
  ['lektion','k8/06-diagramme.html#fachtransfer','#fachtransfer'],
+ ['heron','werkstatt.html?mint=m9&grade=9','#mint-task'],
  ['gridcraft','werkstatt.html?mint=ph12-entladung&grade=12','#editor']
  ]){
  await page.goto('http://127.0.0.1:8765/'+url,{waitUntil:'networkidle',timeout:90000});
  await page.locator(selector).first().waitFor({state:'visible',timeout:60000});
- if(name==='gridcraft'){
+ if(name==='gridcraft'||name==='heron'){
  const frame=page.frameLocator('#editor');await frame.locator('canvas').first().waitFor({state:'visible',timeout:90000});
  await page.waitForFunction(()=>document.querySelector('#status')?.textContent?.includes('übergeben')||document.querySelector('#status')?.textContent?.includes('bereit'),{},{timeout:90000});
  await page.waitForTimeout(2500);
