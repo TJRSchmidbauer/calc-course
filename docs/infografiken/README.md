@@ -1,9 +1,7 @@
-# Infografiken zur GridCraft Lernwerkstatt
+# Infografiken · TKS Lernwerkstatt
 
-KI-generierte Übersichten mit schematischen Oberflächenabbildungen. Echte Browseraufnahmen befinden sich separat unter [screenshots](../screenshots/).
+Die neu gestalteten Übersichten werden aus HTML im Dokumentationsworkflow gerendert. Die drei ursprünglichen KI-Illustrationen bleiben als Archiv erhalten. Echte Browseraufnahmen: [screenshots](../screenshots/).
 
-Bitte die drei PNG-Dateien unter folgenden Namen ablegen:
-
-- `lernwerkstatt-uebersicht.png`
-- `schnellstart-lehrkraefte.png`
-- `aktualisierungsworkflow.png`
+- [Lernwerkstatt im Überblick](lernwerkstatt-uebersicht.svg)
+- [Schnellstart für Lehrkräfte](schnellstart-lehrkraefte.svg)
+- [Aktualisieren und prüfen](aktualisierungsworkflow.svg)
