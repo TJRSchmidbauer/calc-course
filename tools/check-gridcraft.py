@@ -40,6 +40,8 @@ try:
 except ValueError:
     raise SystemExit("GridCraft-Check hat keinen JSON-Bericht erzeugt; siehe Artefakt")
 print(json.dumps(result.get("totals",{}),indent=2))
-print("REPORT DETAILS:", json.dumps(result,ensure_ascii=False)[:180000])
+for f in result.get("files",[]):
+    for m in f.get("calc",{}).get("mismatches",[]):
+        print("MISMATCH:",json.dumps({"file":Path(f["path"]).name,**m},ensure_ascii=False))
 print("Hinweis: Kein UI-Test. Zufallsformeln und fehlende Referenzwerte separat prüfen.")
 sys.exit(run.returncode)
