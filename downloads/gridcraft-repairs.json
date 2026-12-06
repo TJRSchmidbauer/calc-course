@@ -1825,7 +1825,7 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "A27",
-        "regexGuardReduced": false
+        "repair": "explanation-as-text"
       },
       {
         "part": "xl/worksheets/sheet3.xml",
@@ -1840,7 +1840,7 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "A27",
-        "regexGuardReduced": false
+        "repair": "explanation-as-text"
       }
     ]
   },
