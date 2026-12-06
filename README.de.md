@@ -1,43 +1,14 @@
-# Calc-Kurs – Tabellenkalkulation mit LibreOffice Calc
+# GridCraft Lernwerkstatt
 
-🇬🇧 [English version](README.md)
+Bearbeiteter Lernpfad zur Tabellenkalkulation für Klasse 8 und 9, mit 25 Originalmodulen und interaktiven Browserübungen.
 
-Freier Lernpfad für **LibreOffice Calc** an der Mittelschule in Bayern, Jahrgangsstufe 8 und 9.
+## Verwendung
+- Kurs: https://tjrschmidbauer.github.io/calc-course/ (nach Aktivierung von GitHub Pages)
+- Tabellenprogramm: https://getartcraft.com/apps/gridcraft
+- Die ursprünglichen ODS-Dateien und programmspezifischen Anleitungen sind noch nicht vollständig angepasst. GridCraft verwendet XLSX als natives Format.
+- Die interaktiven Browserübungen des Originalkurses bleiben erhalten.
 
-**Live:** https://calc.herrseibert.de
-
-## Inhalt
-
-| Ordner | Was ist drin? |
-|---|---|
-| `index.html` | Kursübersicht |
-| `k8/` | Klasse 8: erste Schritte, Formeln, Funktionen, Ausfüllen, absolute Bezüge, Diagramme, Projekt Klassenfahrt |
-| `k9/` | Klasse 9: Fehlerdetektiv, Prozentrechnung, WENN (3 Teile), bedingte Formatierung (2 Teile), Fit für die Probe |
-| `extra/` | Freiwillige Zusatzmodule (z. B. ZÄHLENWENN, SVERWEIS, Datum, Text, Zufall) |
-| `downloads/` | Übungsdateien (`.ods`) mit passenden Lösungen (`-LOESUNG.ods`) |
-| `assets/` | Stil, Skripte (Mini-Tabelle, Diagramme, Fragen) und Sprachhilfen |
-
-Die Übungsdateien prüfen sich selbst: Kontrollzellen zeigen an, ob eine Formel stimmt.
-
-**Sprachhilfe (DaZ):** Die Seiten sind deutsch. Wer möchte, blendet Übersetzungen ein
-(z. B. Englisch, Ukrainisch, Arabisch, Russisch). Calc-Begriffe bleiben deutsch.
-
-## Benutzen
-
-Die Seite ist rein statisch – ohne externe Schriften, Cookies und Tracking.
-Zum lokalen Ansehen im heruntergeladenen Ordner starten:
-
-```bash
-python3 -m http.server 8765
-```
-
-Dann im Browser http://localhost:8765 öffnen.
-
-Getestet mit LibreOffice 24.2.
-
-## Lizenz
-
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) – frei verwenden, verändern und weitergeben,
-mit Namensnennung und unter gleicher Lizenz. Volltext in [`LICENSE`](LICENSE).
-
-Erstellt mit der KI Claude von Anthropic.
+## Herkunft und Lizenz
+Original: Herr Seibert, [Calc-Kurs](https://calc.herrseibert.de/), [Quellcode](https://github.com/baumlaube/calc-course). Erstellt mit Claude von Anthropic.
+Bearbeitung: Tobias Schmidbauer, Dezember 2026. Änderungen: Kursname, Gestaltung, Startseite, gemeinsame Navigation und GridCraft-Verlinkung.
+Lizenz des Kurses und der Bearbeitung: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de), siehe LICENSE. Keine offizielle Kooperation mit ArtCraft oder dem Originalautor.
