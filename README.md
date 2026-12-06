@@ -1,47 +1,49 @@
-# Calc-Kurs – Learning spreadsheets with LibreOffice Calc
+# GridCraft Learning Workshop
 
-🇩🇪 [Deutsche Version](README.de.md)
+[Deutsche Version](README.de.md) · [Launch course](https://tjrschmidbauer.github.io/calc-course/) · [Open spreadsheet editor](https://tjrschmidbauer.github.io/calc-course/werkstatt.html)
 
-A free learning path for **LibreOffice Calc**, made for lower secondary school (Mittelschule) in Bavaria, Germany, grades 8 and 9.
+An independent, interactive spreadsheet course for grades 8 and 9, adapted for [GridCraft](https://github.com/storytold/gridcraft) by ArtCraft. It combines Herr Seibert's open educational resources with a self-hosted WebAssembly editor and the schmidbauer.io visual design.
 
-**Live:** https://calc.herrseibert.de
+## Features
 
-> The course itself is in **German**. Function names follow the German version of LibreOffice
-> (e.g. `SUMME` = SUM, `WENN` = IF, `SVERWEIS` = VLOOKUP, `ZÄHLENWENN` = COUNTIF).
+- 25 modules: 7 introductory, 8 advanced and 10 optional modules.
+- Interactive mini spreadsheets, quizzes, games, self-check exercises and multilingual learning support.
+- 174 converted XLSX exercise and solution workbooks, with original files retained.
+- Open exercises directly in the embedded GridCraft editor, edit, reset and download workbooks.
+- Static GitHub Pages hosting; no account required for course exercises.
 
-## Contents
+## Project structure
 
-| Folder | What's inside? |
+| Path | Contents |
 |---|---|
 | `index.html` | Course overview |
-| `k8/` | Grade 8: first steps, formulas, functions, fill handle, absolute references, charts, project "class trip" |
-| `k9/` | Grade 9: error detective, percentages, IF (3 parts), conditional formatting (2 parts), exam preparation |
-| `extra/` | Optional add-on modules (e.g. COUNTIF, VLOOKUP, dates, text, random numbers) |
-| `downloads/` | Exercise files (`.ods`) with matching solutions (`-LOESUNG.ods`) |
-| `assets/` | Styles, scripts (mini spreadsheet, charts, quizzes) and language support |
+| `k8/`, `k9/`, `extra/` | Learning modules |
+| `werkstatt.html` | Integrated workspace |
+| `downloads/xlsx/` | Converted workbooks |
+| `downloads/` | Original materials and manifest |
+| `editor/` | GridCraft web release |
+| `assets/` | Course scripts, translations and theme |
+| `tools/` | Conversion and preparation scripts |
+| `.github/workflows/` | Automated material preparation |
 
-The exercise files check themselves: control cells show whether a formula is right.
+## Run locally
 
-**Language support:** The pages are in German. Learners can show translations
-(e.g. English, Ukrainian, Arabic, Russian) – helpful for students learning German as a second language.
-Calc terms stay in German, because that is what they see in the program.
-
-## Usage
-
-The site is fully static – no external fonts, no cookies, no tracking.
-To view it locally, run this in the downloaded folder:
+Download the repository and run from its root:
 
 ```bash
 python3 -m http.server 8765
 ```
 
-Then open http://localhost:8765 in your browser.
+Open http://localhost:8765. The bundled GridCraft release is v0.20.0. The Prepare course materials workflow converts workbooks and retrieves the official web release with checksum verification.
 
-Tested with LibreOffice 24.2.
+## Development status
 
-## License
+All 174 converted workbooks passed structural validation and the web editor is present in the repository. Direct workbook opening and downloading are implemented but still require full browser testing. Formula compatibility, original screenshots and videos, and persistent local storage remain to be reviewed or completed. The course itself is primarily in German.
 
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) – free to use, adapt and share,
-with attribution and under the same license. Full text in [`LICENSE`](LICENSE).
+## Credits and licensing
 
-Created with the AI Claude by Anthropic.
+- Original course: Herr Seibert, [calc.herrseibert.de](https://calc.herrseibert.de/) · [upstream repository](https://github.com/baumlaube/calc-course). Originally created with Claude by Anthropic.
+- Adaptation: Tobias Schmidbauer, [schmidbauer.io](https://schmidbauer.io/), December 2026. Changes include branding, navigation, workbook conversion and editor integration.
+- Course materials and adaptations: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), see [LICENSE](LICENSE).
+- The separately bundled GridCraft editor retains its own MIT/Apache-2.0 license notices and attribution files in the editor directory.
+- Independent adaptation; no official affiliation or endorsement by ArtCraft or the original author.
