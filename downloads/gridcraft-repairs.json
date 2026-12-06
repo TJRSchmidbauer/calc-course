@@ -754,6 +754,11 @@
       },
       {
         "part": "xl/worksheets/sheet1.xml",
+        "cell": "D25",
+        "repair": "upstream-error-propagation"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
         "cell": "B28",
         "regexGuardReduced": true
       }
@@ -1274,8 +1279,29 @@
     "changes": [
       {
         "part": "xl/worksheets/sheet1.xml",
+        "cell": "C3",
+        "repair": "reference-cache-correction",
+        "old": "○ Noch nicht fertig: 0 von 5 richtig",
+        "new": "✔ FERTIG!"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
         "cell": "E6",
         "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
       },
       {
         "part": "xl/worksheets/sheet1.xml",
@@ -1285,12 +1311,33 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "E8",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
         "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "E9",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E9",
         "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E10",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
       },
       {
         "part": "xl/worksheets/sheet1.xml",
@@ -1334,13 +1381,41 @@
     "changes": [
       {
         "part": "xl/worksheets/sheet1.xml",
+        "cell": "A3",
+        "repair": "reference-cache-correction",
+        "old": "○ Noch nicht fertig: 6 von 9 richtig",
+        "new": "✔ FERTIG!"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C8",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
         "cell": "C8",
         "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "C9",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C9",
         "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C10",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
       },
       {
         "part": "xl/worksheets/sheet1.xml",
@@ -1600,7 +1675,21 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "F5",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F5",
         "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F6",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
       },
       {
         "part": "xl/worksheets/sheet1.xml",
@@ -1610,7 +1699,21 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "F7",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F7",
         "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F8",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
       },
       {
         "part": "xl/worksheets/sheet1.xml",
@@ -1620,7 +1723,21 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "F9",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F9",
         "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F10",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
       },
       {
         "part": "xl/worksheets/sheet1.xml",
@@ -1630,7 +1747,21 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "F11",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F11",
         "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F12",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
       },
       {
         "part": "xl/worksheets/sheet1.xml",
@@ -1640,7 +1771,21 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "F13",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F13",
         "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F14",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
       },
       {
         "part": "xl/worksheets/sheet1.xml",
@@ -1650,12 +1795,33 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "F15",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F15",
         "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "F16",
+        "repair": "reference-cache-correction",
+        "old": "✘ In der Formel steht eine Zahl – nimm die blaue Zelle mit $",
+        "new": "✔ richtig"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F16",
         "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "A19",
+        "repair": "reference-cache-correction",
+        "old": "",
+        "new": "✔ Lager im Griff!"
       }
     ]
   },
