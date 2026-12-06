@@ -1,1 +1,7 @@
-{"entry": "editor/gridcraft-web-0.20.0/index.html", "release": "v0.20.0"}
+{
+  "entry": "editor/gridcraft-web-0.20.0-de/index.html",
+  "release": "v0.20.0",
+  "formulaLocale": "de",
+  "sourceRun": 47703183899,
+  "artifactId": 16011100880
+}

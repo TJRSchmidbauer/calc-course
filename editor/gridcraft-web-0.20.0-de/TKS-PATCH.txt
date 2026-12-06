@@ -1,0 +1,1 @@
+GridCraft v0.20.0 with TKS German formula locale patch. Original MIT/Apache-2.0 notices retained.
