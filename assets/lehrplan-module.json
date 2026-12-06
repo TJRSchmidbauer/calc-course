@@ -94,13 +94,27 @@
     "titel": "Heron-Verfahren",
     "bezug": "Expliziter Lehrplanbezug M9.1",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik",
-    "daten": "Schritt;Näherung;;Radikand\n0;3;;10\n1;\n2;\n3;\n4;",
-    "auftrag": "Berechne in B3 =(B2+$D$2/B2)/2 und kopiere nach unten. Vergleiche mit der Quadratwurzel aus 10 und erläutere die Iteration.",
-    "loesung": "Etwa 3,16227766",
+    "daten": "Schritt;Näherung;Abweichung |x² − a|;Radikand\n0;3;;10\n1;;;\n2;;;\n3;;;\n4;;;\n5;;;",
+    "auftrag": "Nähere √10 mit dem Heron-Verfahren an. Zwei Startformeln sind bereits eingetragen. Ergänze die Tabelle selbst und untersuche, wie schnell die Näherung besser wird.",
+    "loesung": "Für a = 10 und x₀ = 3: x₁ = 3,1666666667; x₂ = 3,1622807018; x₃ = 3,1622776602. Ab dem dritten Iterationsschritt stimmen sechs Nachkommastellen. Die Näherung konvergiert gegen √10 ≈ 3,1622776602. Der absolute Bezug $D$2 hält den Radikanden beim Ausfüllen fest.",
     "lektionen": [
       "k8/05-absolute-bezuege.html",
       "k8/04-ausfuellen.html"
-    ]
+    ],
+    "formeln": {
+      "B3": "=(B2+$D$2/B2)/2",
+      "C2": "=ABS(B2^2-$D$2)"
+    },
+    "idee": "Ein Rechteck mit Flächeninhalt a besitzt bei Seitenlänge x die zweite Seitenlänge a/x. Bilde den Mittelwert beider Seiten. Das neue Rechteck nähert sich einem Quadrat mit Seitenlänge √a.",
+    "schritte": [
+      "Prüfe den Startwert B2 = 3 und den Radikanden D2 = 10.",
+      "Untersuche die vorbereitete Formel in B3: =(B2+$D$2/B2)/2. Warum ist D2 absolut referenziert?",
+      "Ziehe B3 bis B7 nach unten. Ziehe die Fehlerformel in C2 bis C7 nach unten.",
+      "Vergleiche die Abweichungen |x² − a|. Ab wann sind sechs Nachkommastellen der Näherung korrekt?",
+      "Ändere D2 auf 2 oder 50 und wähle einen positiven Startwert. Vergleiche die Konvergenz."
+    ],
+    "hinweis": "Die Heron-Formel lautet x(n+1) = (x(n) + a/x(n))/2. Die Eingaben a und x(0) müssen positiv sein. Spalte C zeigt die absolute Abweichung des Quadrats vom Radikanden.",
+    "transfer": "Begründe geometrisch, warum das arithmetische Mittel zweier positiver Rechteckseiten mindestens so groß wie √a ist. Untersuche anschließend den Einfluss des Startwerts."
   },
   {
     "id": "m10",
