@@ -9,9 +9,11 @@ if [[ "${UPDATE_GRIDCRAFT:-0}" != "1" ]] && python3 -c 'import json,pathlib; ass
 fi
 # Obtain the official web release and checksum manifest from the same release.
 python3 - <<'PY'
-import json, urllib.request, pathlib, hashlib, zipfile, tempfile
+import json, urllib.request, pathlib, hashlib, zipfile, tempfile, os
 url="https://api.github.com/repos/storytold/gridcraft/releases/latest"
-with urllib.request.urlopen(url) as r: release=json.load(r)
+headers={"User-Agent":"TKS-course-builder","Accept":"application/vnd.github+json"}
+if os.environ.get("GH_TOKEN"): headers["Authorization"]="Bearer "+os.environ["GH_TOKEN"]
+with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=60) as r: release=json.load(r)
 assets={a["name"]:a["browser_download_url"] for a in release["assets"]}
 name=next(n for n in assets if n.startswith("gridcraft-web-") and n.endswith(".zip"))
 with urllib.request.urlopen(assets["SHA256SUMS.txt"]) as r: checks=r.read().decode()
