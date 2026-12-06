@@ -45,7 +45,7 @@ try {
  // Real browser keyboard events, one character at a time, with no delay.
  for(const delay of [0,5,20]){
    for(let i=0;i<5;i++){
-     const address='B'+(i+1);
+     const address='B'+(1+i+5*[0,5,20].indexOf(delay));
      await execute('selection.set',{range:address});
      await request('ui.cell.click',{cell:address});
      await page.waitForTimeout(100);
