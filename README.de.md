@@ -2,11 +2,23 @@
 
 [English version](README.md) · [Lernwerkstatt starten](https://tjrschmidbauer.github.io/calc-course/) · [Tabelleneditor öffnen](https://tjrschmidbauer.github.io/calc-course/werkstatt.html)
 
-Freier, interaktiver Lernpfad zur Tabellenkalkulation mit [GridCraft](https://github.com/storytold/gridcraft) von ArtCraft für die Jahrgangsstufen 8 und 9. Die Lernwerkstatt verbindet die didaktischen Materialien von Herr Seibert mit einem integrierten, lokal gehosteten WebAssembly-Tabelleneditor und dem Erscheinungsbild von schmidbauer.io.
+Freier, interaktiver Lernpfad zur Tabellenkalkulation mit [GridCraft](https://github.com/storytold/gridcraft) von ArtCraft für die Jahrgangsstufen 5–12 am bayerischen Gymnasium. Die Lernwerkstatt verbindet die didaktischen Materialien von Herr Seibert mit einem integrierten, lokal gehosteten WebAssembly-Tabelleneditor und dem Erscheinungsbild von schmidbauer.io.
+
+## Schnellstart für Lehrkräfte
+
+[Anleitung für Lehrkräfte](docs/LEHRKRAEFTE.md) · [GridCraft aktualisieren](docs/UPDATE.md) · [Physik-Kurvenlabor Q12](https://tjrschmidbauer.github.io/calc-course/extra/12-physik-regression.html)
+
+![Startseite mit Jahrgangsregistern](docs/screenshots/startseite.png)
+
+Jahrgang auswählen, Lernlektion öffnen, Fachaufgabe bearbeiten. ODS-Originale bleiben für LibreOffice verfügbar; die Browserfassung verwendet XLSX. Die Q12 enthält lineare Regression und ein Physik-Kurvenlabor mit sechs Modellen.
+
+![Physik-Kurvenlabor](docs/screenshots/physik-kurvenlabor.png)
+
+Die Bilder werden aus der laufenden Seite erzeugt; bis zum erfolgreichen Screenshot-Workflow können sie fehlen.
 
 ## Funktionen
 
-- 25 Lernmodule: 7 Grundlagenmodule, 8 Vertiefungsmodule und 10 Zusatzmodule.
+- 25 ursprüngliche Lernmodule, 2 neue Regressionslektionen und 19 fachbezogene Aufgaben.
 - Interaktive Mini-Tabellen, Quizfragen, Spiele, Selbstkontrolle und mehrsprachige Lernhilfen.
 - 174 konvertierte XLSX-Übungs- und Lösungsdateien; die Originaldateien bleiben erhalten.
 - Aufgaben direkt im eingebetteten GridCraft-Editor öffnen, bearbeiten, zurücksetzen und herunterladen.
@@ -38,7 +50,7 @@ Danach http://localhost:8765 öffnen. Die bereitgestellte GridCraft-Version ist 
 
 ## Entwicklungsstand
 
-Die Konvertierung und strukturelle Prüfung aller 174 Arbeitsmappen sowie die Bereitstellung des Editors im Repository sind bestätigt. Die direkte Aufgabenübergabe und Download-Funktion sind implementiert, aber noch nicht vollständig im Browser getestet. Fachliche Prüfung der Kontrollformeln, Anpassung der Funktionssyntax, ursprünglicher Programmabbildungen und Lernvideos sowie dauerhafte lokale Speicherung stehen noch aus.
+174 Arbeitsmappen wurden mit GridCraft v0.20.0 geöffnet. Im ersten Engine-Test stimmten 2.361 von 2.587 vergleichbaren Formelzellen überein; 226 wichen ab, 945 volatile Formelzellen wurden separat erfasst. Korrekturen sind implementiert, ein abschließender erfolgreicher Test steht aus. Die ursprünglichen ODS-Dateien bleiben unverändert. Browserbedienung, Diagramme, Selbstkontrolle und die neuen Q12-Aufgaben sind noch nicht vollständig praktisch validiert. Lokale Speicherung ist implementiert, aber kein Ersatz für Dateisicherungen.
 
 ## KI-Transparenz
 
