@@ -40,6 +40,10 @@ Open http://localhost:8765. The bundled GridCraft release is v0.20.0. The Prepar
 
 All 174 converted workbooks passed structural validation and the web editor is present in the repository. Direct workbook opening and downloading are implemented but still require full browser testing. Formula compatibility, original screenshots and videos, and persistent local storage remain to be reviewed or completed. The course itself is primarily in German.
 
+## AI transparency
+
+Artificial intelligence (Claude by Anthropic and ChatGPT by OpenAI) was used to create and further develop the learning materials and software. AI-assisted content may contain errors. Exercises, solutions and calculations should be reviewed for accuracy before classroom use. No AI service is required to use the workshop.
+
 ## Credits and licensing
 
 - Original course: Herr Seibert, [calc.herrseibert.de](https://calc.herrseibert.de/) · [upstream repository](https://github.com/baumlaube/calc-course). Originally created with Claude by Anthropic.
