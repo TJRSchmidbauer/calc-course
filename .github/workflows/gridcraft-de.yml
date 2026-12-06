@@ -1,0 +1,67 @@
+name: GridCraft German formula build
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'patches/gridcraft-de.py'
+      - 'tools/test-gridcraft-de.mjs'
+      - '.github/workflows/gridcraft-de.yml'
+permissions:
+  contents: read
+concurrency:
+  group: gridcraft-de-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: storytold/gridcraft
+          ref: v0.20.0
+          path: upstream-gridcraft
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: upstream-gridcraft
+          key: gridcraft-de-v020
+      - name: Native test dependencies
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxi-dev libxcursor-dev libxrandr-dev libudev-dev libasound2-dev libgl1-mesa-dev
+      - name: Apply version-specific localization patch
+        run: python3 patches/gridcraft-de.py upstream-gridcraft
+      - name: Formula parser and roundtrip tests
+        working-directory: upstream-gridcraft
+        run: cargo test --locked -p gridcraft-formula
+      - name: UI entry and workbook roundtrip
+        working-directory: upstream-gridcraft
+        run: cargo test --locked -p gridcraft-ui-egui tks_german_ui_entry_and_xlsx_roundtrip
+      - name: Install Trunk
+        uses: taiki-e/install-action@v2
+        with:
+          tool: trunk
+      - name: Build WebAssembly package
+        working-directory: upstream-gridcraft
+        run: bash packaging/web/package.sh
+      - name: Stage candidate without replacing production
+        run: |
+          mkdir -p candidate
+          unzip -q upstream-gridcraft/dist/release/gridcraft-web-0.20.0.zip -d candidate
+          printf '%s\n' 'GridCraft v0.20.0 with TKS German formula locale patch. Original MIT/Apache-2.0 notices retained.' > candidate/gridcraft-web-0.20.0/TKS-PATCH.txt
+      - name: Browser-level tests
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory candidate/gridcraft-web-0.20.0 > /tmp/gridcraft-de.log 2>&1 &
+          node tools/test-gridcraft-de.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gridcraft-de-candidate
+          path: |
+            candidate/gridcraft-web-0.20.0/
+            gridcraft-de-browser.png
+          if-no-files-found: error
