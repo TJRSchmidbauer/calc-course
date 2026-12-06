@@ -214,3 +214,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     a.querySelectorAll("small").forEach(s => {s.textContent = s.textContent.replace(/\.ods/g, ".xlsx");});
   }
 });
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const script = Array.from(document.scripts).find(s => /\/assets\/kurs\.js(?:\?|$)/.test(s.src));
+  if (!script) return;
+  const root = new URL("../", script.src);
+  try {
+    const response = await fetch(new URL("editor-manifest.json", root));
+    if (!response.ok) return;
+    const manifest = await response.json();
+    if (!/^editor\/[\w./-]+\.html$/.test(manifest.entry) || manifest.entry.includes("..")) return;
+    const url = new URL(manifest.entry, root);
+    document.querySelectorAll(".gridcraft-link").forEach(a => { a.href = url.href; a.textContent = "GridCraft im Browser öffnen"; });
+  } catch (_) { /* Keep official download link as fallback. */ }
+});
