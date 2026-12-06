@@ -41,6 +41,17 @@ def fix_regex(s):
     while (m:=pattern.search(s)):
         end=close(s,m.start()+3)
         s=s[:m.start()]+"FALSE()"+s[end+1:]
+    # Negative B-column reference guard: remove dollar signs, then test for B followed by a digit.
+    # This preserves the intended check for the observed A1-style references.
+    pat=re.compile(r'ISNA\((?:_xlfn\.)?ORG\.LIBREOFFICE\.REGEX\(',re.I)
+    while (m:=pat.search(s)):
+        end=close(s,m.start()+4)
+        inner_start=s.index("(",s.index("REGEX",m.start()))+1
+        args=split_args(s[inner_start:end-1])
+        if len(args)!=2 or args[1] != r'"\$?B\$?[0-9]"': break
+        ref=f'SUBSTITUTE(UPPER({args[0]}),"$","")'
+        replacement='AND('+','.join(f'ISERROR(FIND("B{n}",{ref}))' for n in range(10))+')'
+        s=s[:m.start()]+replacement+s[end+1:]
     return s
 def fix_formula(s,filename,cell):
     s=fix_regex(s)
