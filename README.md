@@ -1,4 +1,6 @@
-# TKS Learning Workshop
+# TKS Lernwerkstatt
+
+**Tabellenkalkulations-Lernwerkstatt · Spreadsheet learning workshop**
 
 [Deutsche Version](README.de.md) · [Launch course](https://tjrschmidbauer.github.io/calc-course/) · [Open spreadsheet editor](https://tjrschmidbauer.github.io/calc-course/werkstatt.html)
 
@@ -15,6 +17,12 @@ Select a grade, open a lesson and work on a subject-specific exercise. Original 
 ![Physics curve laboratory](docs/screenshots/physik-kurvenlabor.png)
 
 Screenshots are generated from the running site; they may be missing until the screenshot workflow succeeds.
+
+## Teaching approach
+
+All 19 subject tasks now include learning goals, prerequisites, estimated duration, model assumptions, guided steps, starter formulas, worked checks and transfer questions. Constructed datasets are identified as such.
+
+[Illustrated guides](docs/infografiken/README.md)
 
 ## Features
 
@@ -46,11 +54,11 @@ Download the repository and run from its root:
 python3 -m http.server 8765
 ```
 
-Open http://localhost:8765. The bundled GridCraft release is v0.20.0. The Prepare course materials workflow converts workbooks and retrieves the official web release with checksum verification.
+Open http://localhost:8765. The bundled GridCraft release is v0.20.0. The Prepare course materials workflow converts workbooks and optionally retrieves the official web release with checksum verification.
 
 ## Development status
 
-All 174 workbooks opened in GridCraft v0.20.0. The first engine audit matched 2,361 of 2,587 comparable formula cells, with 226 differences and 945 volatile cells recorded separately. Repairs have been implemented; final validation remains pending. Original ODS files are retained. Browser interaction, charts, self-checks and new grade 12 tasks still require full practical validation. Local storage is implemented but is not a backup.
+All 174 workbooks opened in GridCraft v0.20.0. The first engine audit matched 2,361 of 2,587 comparable formula cells, with 226 differences and 945 volatile cells recorded separately. The [December 6, 2026 engine audit](https://github.com/TJRSchmidbauer/calc-course/actions/runs/47693181175) matched all 2,585 comparable cells after repairs, including the correction of erroneous reference values and conversion of two accidental formulas to text. Original ODS files are retained. Browser interaction, charts, self-checks and new grade 12 tasks still require full practical validation. Local storage is implemented but is not a backup.
 
 ## AI transparency
 
