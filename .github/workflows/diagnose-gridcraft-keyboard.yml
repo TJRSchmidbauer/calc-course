@@ -1,0 +1,50 @@
+name: GridCraft keyboard comparison
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/diagnose-gridcraft-keyboard.yml'
+      - 'tools/diagnose-gridcraft-keyboard.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+        version: [original, production, candidate]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch already compiled editor
+        if: matrix.version == 'candidate'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/16014977160/zip > /tmp/candidate.zip
+          echo '4a38c157de90f7151462335680ca1b55f9d4cf125820e3e147d3a2a6468a9528  /tmp/candidate.zip' | sha256sum -c
+          mkdir -p /tmp/diagnostic-extract
+          unzip -q /tmp/candidate.zip -d /tmp/diagnostic-extract
+          source_dir=$(dirname "$(find /tmp/diagnostic-extract -name TKS-PATCH.txt -print -quit)")
+          test -f "$source_dir/index.html"
+          mkdir -p diagnostic-candidate
+          cp -a "$source_dir/." diagnostic-candidate/
+      - name: Run keyboard comparisons
+        env:
+          BROWSER: ${{ matrix.browser }}
+          VERSION: ${{ matrix.version }}
+          REPETITIONS: 500
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps "$BROWSER"
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/gridcraft-keyboard-http.log 2>&1 &
+          node tools/diagnose-gridcraft-keyboard.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keyboard-${{ matrix.browser }}-${{ matrix.version }}
+          path: keyboard-report/
+          if-no-files-found: warn
