@@ -1,0 +1,74 @@
+name: Install tested German GridCraft
+on:
+  push:
+    paths:
+      - '.github/workflows/install-gridcraft-de.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: install-gridcraft-de
+  cancel-in-progress: false
+jobs:
+  verify-and-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify source run and download tested package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/runs/47703183899 --jq '.conclusion' | grep -Fx success
+          gh api repos/${{ github.repository }}/actions/artifacts/16011100880 --jq '.digest' | grep -Fx 'sha256:59d9da156db0cd034aed7cf543d95911525ec3a8499d33cdb7bea3fa6550a7d7'
+          gh api repos/${{ github.repository }}/actions/artifacts/16011100880/zip > /tmp/gridcraft-de.zip
+          echo '59d9da156db0cd034aed7cf543d95911525ec3a8499d33cdb7bea3fa6550a7d7  /tmp/gridcraft-de.zip' | sha256sum -c
+          mkdir -p /tmp/gridcraft-de-artifact
+          unzip -q /tmp/gridcraft-de.zip -d /tmp/gridcraft-de-artifact
+          find /tmp/gridcraft-de-artifact -maxdepth 3 -type f | head -40
+          source_dir=$(dirname "$(find /tmp/gridcraft-de-artifact -name TKS-PATCH.txt -print -quit)")
+          test -f "$source_dir/index.html"
+          mkdir -p editor/gridcraft-web-0.20.0-de
+          cp -a "$source_dir/." editor/gridcraft-web-0.20.0-de/
+          # Preserve distribution license files and server config if hidden artifact files were omitted.
+          for f in .htaccess LICENSE LICENSE-MIT LICENSE-APACHE NOTICE COPYRIGHT; do
+            if [ ! -f "editor/gridcraft-web-0.20.0-de/$f" ] && [ -f "editor/gridcraft-web-0.20.0/$f" ]; then
+              cp "editor/gridcraft-web-0.20.0/$f" editor/gridcraft-web-0.20.0-de/
+            fi
+          done
+          test -n "$(find editor/gridcraft-web-0.20.0-de -name '*.wasm' -print -quit)"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          Path('editor-manifest.json').write_text(json.dumps({'entry':'editor/gridcraft-web-0.20.0-de/index.html','release':'v0.20.0','formulaLocale':'de','sourceRun':47703183899,'artifactId':16011100880},indent=2)+'\n')
+          PY
+      - name: Test actual TKS site against staged editor
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          mkdir -p tks-de-report
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/tks-http.log 2>&1 &
+          node tools/test-tks-de.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tks-german-integration-report
+          path: tks-de-report/
+          if-no-files-found: warn
+      - name: Publish only if integration passed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f editor/gridcraft-web-0.20.0-de editor-manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Install verified GridCraft v0.20.0 German formula editor"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
