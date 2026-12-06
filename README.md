@@ -1,4 +1,4 @@
-# GridCraft Learning Workshop
+# TKS Learning Workshop
 
 [Deutsche Version](README.de.md) · [Launch course](https://tjrschmidbauer.github.io/calc-course/) · [Open spreadsheet editor](https://tjrschmidbauer.github.io/calc-course/werkstatt.html)
 
