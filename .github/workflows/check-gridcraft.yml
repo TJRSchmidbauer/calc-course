@@ -18,6 +18,8 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y python3-openpyxl pkg-config libssl-dev
+      - name: Inspect original control patterns
+        run: python3 tools/inspect-original-guards.py
       - name: Build exact GridCraft engine
         run: |
           tag=$(python3 -c 'import json; print(json.load(open("editor-manifest.json"))["release"])')
