@@ -675,50 +675,42 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H5",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B5-0.8)<0.005,AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),AND(_xlfn.ISFORMULA(G5),ABS(G5-96)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H6",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B6-1.5)<0.005,AND(_xlfn.ISFORMULA(F6),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F6),\"\\$?B\\$?[0-9]\")),F6=72),AND(_xlfn.ISFORMULA(G6),ABS(G6-108)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H7",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B7-1.2)<0.005,AND(_xlfn.ISFORMULA(F7),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F7),\"\\$?B\\$?[0-9]\")),F7=45),AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H8",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B8-0.5)<0.005,AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),AND(_xlfn.ISFORMULA(G8),ABS(G8-12.5)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H9",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B9-0.9)<0.005,AND(_xlfn.ISFORMULA(F9),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F9),\"\\$?B\\$?[0-9]\")),F9=72),AND(_xlfn.ISFORMULA(G9),ABS(G9-64.8)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H10",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B10-0.9)<0.005,AND(_xlfn.ISFORMULA(F10),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F10),\"\\$?B\\$?[0-9]\")),F10=60),AND(_xlfn.ISFORMULA(G10),ABS(G10-54)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H11",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B11-0.9)<0.005,AND(_xlfn.ISFORMULA(F11),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F11),\"\\$?B\\$?[0-9]\")),F11=84),AND(_xlfn.ISFORMULA(G11),ABS(G11-75.6)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "B28",
-        "unresolved": true,
-        "formula": "IF((IF(IFERROR(AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),0),0,1)+IF(IFERROR(AND(ABS(B10-0.9)<0.005,ABS(B11-0.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G12),ABS(G12-464.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F14),ISNUMBER(FIND(\":\",_xlfn.FORMULATEXT(F14))),F14=120),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(C23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C23))),ABS(C23-22)<0.005),AND(_xlfn.ISFORMULA(C24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C24))),ABS(C24-18)<0.005),AND(_xlfn.ISFORMULA(C25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C25))),ABS(C25-6)<0.005)),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(D23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D23))),ABS(D23-2.2)<0.005),AND(_xlfn.ISFORMULA(D24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D24))),ABS(D24-1.8)<0.005),AND(_xlfn.ISFORMULA(D25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D25))),ABS(D25-0.6)<0.005)),0),0,1))=0,\"✔ alle 8 Fehler gefunden!\",\"🔍 Noch \"&(IF(IFERROR(AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),0),0,1)+IF(IFERROR(AND(ABS(B10-0.9)<0.005,ABS(B11-0.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G12),ABS(G12-464.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F14),ISNUMBER(FIND(\":\",_xlfn.FORMULATEXT(F14))),F14=120),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(C23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C23))),ABS(C23-22)<0.005),AND(_xlfn.ISFORMULA(C24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C24))),ABS(C24-18)<0.005),AND(_xlfn.ISFORMULA(C25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C25))),ABS(C25-6)<0.005)),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(D23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D23))),ABS(D23-2.2)<0.005),AND(_xlfn.ISFORMULA(D24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D24))),ABS(D24-1.8)<0.005),AND(_xlfn.ISFORMULA(D25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D25))),ABS(D25-0.6)<0.005)),0),0,1))&\" von 8 Fehlern versteckt\")"
+        "regexGuardReduced": true
       }
     ]
   },
@@ -728,50 +720,42 @@
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H5",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B5-0.8)<0.005,AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),AND(_xlfn.ISFORMULA(G5),ABS(G5-96)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H6",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B6-1.5)<0.005,AND(_xlfn.ISFORMULA(F6),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F6),\"\\$?B\\$?[0-9]\")),F6=72),AND(_xlfn.ISFORMULA(G6),ABS(G6-108)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H7",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B7-1.2)<0.005,AND(_xlfn.ISFORMULA(F7),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F7),\"\\$?B\\$?[0-9]\")),F7=45),AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H8",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B8-0.5)<0.005,AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),AND(_xlfn.ISFORMULA(G8),ABS(G8-12.5)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H9",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B9-0.9)<0.005,AND(_xlfn.ISFORMULA(F9),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F9),\"\\$?B\\$?[0-9]\")),F9=72),AND(_xlfn.ISFORMULA(G9),ABS(G9-64.8)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H10",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B10-0.9)<0.005,AND(_xlfn.ISFORMULA(F10),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F10),\"\\$?B\\$?[0-9]\")),F10=60),AND(_xlfn.ISFORMULA(G10),ABS(G10-54)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "H11",
-        "unresolved": true,
-        "formula": "IF(IFERROR(AND(ABS(B11-0.9)<0.005,AND(_xlfn.ISFORMULA(F11),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F11),\"\\$?B\\$?[0-9]\")),F11=84),AND(_xlfn.ISFORMULA(G11),ABS(G11-75.6)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+        "regexGuardReduced": true
       },
       {
         "part": "xl/worksheets/sheet1.xml",
         "cell": "B28",
-        "unresolved": true,
-        "formula": "IF((IF(IFERROR(AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),0),0,1)+IF(IFERROR(AND(ABS(B10-0.9)<0.005,ABS(B11-0.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G12),ABS(G12-464.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F14),ISNUMBER(FIND(\":\",_xlfn.FORMULATEXT(F14))),F14=120),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(C23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C23))),ABS(C23-22)<0.005),AND(_xlfn.ISFORMULA(C24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C24))),ABS(C24-18)<0.005),AND(_xlfn.ISFORMULA(C25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C25))),ABS(C25-6)<0.005)),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(D23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D23))),ABS(D23-2.2)<0.005),AND(_xlfn.ISFORMULA(D24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D24))),ABS(D24-1.8)<0.005),AND(_xlfn.ISFORMULA(D25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D25))),ABS(D25-0.6)<0.005)),0),0,1))=0,\"✔ alle 8 Fehler gefunden!\",\"🔍 Noch \"&(IF(IFERROR(AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),0),0,1)+IF(IFERROR(AND(ABS(B10-0.9)<0.005,ABS(B11-0.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G12),ABS(G12-464.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F14),ISNUMBER(FIND(\":\",_xlfn.FORMULATEXT(F14))),F14=120),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(C23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C23))),ABS(C23-22)<0.005),AND(_xlfn.ISFORMULA(C24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C24))),ABS(C24-18)<0.005),AND(_xlfn.ISFORMULA(C25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C25))),ABS(C25-6)<0.005)),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(D23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D23))),ABS(D23-2.2)<0.005),AND(_xlfn.ISFORMULA(D24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D24))),ABS(D24-1.8)<0.005),AND(_xlfn.ISFORMULA(D25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D25))),ABS(D25-0.6)<0.005)),0),0,1))&\" von 8 Fehlern versteckt\")"
+        "regexGuardReduced": true
       }
     ]
   },
