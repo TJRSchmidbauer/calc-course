@@ -1,0 +1,36 @@
+name: GridCraft compatibility audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/check-gridcraft.yml'
+      - 'tools/check-gridcraft.py'
+      - 'downloads/xlsx/**'
+      - 'editor-manifest.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-openpyxl pkg-config libssl-dev
+      - name: Build exact GridCraft engine
+        run: |
+          tag=$(python3 -c 'import json; print(json.load(open("editor-manifest.json"))["release"])')
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git clone --depth 1 --branch "$tag" https://github.com/storytold/gridcraft.git "$RUNNER_TEMP/gridcraft"
+          cd "$RUNNER_TEMP/gridcraft"
+          cargo build --locked --release -p gridcraft-cli
+          echo "$RUNNER_TEMP/gridcraft/target/release" >> "$GITHUB_PATH"
+      - name: Audit all workbooks
+        run: python3 tools/check-gridcraft.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gridcraft-compatibility-report
+          path: compatibility-report/
+          if-no-files-found: warn
