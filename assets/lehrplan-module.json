@@ -8,7 +8,11 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/5/nt_gym",
     "daten": "Tag;Höhe in cm\n0;0\n2;0,8\n4;2,1\n6;3,5\n8;4,2",
     "auftrag": "Erstelle ein Punktdiagramm. Beschreibe das Wachstum und benenne eine mögliche Störgröße.",
-    "loesung": "Messdaten dokumentieren, nicht durch eine Simulation ersetzen."
+    "loesung": "Die Höhe nimmt im Beobachtungszeitraum um 4,2 cm zu. Mögliche Störgrößen: Licht, Wassermenge, Temperatur. Beispieldaten ersetzen keine Messung.",
+    "lektionen": [
+      "k8/01-erste-schritte.html",
+      "k8/06-diagramme.html"
+    ]
   },
   {
     "id": "nu7",
@@ -19,7 +23,10 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/nt_gym",
     "daten": "Körper;Masse in g;Volumen in cm³;Dichte in g/cm³\nA;27;10;\nB;78;10;\nC;54;20;",
     "auftrag": "Berechne in D2 die Dichte mit =B2/C2 und übertrage die Formel. Vergleiche A und C; erkläre die begrenzte Messgenauigkeit.",
-    "loesung": "2,7; 7,8; 2,7 g/cm³"
+    "loesung": "2,7; 7,8; 2,7 g/cm³",
+    "lektionen": [
+      "k8/02-erste-formeln.html"
+    ]
   },
   {
     "id": "m6",
@@ -30,7 +37,11 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik",
     "daten": "Kategorie;Absolute Häufigkeit;Relative Häufigkeit\nBus;12;\nRad;8;\nZu Fuß;5;\nGesamt;;",
     "auftrag": "Berechne die Summe und die relativen Häufigkeiten mit festem Gesamtbezug. Erstelle ein Säulen- oder Kreisdiagramm. Vergleiche die Aussagekraft.",
-    "loesung": "25; 48 %, 32 %, 20 %. Bestimme zusätzlich den Mittelwert der Rohdaten 4, 6, 8, 10."
+    "loesung": "Gesamtzahl 25; 48 %, 32 %, 20 %. Mittelwert der zusätzlichen Rohdaten: 7.",
+    "lektionen": [
+      "k8/03-funktionen.html",
+      "k9/02-prozentrechnung.html"
+    ]
   },
   {
     "id": "m7",
@@ -41,7 +52,10 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik",
     "daten": "x;2x²-3\n-2;\n-1;\n0;\n1;\n2;",
     "auftrag": "Berechne die Termwerte mit =2*A2^2-3 und fülle nach unten. Prüfe zwei Werte von Hand.",
-    "loesung": "5, -1, -3, -1, 5"
+    "loesung": "5, -1, -3, -1, 5",
+    "lektionen": [
+      "k8/04-ausfuellen.html"
+    ]
   },
   {
     "id": "m8f",
@@ -52,7 +66,11 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/mathematik",
     "daten": "Verbrauch in kWh;Tarif A in Euro;Tarif B in Euro\n0;;\n100;;\n200;;\n300;;\n400;;",
     "auftrag": "Tarif A: 20 + 0,30x; Tarif B: 50 + 0,20x. Erzeuge Wertetabellen und ein XY-Diagramm. Ermittle den Schnittpunkt.",
-    "loesung": "300 kWh, 110 Euro"
+    "loesung": "300 kWh, 110 Euro",
+    "lektionen": [
+      "k8/07-projekt-klassenfahrt.html",
+      "extra/06-handyvertrag.html"
+    ]
   },
   {
     "id": "m8z",
@@ -63,7 +81,11 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/mathematik",
     "daten": "Wurf;Augenzahl;Anzahl Sechsen bisher;Relative Häufigkeit\n1;6;;\n2;2;;\n3;4;;\n4;6;;\n5;1;;\n6;3;;",
     "auftrag": "Zähle die Sechsen im wachsenden Bereich ab B2 mit ZÄHLENWENN bzw. COUNTIF. Teile durch die Wurfzahl. Erweitere die Reihe durch eigene Würfe und vergleiche mit 1/6.",
-    "loesung": "Nach sechs Würfen 2/6; kleine Stichproben können stark schwanken."
+    "loesung": "Nach sechs Würfen 2/6; kleine Stichproben können stark schwanken.",
+    "lektionen": [
+      "k8/05-absolute-bezuege.html",
+      "extra/01-zaehlenwenn.html"
+    ]
   },
   {
     "id": "m9",
@@ -74,7 +96,11 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik",
     "daten": "Schritt;Näherung;;Radikand\n0;3;;10\n1;\n2;\n3;\n4;",
     "auftrag": "Berechne in B3 =(B2+$D$2/B2)/2 und kopiere nach unten. Vergleiche mit der Quadratwurzel aus 10 und erläutere die Iteration.",
-    "loesung": "Etwa 3,16227766"
+    "loesung": "Etwa 3,16227766",
+    "lektionen": [
+      "k8/05-absolute-bezuege.html",
+      "k8/04-ausfuellen.html"
+    ]
   },
   {
     "id": "m10",
@@ -85,7 +111,11 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/mathematik",
     "daten": "Versuch;x;y;Treffer\n1;0,2;0,3;\n2;0,9;0,8;\n3;0,5;0,4;\n4;0,7;0,9;",
     "auftrag": "Erzeuge viele unabhängige Zufallskoordinaten in [0;1]. Markiere Treffer mit WENN bzw. IF bei x²+y²≤1. Schätze π als vierfachen Trefferanteil. Vergleiche mit einem geometrischen Näherungsverfahren.",
-    "loesung": "Beispieldaten: 2 Treffer, Schätzung 2. Größere Stichproben liefern meist stabilere Schätzwerte."
+    "loesung": "Beispieldaten: 2 Treffer, Schätzung 2. Größere Stichproben liefern meist stabilere Schätzwerte.",
+    "lektionen": [
+      "extra/10-zufall.html",
+      "k9/03-wenn.html"
+    ]
   },
   {
     "id": "m11",
@@ -96,7 +126,10 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/11/mathematik",
     "daten": "Schritt;x;f(x);f'(x)\n0;2;;\n1;;;\n2;;;\n3;;;\n4;;;",
     "auftrag": "Für f(x)=x³−2: berechne C2 =B2^3-2, D2 =3*B2^2 und B3 =B2-C2/D2. Fülle weiter aus und diskutiere die Wahl des Startwerts.",
-    "loesung": "Nullstelle etwa 1,259921"
+    "loesung": "Nullstelle etwa 1,259921",
+    "lektionen": [
+      "k8/04-ausfuellen.html"
+    ]
   },
   {
     "id": "ph8",
@@ -107,7 +140,10 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/physik",
     "daten": "Dehnung in cm;Kraft in N\n0;0\n1;0,5\n2;1,0\n3;1,5\n4;2,0\n5;2,8",
     "auftrag": "Erstelle ein XY-Diagramm mit Dehnung auf der x-Achse. Bestimme eine Ausgleichsgerade für den linearen Bereich. Begründe, warum der letzte Punkt nicht dazugehört. Nutze eigene Messwerte im Experiment.",
-    "loesung": "D etwa 0,5 N/cm = 50 N/m im linearen Bereich. Beispieldaten sind konstruiert."
+    "loesung": "D etwa 0,5 N/cm = 50 N/m im linearen Bereich. Beispieldaten sind konstruiert.",
+    "lektionen": [
+      "k8/06-diagramme.html"
+    ]
   },
   {
     "id": "ph10",
@@ -118,7 +154,10 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/physik",
     "daten": "Versuch;m1 in kg;v1 vorher in m/s;m2 in kg;v2 vorher in m/s;v nachher in m/s\n1;0,2;1;0,3;0;0,4\n2;0,2;1;0,3;-0,5;0,1",
     "auftrag": "Berechne den Gesamtimpuls vor und nach dem vollständig unelastischen Stoß. Vergleiche beide Werte und erkläre Vorzeichen sowie mögliche Abweichungen bei realen Messdaten.",
-    "loesung": "0,2 bzw. 0,05 kg m/s vor und nach dem Stoß."
+    "loesung": "0,2 bzw. 0,05 kg m/s vor und nach dem Stoß.",
+    "lektionen": [
+      "k9/01-fehlerdetektiv.html"
+    ]
   },
   {
     "id": "inf9",
@@ -129,6 +168,11 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/informatik",
     "daten": "Anzahl;Einzelpreis;Zwischensumme;Rabatt;Endpreis\n3;12;;;\n10;12;;;",
     "auftrag": "Modelliere den Datenfluss: Anzahl und Preis → Zwischensumme → Rabatt (10 % ab 100 Euro) → Endpreis. Implementiere und teste Grenzfälle.",
-    "loesung": "36 Euro und 108 Euro. Teste zusätzlich die Rabattgrenze."
+    "loesung": "36 Euro und 108 Euro. Teste zusätzlich die Rabattgrenze.",
+    "lektionen": [
+      "k9/03-wenn.html",
+      "k9/04-wenn-rechnen.html",
+      "k9/05-wenn-grenzen.html"
+    ]
   }
 ]
