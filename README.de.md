@@ -2,13 +2,13 @@
 
 **Tabellenkalkulations-Lernwerkstatt**
 
-[English version](README.md) · [Lernwerkstatt starten](https://tjrschmidbauer.github.io/calc-course/) · [Tabelleneditor öffnen](https://tjrschmidbauer.github.io/calc-course/werkstatt.html)
+[English version](README.md) · [Lernwerkstatt starten](https://tjrschmidbauer.github.io/tks-course/) · [Tabelleneditor öffnen](https://tjrschmidbauer.github.io/tks-course/werkstatt.html)
 
 Freier, interaktiver Lernpfad zur Tabellenkalkulation mit [GridCraft](https://github.com/storytold/gridcraft) von ArtCraft für die Jahrgangsstufen 5–12 am bayerischen Gymnasium. Die Lernwerkstatt verbindet die didaktischen Materialien von Herr Seibert mit einem integrierten, lokal gehosteten WebAssembly-Tabelleneditor und dem Erscheinungsbild von schmidbauer.io.
 
 ## Schnellstart für Lehrkräfte
 
-[Anleitung für Lehrkräfte](docs/LEHRKRAEFTE.md) · [GridCraft aktualisieren](docs/UPDATE.md) · [Physik-Kurvenlabor Q12](https://tjrschmidbauer.github.io/calc-course/extra/12-physik-regression.html)
+[Anleitung für Lehrkräfte](docs/LEHRKRAEFTE.md) · [GridCraft aktualisieren](docs/UPDATE.md) · [Physik-Kurvenlabor Q12](https://tjrschmidbauer.github.io/tks-course/extra/12-physik-regression.html)
 
 ![Startseite mit Jahrgangsregistern](docs/screenshots/startseite.png)
 
@@ -58,7 +58,7 @@ Danach http://localhost:8765 öffnen. Die bereitgestellte GridCraft-Version ist 
 
 ## Entwicklungsstand
 
-174 Arbeitsmappen wurden mit GridCraft v0.20.0 geöffnet. Im ersten Engine-Test stimmten 2.361 von 2.587 vergleichbaren Formelzellen überein; 226 wichen ab, 945 volatile Formelzellen wurden separat erfasst. Der [Engine-Test vom 6. Dezember 2026](https://github.com/TJRSchmidbauer/calc-course/actions/runs/47693181175) meldet nach den Korrekturen 2.585 von 2.585 vergleichbaren Formelzellen ohne Abweichung. Zwei irrtümliche Formelzellen wurden zu Text; nach fachlicher Prüfung wurden fehlerhafte Referenzwerte korrigiert. Die ursprünglichen ODS-Dateien bleiben unverändert. Browserbedienung, Diagramme, Selbstkontrolle und die neuen Q12-Aufgaben sind noch nicht vollständig praktisch validiert. Lokale Speicherung ist implementiert, aber kein Ersatz für Dateisicherungen.
+174 Arbeitsmappen wurden mit GridCraft v0.20.0 geöffnet. Im ersten Engine-Test stimmten 2.361 von 2.587 vergleichbaren Formelzellen überein; 226 wichen ab, 945 volatile Formelzellen wurden separat erfasst. Der [Engine-Test vom 6. Dezember 2026](https://github.com/TJRSchmidbauer/tks-course/actions/runs/47693181175) meldet nach den Korrekturen 2.585 von 2.585 vergleichbaren Formelzellen ohne Abweichung. Zwei irrtümliche Formelzellen wurden zu Text; nach fachlicher Prüfung wurden fehlerhafte Referenzwerte korrigiert. Die ursprünglichen ODS-Dateien bleiben unverändert. Browserbedienung, Diagramme, Selbstkontrolle und die neuen Q12-Aufgaben sind noch nicht vollständig praktisch validiert. Lokale Speicherung ist implementiert, aber kein Ersatz für Dateisicherungen.
 
 ## KI-Transparenz
 

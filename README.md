@@ -2,7 +2,7 @@
 
 **Tabellenkalkulations-Lernwerkstatt · Spreadsheet learning workshop**
 
-[Deutsche Version](README.de.md) · [Launch course](https://tjrschmidbauer.github.io/calc-course/) · [Open spreadsheet editor](https://tjrschmidbauer.github.io/calc-course/werkstatt.html)
+[Deutsche Version](README.de.md) · [Launch course](https://tjrschmidbauer.github.io/tks-course/) · [Open spreadsheet editor](https://tjrschmidbauer.github.io/tks-course/werkstatt.html)
 
 An independent, interactive spreadsheet course for grades 5–12 in Bavarian Gymnasium schools, adapted for [GridCraft](https://github.com/storytold/gridcraft) by ArtCraft. It combines Herr Seibert's open educational resources with a self-hosted WebAssembly editor and the schmidbauer.io visual design.
 
@@ -58,7 +58,7 @@ Open http://localhost:8765. The bundled GridCraft release is v0.20.0. The Prepar
 
 ## Development status
 
-All 174 workbooks opened in GridCraft v0.20.0. The first engine audit matched 2,361 of 2,587 comparable formula cells, with 226 differences and 945 volatile cells recorded separately. The [December 6, 2026 engine audit](https://github.com/TJRSchmidbauer/calc-course/actions/runs/47693181175) matched all 2,585 comparable cells after repairs, including the correction of erroneous reference values and conversion of two accidental formulas to text. Original ODS files are retained. Browser interaction, charts, self-checks and new grade 12 tasks still require full practical validation. Local storage is implemented but is not a backup.
+All 174 workbooks opened in GridCraft v0.20.0. The first engine audit matched 2,361 of 2,587 comparable formula cells, with 226 differences and 945 volatile cells recorded separately. The [December 6, 2026 engine audit](https://github.com/TJRSchmidbauer/tks-course/actions/runs/47693181175) matched all 2,585 comparable cells after repairs, including the correction of erroneous reference values and conversion of two accidental formulas to text. Original ODS files are retained. Browser interaction, charts, self-checks and new grade 12 tasks still require full practical validation. Local storage is implemented but is not a backup.
 
 ## AI transparency
 

@@ -1,6 +1,6 @@
 # TKS Lernwerkstatt – Anleitung für Lehrkräfte
 
-[Zur Lernwerkstatt](https://tjrschmidbauer.github.io/calc-course/) · [README](../README.de.md)
+[Zur Lernwerkstatt](https://tjrschmidbauer.github.io/tks-course/) · [README](../README.de.md)
 
 ## 1. Unterricht vorbereiten
 
@@ -35,7 +35,7 @@ In GridCraft über Datei → Speichern sichern. Bei Kursarbeitsmappen wird der g
 | 11 | Mathematik | Newton-Verfahren |
 | 12 | Mathematik-Vertiefung/Physik | Lineare Regression und Kurvenanpassung |
 
-Q12: Erst Modell und Parameter begründen, anschließend Residuen vergleichen, dann die Auswertung in GridCraft nachvollziehen. Das [Physik-Kurvenlabor](https://tjrschmidbauer.github.io/calc-course/extra/12-physik-regression.html) stellt konstruierte Beispieldaten bereit, keine echten Messreihen.
+Q12: Erst Modell und Parameter begründen, anschließend Residuen vergleichen, dann die Auswertung in GridCraft nachvollziehen. Das [Physik-Kurvenlabor](https://tjrschmidbauer.github.io/tks-course/extra/12-physik-regression.html) stellt konstruierte Beispieldaten bereit, keine echten Messreihen.
 
 ![Kurvenlabor](screenshots/physik-kurvenlabor.png)
 
