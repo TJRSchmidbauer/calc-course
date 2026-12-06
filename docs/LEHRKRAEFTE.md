@@ -1,4 +1,4 @@
-# GridCraft Lernwerkstatt – Anleitung für Lehrkräfte
+# TKS Lernwerkstatt – Anleitung für Lehrkräfte
 
 [Zur Lernwerkstatt](https://tjrschmidbauer.github.io/calc-course/) · [README](../README.de.md)
 
