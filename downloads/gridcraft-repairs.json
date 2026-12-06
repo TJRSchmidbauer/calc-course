@@ -1,0 +1,2443 @@
+[
+  {
+    "file": "k8-01-erste-schritte-mehr-puzzle-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "B16",
+        "regexGuardReduced": false
+      }
+    ]
+  },
+  {
+    "file": "k8-01-erste-schritte-mehr-puzzle.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "B16",
+        "regexGuardReduced": false
+      }
+    ]
+  },
+  {
+    "file": "k8-02-erste-formeln-1-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-02-erste-formeln-1.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-02-erste-formeln-2-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C17",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-02-erste-formeln-2.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C17",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-02-erste-formeln-3-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C14",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C16",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-02-erste-formeln-3.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C14",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C16",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-02-erste-formeln-expedition-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C14",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-02-erste-formeln-expedition.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C14",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-02-erste-formeln-mehr-farbfelder-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E16",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E18",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-02-erste-formeln-mehr-farbfelder.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E16",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E18",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-05-absolute-bezuege-expedition-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "A16",
+        "regexGuardReduced": false
+      }
+    ]
+  },
+  {
+    "file": "k8-05-absolute-bezuege-expedition.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "A16",
+        "regexGuardReduced": false
+      }
+    ]
+  },
+  {
+    "file": "k8-07-projekt-klassenfahrt-BEISPIEL.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D18",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D19",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D16",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C12",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C14",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C16",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C18",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C19",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C20",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C21",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k8-07-projekt-klassenfahrt.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D18",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D19",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D16",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C12",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C14",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C16",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C18",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C19",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C20",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "C21",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-01-fehlerdetektiv-1-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-01-fehlerdetektiv-1.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-01-fehlerdetektiv-2-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "B13",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-01-fehlerdetektiv-2.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "B13",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-01-fehlerdetektiv-mehr-fehlersuche-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H5",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B5-0.8)<0.005,AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),AND(_xlfn.ISFORMULA(G5),ABS(G5-96)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H6",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B6-1.5)<0.005,AND(_xlfn.ISFORMULA(F6),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F6),\"\\$?B\\$?[0-9]\")),F6=72),AND(_xlfn.ISFORMULA(G6),ABS(G6-108)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H7",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B7-1.2)<0.005,AND(_xlfn.ISFORMULA(F7),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F7),\"\\$?B\\$?[0-9]\")),F7=45),AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H8",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B8-0.5)<0.005,AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),AND(_xlfn.ISFORMULA(G8),ABS(G8-12.5)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H9",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B9-0.9)<0.005,AND(_xlfn.ISFORMULA(F9),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F9),\"\\$?B\\$?[0-9]\")),F9=72),AND(_xlfn.ISFORMULA(G9),ABS(G9-64.8)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H10",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B10-0.9)<0.005,AND(_xlfn.ISFORMULA(F10),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F10),\"\\$?B\\$?[0-9]\")),F10=60),AND(_xlfn.ISFORMULA(G10),ABS(G10-54)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H11",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B11-0.9)<0.005,AND(_xlfn.ISFORMULA(F11),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F11),\"\\$?B\\$?[0-9]\")),F11=84),AND(_xlfn.ISFORMULA(G11),ABS(G11-75.6)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "B28",
+        "unresolved": true,
+        "formula": "IF((IF(IFERROR(AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),0),0,1)+IF(IFERROR(AND(ABS(B10-0.9)<0.005,ABS(B11-0.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G12),ABS(G12-464.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F14),ISNUMBER(FIND(\":\",_xlfn.FORMULATEXT(F14))),F14=120),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(C23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C23))),ABS(C23-22)<0.005),AND(_xlfn.ISFORMULA(C24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C24))),ABS(C24-18)<0.005),AND(_xlfn.ISFORMULA(C25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C25))),ABS(C25-6)<0.005)),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(D23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D23))),ABS(D23-2.2)<0.005),AND(_xlfn.ISFORMULA(D24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D24))),ABS(D24-1.8)<0.005),AND(_xlfn.ISFORMULA(D25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D25))),ABS(D25-0.6)<0.005)),0),0,1))=0,\"✔ alle 8 Fehler gefunden!\",\"🔍 Noch \"&(IF(IFERROR(AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),0),0,1)+IF(IFERROR(AND(ABS(B10-0.9)<0.005,ABS(B11-0.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G12),ABS(G12-464.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F14),ISNUMBER(FIND(\":\",_xlfn.FORMULATEXT(F14))),F14=120),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(C23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C23))),ABS(C23-22)<0.005),AND(_xlfn.ISFORMULA(C24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C24))),ABS(C24-18)<0.005),AND(_xlfn.ISFORMULA(C25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C25))),ABS(C25-6)<0.005)),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(D23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D23))),ABS(D23-2.2)<0.005),AND(_xlfn.ISFORMULA(D24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D24))),ABS(D24-1.8)<0.005),AND(_xlfn.ISFORMULA(D25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D25))),ABS(D25-0.6)<0.005)),0),0,1))&\" von 8 Fehlern versteckt\")"
+      }
+    ]
+  },
+  {
+    "file": "k9-01-fehlerdetektiv-mehr-fehlersuche.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H5",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B5-0.8)<0.005,AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),AND(_xlfn.ISFORMULA(G5),ABS(G5-96)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H6",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B6-1.5)<0.005,AND(_xlfn.ISFORMULA(F6),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F6),\"\\$?B\\$?[0-9]\")),F6=72),AND(_xlfn.ISFORMULA(G6),ABS(G6-108)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H7",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B7-1.2)<0.005,AND(_xlfn.ISFORMULA(F7),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F7),\"\\$?B\\$?[0-9]\")),F7=45),AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H8",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B8-0.5)<0.005,AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),AND(_xlfn.ISFORMULA(G8),ABS(G8-12.5)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H9",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B9-0.9)<0.005,AND(_xlfn.ISFORMULA(F9),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F9),\"\\$?B\\$?[0-9]\")),F9=72),AND(_xlfn.ISFORMULA(G9),ABS(G9-64.8)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H10",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B10-0.9)<0.005,AND(_xlfn.ISFORMULA(F10),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F10),\"\\$?B\\$?[0-9]\")),F10=60),AND(_xlfn.ISFORMULA(G10),ABS(G10-54)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "H11",
+        "unresolved": true,
+        "formula": "IF(IFERROR(AND(ABS(B11-0.9)<0.005,AND(_xlfn.ISFORMULA(F11),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F11),\"\\$?B\\$?[0-9]\")),F11=84),AND(_xlfn.ISFORMULA(G11),ABS(G11-75.6)<0.005)),0),\"✔ richtig\",\"🔍 Hier stimmt was nicht\")"
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "B28",
+        "unresolved": true,
+        "formula": "IF((IF(IFERROR(AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),0),0,1)+IF(IFERROR(AND(ABS(B10-0.9)<0.005,ABS(B11-0.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G12),ABS(G12-464.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F14),ISNUMBER(FIND(\":\",_xlfn.FORMULATEXT(F14))),F14=120),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(C23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C23))),ABS(C23-22)<0.005),AND(_xlfn.ISFORMULA(C24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C24))),ABS(C24-18)<0.005),AND(_xlfn.ISFORMULA(C25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C25))),ABS(C25-6)<0.005)),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(D23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D23))),ABS(D23-2.2)<0.005),AND(_xlfn.ISFORMULA(D24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D24))),ABS(D24-1.8)<0.005),AND(_xlfn.ISFORMULA(D25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D25))),ABS(D25-0.6)<0.005)),0),0,1))=0,\"✔ alle 8 Fehler gefunden!\",\"🔍 Noch \"&(IF(IFERROR(AND(_xlfn.ISFORMULA(F5),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F5),\"\\$?B\\$?[0-9]\")),F5=120),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G7),ABS(G7-54)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F8),ISNA(_xlfn.ORG.LIBREOFFICE.REGEX(_xlfn.FORMULATEXT(F8),\"\\$?B\\$?[0-9]\")),F8=25),0),0,1)+IF(IFERROR(AND(ABS(B10-0.9)<0.005,ABS(B11-0.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(G12),ABS(G12-464.9)<0.005),0),0,1)+IF(IFERROR(AND(_xlfn.ISFORMULA(F14),ISNUMBER(FIND(\":\",_xlfn.FORMULATEXT(F14))),F14=120),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(C23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C23))),ABS(C23-22)<0.005),AND(_xlfn.ISFORMULA(C24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C24))),ABS(C24-18)<0.005),AND(_xlfn.ISFORMULA(C25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(C25))),ABS(C25-6)<0.005)),0),0,1)+IF(IFERROR(AND(AND(_xlfn.ISFORMULA(D23),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D23))),ABS(D23-2.2)<0.005),AND(_xlfn.ISFORMULA(D24),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D24))),ABS(D24-1.8)<0.005),AND(_xlfn.ISFORMULA(D25),ISNUMBER(FIND(\"$\",_xlfn.FORMULATEXT(D25))),ABS(D25-0.6)<0.005)),0),0,1))&\" von 8 Fehlern versteckt\")"
+      }
+    ]
+  },
+  {
+    "file": "k9-01-fehlerdetektiv-mehr-waffelverkauf-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I10",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-01-fehlerdetektiv-mehr-waffelverkauf.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I10",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-02-prozentrechnung-1-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-02-prozentrechnung-1.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-02-prozentrechnung-2-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-02-prozentrechnung-2.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-02-prozentrechnung-3-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F9",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-02-prozentrechnung-3.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F9",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-02-prozentrechnung-expedition-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C11",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-02-prozentrechnung-expedition.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C11",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-04-wenn-rechnen-expedition-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-04-wenn-rechnen-expedition.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-04-wenn-rechnen-mehr-zinsen-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F10",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-04-wenn-rechnen-mehr-zinsen.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F10",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-05-wenn-grenzen-1-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D12",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-05-wenn-grenzen-1.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "D12",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-05-wenn-grenzen-2-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E10",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-05-wenn-grenzen-2.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "E10",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-05-wenn-grenzen-3-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C16",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C23",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C24",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C25",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-05-wenn-grenzen-3.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C16",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C23",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C24",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "C25",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-05-wenn-grenzen-mehr-wochenlohn-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I11",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-05-wenn-grenzen-mehr-wochenlohn.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "I11",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-08-uebungsprobe-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F12",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-08-uebungsprobe-mehr-spielzeuglager-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F12",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F14",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F16",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-08-uebungsprobe-mehr-spielzeuglager.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F12",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F14",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet1.xml",
+        "cell": "F16",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "k9-08-uebungsprobe.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "F12",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "x01-zaehlenwenn-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E6",
+        "regexGuardReduced": false
+      }
+    ]
+  },
+  {
+    "file": "x02-haushaltsbuch-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D12",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D14",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D16",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "x02-haushaltsbuch.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D12",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D14",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D15",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D16",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "D17",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "x05-brutto-netto-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "E10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "E11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "E13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "x05-brutto-netto.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "E10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "E11",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "E13",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "x06-handyvertrag-BEISPIEL.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "I7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "I8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "I9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "I10",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "x06-handyvertrag.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "I7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "I8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "I9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "I10",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "x08-datum-LOESUNG.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E6",
+        "regexGuardReduced": false
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E7",
+        "regexGuardReduced": false
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E8",
+        "regexGuardReduced": false
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "F8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E9",
+        "regexGuardReduced": false
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "F9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "E10",
+        "regexGuardReduced": false
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "F10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      }
+    ]
+  },
+  {
+    "file": "x08-datum.xlsx",
+    "changes": [
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet2.xml",
+        "cell": "D9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E5",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet3.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "F6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "F7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "F8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "F9",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet4.xml",
+        "cell": "F10",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "E6",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "E7",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "E8",
+        "regexGuardReduced": true
+      },
+      {
+        "part": "xl/worksheets/sheet5.xml",
+        "cell": "E9",
+        "regexGuardReduced": true
+      }
+    ]
+  }
+]
