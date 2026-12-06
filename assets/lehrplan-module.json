@@ -69,7 +69,7 @@
     "titel": "Häufigkeiten und Mittelwert",
     "bezug": "Lehrplanorientierte Anwendung · Daten und Anteile",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik",
-    "daten": "Verkehrsmittel;Anzahl;Anteil;;Fahrzeit in min\nBus;12;;;5\nRad;8;;;6\nZu Fuß;5;;;7\nGesamt;;;;8\n;;;;9\n;;;;\n;;;;Mittelwert",
+    "daten": "Verkehrsmittel;Anzahl;Anteil;;Fahrzeit in min;Ergebnis\nBus;12;;;5;\nRad;8;;;6;\nZu Fuß;5;;;7;\nGesamt;;;;8;\n;;;;9;\n;;;;Mittelwert;",
     "auftrag": "Berechne Anteile und den Mittelwert der fünf Fahrzeiten. Stelle die Verkehrsmittel grafisch dar.",
     "loesung": "25 Befragte; 48 %, 32 %, 20 %. Summe der Anteile 100 %. Fahrzeitmittel (5+6+7+8+9)/5 = 7 min. Die fünf Fahrzeiten sind ein separater Beispieldatensatz.",
     "lektionen": [
@@ -81,14 +81,15 @@
     "dauer": 30,
     "formeln": {
       "B5": "=SUM(B2:B4)",
-      "C2": "=B2/$B$5"
+      "C2": "=B2/$B$5",
+      "F7": "=AVERAGE(E2:E6)"
     },
     "idee": "Eine erfundene Klassenbefragung enthält zwei verschiedene Merkmale: Verkehrsmittel und Fahrzeiten einer fünfköpfigen Beispielgruppe.",
     "schritte": [
       "Prüfe die Gesamtzahl in B5.",
       "Fülle C2 bis C4 aus und formatiere als Prozent.",
       "Markiere A1:B4 für ein Säulendiagramm; lasse die Gesamtzeile weg.",
-      "Berechne in F7 =AVERAGE(E2:E6). Vergleiche Mittelwert und Einzelwerte."
+      "Untersuche die Mittelwertformel in F7 =AVERAGE(E2:E6). Vergleiche Mittelwert und Einzelwerte."
     ],
     "hinweis": "Der Nenner bleibt beim Kopieren gleich. Prozentformat wandelt 0,48 in 48 % um.",
     "transfer": "Verändere eine Fahrzeit auf 30 min. Vergleiche Mittelwert und Median.",
@@ -131,7 +132,7 @@
     "fach": "Mathematik",
     "klasse": 8,
     "titel": "Tarife vergleichen",
-    "bezug": "Lehrplanorientierte Anwendung · Mathematik 8",
+    "bezug": "M8.2 · Lineare Funktionen",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/mathematik",
     "daten": "Verbrauch in kWh;Tarif A in Euro;Tarif B in Euro\n0;;\n100;;\n200;;\n300;;\n400;;",
     "auftrag": "Tarif A: 20 + 0,30x; Tarif B: 50 + 0,20x. Erzeuge Wertetabellen und ein XY-Diagramm. Ermittle den Schnittpunkt.",
@@ -197,7 +198,7 @@
     "fach": "Mathematik",
     "klasse": 9,
     "titel": "Heron-Verfahren",
-    "bezug": "Lehrplanorientierte Anwendung · Mathematik 9",
+    "bezug": "M9.1 · Quadratwurzeln · Heron-Verfahren",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik",
     "daten": "Schritt;Näherung;Abweichung |x² − a|;Radikand\n0;3;;10\n1;;;\n2;;;\n3;;;\n4;;;\n5;;;",
     "auftrag": "Nähere √10 mit dem Heron-Verfahren an. Zwei Startformeln sind bereits eingetragen. Ergänze die Tabelle selbst und untersuche, wie schnell die Näherung besser wird.",
@@ -231,7 +232,7 @@
     "fach": "Mathematik",
     "klasse": 10,
     "titel": "Monte Carlo und π",
-    "bezug": "Lehrplanorientierte Anwendung · Mathematik 10",
+    "bezug": "M10 · Monte-Carlo-Methode zur Kreiszahl π",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/mathematik",
     "daten": "Versuch;x;y;Treffer\n1;0,2;0,3;\n2;0,9;0,8;\n3;0,5;0,4;\n4;0,7;0,9;",
     "auftrag": "Erzeuge viele unabhängige Zufallskoordinaten in [0;1]. Markiere Treffer mit WENN bzw. IF bei x²+y²≤1. Schätze π als vierfachen Trefferanteil. Vergleiche mit einem geometrischen Näherungsverfahren.",
@@ -263,7 +264,7 @@
     "fach": "Mathematik",
     "klasse": 11,
     "titel": "Newton-Verfahren",
-    "bezug": "Lehrplanorientierte Anwendung · Mathematik 11",
+    "bezug": "M11.4.2 · Newton-Verfahren",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/11/mathematik",
     "daten": "Schritt;x;f(x);f'(x)\n0;2;;\n1;;;\n2;;;\n3;;;\n4;;;",
     "auftrag": "Für f(x)=x³−2: berechne C2 =B2^3-2, D2 =3*B2^2 und B3 =B2-C2/D2. Fülle weiter aus und diskutiere die Wahl des Startwerts.",
@@ -296,7 +297,7 @@
     "fach": "Physik",
     "klasse": 8,
     "titel": "Hooke und Ausgleichsgerade",
-    "bezug": "Lehrplanorientierte Anwendung · Physik 8",
+    "bezug": "Ph8 · Hooke-Bereich und Ausgleichsgerade",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/physik",
     "daten": "Dehnung in cm;Kraft in N;Quotient in N/cm\n0;0;\n1;0,5;\n2;1,0;\n3;1,5;\n4;2,0;\n5;2,8;",
     "auftrag": "Erstelle ein XY-Diagramm mit Dehnung auf der x-Achse. Bestimme eine Ausgleichsgerade für den linearen Bereich. Begründe, warum der letzte Punkt nicht dazugehört. Nutze eigene Messwerte im Experiment.",
@@ -327,7 +328,7 @@
     "fach": "Physik",
     "klasse": 10,
     "titel": "Impulserhaltung beim Stoß",
-    "bezug": "Ergänzende Anwendung",
+    "bezug": "Ph10 · Impuls- und Energieerhaltung",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/physik",
     "daten": "Versuch;m1 in kg;v1 vorher in m/s;m2 in kg;v2 vorher in m/s;v nachher in m/s;p vorher in kg m/s;p nachher in kg m/s;Differenz in kg m/s\n1;0,2;1;0,3;0;0,4;;;\n2;0,2;1;0,3;-0,5;0,1;;;",
     "auftrag": "Berechne den Gesamtimpuls vor und nach dem vollständig unelastischen Stoß. Vergleiche beide Werte und erkläre Vorzeichen sowie mögliche Abweichungen bei realen Messdaten.",
@@ -395,11 +396,11 @@
     "fach": "Mathematik",
     "klasse": 12,
     "titel": "Lineare Regression – Heizenergie und Außentemperatur",
-    "bezug": "M12.5 Statistik · Vertiefungskurs",
+    "bezug": "Mathematik 12 · Vertiefungskurs Statistik",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/mathematik/vertieft",
     "daten": "Außentemperatur in °C;Heizenergie in kWh pro Tag;Prognose in kWh;Residuum in kWh;Residuum² in kWh²;;Parameter;Wert\n-4;57;;;;;Steigung;\n-1;53;;;;;Achsenabschnitt;\n2;43;;;;;Fehlerquadratsumme;\n5;41;;;;;R²;\n8;31;;;;;;\n11;26;;;;;;\n14;17;;;;;;\n17;14;;;;;;",
     "auftrag": "Die konstruierten Tagesdaten stammen modellhaft von einem Gebäude. Erstelle ein XY-Streudiagramm. Bestimme Steigung und Achsenabschnitt mit STEIGUNG/SLOPE und ACHSENABSCHNITT/INTERCEPT oder über die Mittelwertformeln aus der Einführung. Berechne in C2:C9 die Prognosen, in D2:D9 die Residuen (Messwert minus Prognose) und in E2:E9 deren Quadrate. Summiere die Quadrate. Schätze den Verbrauch bei 10 °C; diskutiere die Vorhersage bei 30 °C. Ändere einen Messwert und untersuche den Einfluss auf die Gerade.",
-    "loesung": "Steigung −2,15079 kWh/(Tag·°C), Achsenabschnitt 49,23016 kWh/Tag; SSE 20,90476 (kWh/Tag)², R²≈0,98819. Bei 10 °C ≈27,72 kWh/Tag, bei 30 °C ≈−15,29 kWh/Tag: physikalisch unbrauchbare Extrapolation.",
+    "loesung": "Steigung -2,15079 kWh/(Tag·°C), Achsenabschnitt 49,23016 kWh/Tag; SSE 20,90476 (kWh/Tag)², R²≈0,98819. Bei 10 °C ≈27,72 kWh/Tag, bei 30 °C ≈-15,29 kWh/Tag: physikalisch unbrauchbare Extrapolation.",
     "lektionen": [
       "extra/11-regression.html"
     ],
@@ -437,7 +438,7 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/physik/grundlegend",
     "daten": "Ort in cm;Potential in V;Modellwert;Residuum;Residuum²;;Parameter;Wert\n0;1.02;;;;;Steigung (V/cm);\n1;1.79;;;;;Achsenabschnitt (V);\n2;2.61;;;;;Fehlerquadratsumme;\n3;3.38;;;;;;\n4;4.21;;;;;;\n5;4.99;;;;;;",
     "auftrag": "Untersuche das physikalische Modell anhand der konstruierten Daten. Nutze die vorbereiteten Parameter und Formeln als Einstieg.",
-    "loesung": "Lineare Anpassung: Steigung ≈0,7969 V/cm, Achsenabschnitt ≈1,0095 V; E_x≈−79,7 V/m. Kleine Residuen stützen, beweisen aber nicht das Modell.",
+    "loesung": "Lineare Anpassung: Steigung ≈0,79657 V/cm, Achsenabschnitt ≈1,00857 V; Eₓ≈-79,66 V/m. Kleine Residuen stützen, beweisen aber nicht das Modell.",
     "lektionen": [
       "extra/12-physik-regression.html"
     ],
