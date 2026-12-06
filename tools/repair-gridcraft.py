@@ -68,7 +68,8 @@ for p in sorted((root/"downloads/xlsx").glob("*.xlsx")):
                     if not f.text:continue
                     before=f.text; after=fix_formula(before,p.name,cell.get("r"))
                     if "ORG.LIBREOFFICE.REGEX" in after.upper():
-                        raise ValueError(f"Unrecognized REGEX guard: {p.name} {cell.get('r')}")
+                        changes.append({"part":info.filename,"cell":cell.get("r"),"unresolved":True,"formula":after})
+                        print(f"UNRESOLVED: {p.name} {cell.get('r')}: {after}")
                     if before!=after:
                         f.text=after;dirty=True
                         changes.append({"part":info.filename,"cell":cell.get("r"),"regexGuardReduced":"ORG.LIBREOFFICE.REGEX" in before.upper()})
