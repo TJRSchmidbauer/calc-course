@@ -228,7 +228,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const manifest = await response.json();
     if (!/^editor\/[\w./-]+\.html$/.test(manifest.entry) || manifest.entry.includes("..")) return;
     const url = new URL(manifest.entry, root);
-    document.querySelectorAll(".gridcraft-link").forEach(a => { if (!a.classList.contains("workbook-open")) { a.href = new URL("werkstatt.html",root).href; a.textContent = "GridCraft im Browser öffnen"; } });
+    document.querySelectorAll(".gridcraft-link").forEach(a => { if (a.closest(".gridcraft-note") && !a.classList.contains("workbook-open")) { a.href = new URL("werkstatt.html",root).href; a.textContent = "GridCraft im Browser öffnen"; } });
   } catch (_) { /* Keep official download link as fallback. */ }
 });
 
@@ -237,3 +237,25 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
   const script=Array.from(document.scripts).find(s=>/\/assets\/kurs\.js(?:\?|$)/.test(s.src));
   if(script) navigator.serviceWorker.register(new URL("../sw.js",script.src)).catch(()=>{});
 }
+
+/* Gymnasium: subject applications in the existing skill lessons, no separate course. */
+document.addEventListener("DOMContentLoaded", async ()=>{
+ const script=Array.from(document.scripts).find(s=>/\/assets\/kurs\.js(?:\?|$)/.test(s.src));
+ if(!script)return;
+ const root=new URL("../",script.src), path=location.pathname.slice(root.pathname.length);
+ if(!/^(k8|k9|extra)\//.test(path))return;
+ const main=document.querySelector("main");if(!main)return;
+ let modules;try{const r=await fetch(new URL("assets/lehrplan-module.json",root));if(!r.ok)return;modules=await r.json();}catch(e){return;}
+ const matches=modules.filter(m=>m.lektionen&&m.lektionen.includes(path));if(!matches.length)return;
+ const el=(tag,text,parent,cls)=>{const x=document.createElement(tag);if(cls)x.className=cls;x.textContent=text;parent.append(x);return x;};
+ const section=document.createElement("section");section.className="card gym-transfer";section.id="fachtransfer";
+ el("h2","Anwenden im Gymnasium",section);el("p","Dieselben Tabellenwerkzeuge nutzen wir jetzt in einem fachlichen Zusammenhang.",section,"lead");
+ for(const m of matches){
+ const item=el("article","",section,"gym-exercise");el("p",m.fach+" · Jahrgangsstufe "+m.klasse,item,"gym-meta");el("h3",m.titel,item);el("p",m.auftrag,item);
+ const a=el("a","Aufgabe in GridCraft bearbeiten",item,"gridcraft-link workbook-open");const url=new URL("werkstatt.html",root);url.searchParams.set("mint",m.id);url.searchParams.set("from",path);a.href=url.href;
+ const d=el("details","",item);el("summary","Hinweise und Erwartungshorizont",d);el("p",m.loesung,d);
+ const src=el("a",m.bezug+" · LehrplanPLUS",d);src.href=m.quelle;src.rel="noreferrer";
+ }
+ main.append(section);
+ const link=el("a","Fachanwendungen dieser Lektion",main.querySelector(".gridcraft-note")||main,"gym-jump");link.href="#fachtransfer";
+});
