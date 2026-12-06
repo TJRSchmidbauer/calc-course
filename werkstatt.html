@@ -27,7 +27,7 @@ const m=e.data;
 if(m.type==="gridcraft:ready"){ready=true;status.textContent="Editor bereit";if(name){readLocal(name).then(saved=>{if(saved&&confirm("Lokal gespeicherten Arbeitsstand fortsetzen?")){lastSaved=saved;send(saved.bytes);$("download").disabled=false;}else send();}).catch(()=>send());}else send();$("restart").disabled=!original;}
 if(m.type==="gridcraft:dirty"){dirty=!!m.dirty;status.textContent=dirty?"Nicht gespeicherte Änderungen":"Editor bereit";}
 if(m.type==="gridcraft:failed")fail("GridCraft konnte nicht gestartet werden: "+String(m.error||"Unbekannter Fehler"));
-if(m.type==="gridcraft:save"&&(m.bytes instanceof ArrayBuffer||m.bytes instanceof Uint8Array)){const filename=String(m.name||"Arbeitsmappe.xlsx").split(/[\\/]/).pop();lastSaved={filename,bytes:m.bytes instanceof ArrayBuffer?m.bytes:m.bytes.slice().buffer};$("download").disabled=false; if(name&&/\.xlsx$/i.test(filename)){storeLocal(name,lastSaved).then(()=>{status.textContent="Arbeitsstand lokal gespeichert · "+filename;frame.contentWindow.postMessage({type:"gridcraft:saved",name:filename},location.origin);}).catch(()=>{download(filename,lastSaved.bytes);status.textContent="Lokaler Speicher nicht verfügbar · Datei heruntergeladen";});}else{download(filename,lastSaved.bytes);status.textContent="Datei zum Download übergeben: "+filename;}}
+if(m.type==="gridcraft:save"&&(m.bytes instanceof ArrayBuffer||m.bytes instanceof Uint8Array)){const filename=String(m.name||"Arbeitsmappe.xlsx").split(/[\\/]/).pop();lastSaved={filename,bytes:m.bytes instanceof ArrayBuffer?m.bytes:m.bytes.slice().buffer};$("download").disabled=false; if(name&&/\.xlsx$/i.test(filename)){storeLocal(name,lastSaved).then(()=>{dirty=false;status.textContent="Arbeitsstand lokal gespeichert · "+filename;frame.contentWindow.postMessage({type:"gridcraft:saved",name:filename},location.origin);}).catch(()=>{download(filename,lastSaved.bytes);status.textContent="Lokaler Speicher nicht verfügbar · Datei heruntergeladen";});}else{download(filename,lastSaved.bytes);status.textContent="Datei zum Download übergeben: "+filename;}}
 });
 $("restart").onclick=()=>{if(confirm("Originalaufgabe neu öffnen? Der zuletzt gespeicherte Arbeitsstand bleibt bis zum nächsten Speichern erhalten."))send();};
 $("download").onclick=()=>{if(lastSaved)download(lastSaved.filename,lastSaved.bytes);};
@@ -48,7 +48,8 @@ if(m.idee)para(task,m.idee);
 if(m.schritte?.length){const list=document.createElement("ol");for(const step of m.schritte){const li=document.createElement("li");li.textContent=step;list.append(li);}task.append(list);}
 fold("Tipp / Vorgehensweise",m.hinweis);fold("Typische Stolperstellen",m.typische_fehler);fold("Musterlösung / Selbstkontrolle",m.loesung);fold("Vertiefung",m.transfer);
 status.after(task);}else if(name){const files=await fetch("downloads/xlsx-manifest.json").then(r=>{if(!r.ok)throw Error("Dateiliste fehlt");return r.json();});if(!files.files.includes(name)||! /^[\w.-]+\.xlsx$/.test(name))throw Error("Unbekannte Arbeitsmappe");original=await fetch("downloads/xlsx/"+encodeURIComponent(name)).then(r=>{if(!r.ok)throw Error("Arbeitsmappe fehlt");return r.arrayBuffer();});$("filename").textContent=name;}
-frame.src=manifest.entry+"?host=parent";
+frame.src=manifest.entry+"?host=parent"+(manifest.formulaLocale==="de"?"&lang=de":"");
+if(manifest.formulaLocale==="de"){const hint=document.createElement("span");hint.textContent=" · Deutsche Formeln: SUMME, WENN, Dezimalkomma, Semikolon";hint.id="formula-language";$("filename").after(hint);hint.style.fontSize="12px";}
 setTimeout(()=>{if(!ready)status.textContent="Editor lädt noch. Falls er nicht startet, öffne ihn direkt über die Kursseite.";},20000);
 }catch(e){fail(e.message);}
 })();
