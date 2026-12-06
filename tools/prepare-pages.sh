@@ -7,6 +7,11 @@ if [[ "${UPDATE_GRIDCRAFT:-0}" != "1" ]] && python3 -c 'import json,pathlib; ass
   echo "Using existing pinned GridCraft release"
   exit 0
 fi
+# Never silently replace the German editor with an unlocalized official binary.
+if python3 -c 'import json; assert json.load(open("editor-manifest.json")).get("formulaLocale")=="de"'; then
+  echo "German editor pinned: use the localized build and integration workflow for editor updates."
+  exit 0
+fi
 # Obtain the official web release and checksum manifest from the same release.
 python3 - <<'PY'
 import json, urllib.request, pathlib, hashlib, zipfile, tempfile, os
