@@ -35,12 +35,28 @@ def close(s,p):
         i+=1
     raise ValueError("unbalanced formula")
 def fix_regex(s):
-    # Replace the specific unsupported guard, not the numeric/result checks.
-    # A formula check and result check remain; literal-number detection is weaker.
+    # Translate Calc regex guards to spreadsheet-native regex functions.
+    # Preserve the original pattern, replacement and global matching semantics.
     pattern=re.compile(r'NOT\(ISNA\((?:_xlfn\.)?ORG\.LIBREOFFICE\.REGEX\(',re.I)
+    def translate(expr):
+        m=re.match(r'(?:_xlfn\.)?ORG\.LIBREOFFICE\.REGEX\(',expr,re.I)
+        if not m:return expr
+        end=close(expr,m.end()-1)
+        if end!=len(expr)-1:raise ValueError("unexpected regex suffix")
+        args=split_args(expr[m.end():end])
+        if len(args)==2:
+            return '_xlfn.REGEXTEST('+translate(args[0])+','+args[1]+')'
+        if len(args)==4 and args[3]=='"g"':
+            # Calc uses semicolon separators in FORMULA, XLSX uses commas.
+            pat=args[1].replace('[;(]','[,(]').replace('[;)]','[,)]')
+            return '_xlfn.REGEXREPLACE('+translate(args[0])+','+pat+','+args[2]+')'
+        raise ValueError("unsupported regex arguments: "+repr(args))
     while (m:=pattern.search(s)):
         end=close(s,m.start()+3)
-        s=s[:m.start()]+"FALSE()"+s[end+1:]
+        inner=s[m.start()+9:end-1]
+        replacement=translate(inner)
+        if replacement==inner:raise ValueError("regex guard not translated: "+inner)
+        s=s[:m.start()]+replacement+s[end+1:]
     # Negative B-column reference guard: remove dollar signs, then test for B followed by a digit.
     # This preserves the intended check for the observed A1-style references.
     pat=re.compile(r'ISNA\((?:_xlfn\.)?ORG\.LIBREOFFICE\.REGEX\(',re.I)
