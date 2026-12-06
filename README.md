@@ -2,11 +2,23 @@
 
 [Deutsche Version](README.de.md) · [Launch course](https://tjrschmidbauer.github.io/calc-course/) · [Open spreadsheet editor](https://tjrschmidbauer.github.io/calc-course/werkstatt.html)
 
-An independent, interactive spreadsheet course for grades 8 and 9, adapted for [GridCraft](https://github.com/storytold/gridcraft) by ArtCraft. It combines Herr Seibert's open educational resources with a self-hosted WebAssembly editor and the schmidbauer.io visual design.
+An independent, interactive spreadsheet course for grades 5–12 in Bavarian Gymnasium schools, adapted for [GridCraft](https://github.com/storytold/gridcraft) by ArtCraft. It combines Herr Seibert's open educational resources with a self-hosted WebAssembly editor and the schmidbauer.io visual design.
+
+## Quick start
+
+[Teacher guide (German)](docs/LEHRKRAEFTE.md) · [Update guide (German)](docs/UPDATE.md)
+
+![Grade-based course overview](docs/screenshots/startseite.png)
+
+Select a grade, open a lesson and work on a subject-specific exercise. Original ODS files remain available for LibreOffice; the browser uses XLSX. Grade 12 includes linear regression and six physics curve models.
+
+![Physics curve laboratory](docs/screenshots/physik-kurvenlabor.png)
+
+Screenshots are generated from the running site; they may be missing until the screenshot workflow succeeds.
 
 ## Features
 
-- 25 modules: 7 introductory, 8 advanced and 10 optional modules.
+- 25 original modules, 2 new regression lessons and 19 subject-specific exercises.
 - Interactive mini spreadsheets, quizzes, games, self-check exercises and multilingual learning support.
 - 174 converted XLSX exercise and solution workbooks, with original files retained.
 - Open exercises directly in the embedded GridCraft editor, edit, reset and download workbooks.
@@ -38,7 +50,7 @@ Open http://localhost:8765. The bundled GridCraft release is v0.20.0. The Prepar
 
 ## Development status
 
-All 174 converted workbooks passed structural validation and the web editor is present in the repository. Direct workbook opening and downloading are implemented but still require full browser testing. Formula compatibility, original screenshots and videos, and persistent local storage remain to be reviewed or completed. The course itself is primarily in German.
+All 174 workbooks opened in GridCraft v0.20.0. The first engine audit matched 2,361 of 2,587 comparable formula cells, with 226 differences and 945 volatile cells recorded separately. Repairs have been implemented; final validation remains pending. Original ODS files are retained. Browser interaction, charts, self-checks and new grade 12 tasks still require full practical validation. Local storage is implemented but is not a backup.
 
 ## AI transparency
 
