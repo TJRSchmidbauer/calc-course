@@ -179,17 +179,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const main = document.querySelector("main");
     if (main) {
       const note = document.createElement("aside"); note.className = "gridcraft-note";
-      const link = document.createElement("a"); link.className = "gridcraft-link"; link.href = "https://getartcraft.com/apps/gridcraft"; link.target = "_blank"; link.rel = "noopener"; link.textContent = "GridCraft öffnen";
-      note.append(link, document.createTextNode(" · Browserübungen sind direkt nutzbar. Für externe Übungen bevorzugt die XLSX-Datei verwenden; ältere ODS-Dateien und Abbildungen sind Originalmaterial."));
+      const link = document.createElement("a"); link.className = "gridcraft-link"; link.href = new URL("../werkstatt.html",script.src).href;  link.textContent = "GridCraft öffnen";
+      note.append(link, document.createTextNode(" · Alle Berechnungen erfolgen im Browser. Arbeitsstände werden auf diesem Gerät gespeichert, wenn in GridCraft gespeichert wird."));
       main.prepend(note);
     }
   }
+  const main = document.querySelector("main"); if(main){main.id ||= "kursinhalt";const skip=document.createElement("a");skip.className="skip-course";skip.href="#"+main.id;skip.textContent="Zum Lerninhalt";document.body.prepend(skip);}
   const footer = document.querySelector("footer");
   if (footer) {
     const p = document.createElement("div"); p.className = "wrap";
     p.append("Bearbeitung: Tobias Schmidbauer (2026) · Original: ");
     const a = document.createElement("a"); a.href = "https://calc.herrseibert.de/"; a.textContent = "Herr Seibert"; p.append(a," · ");
-    const l = document.createElement("a"); l.href="https://creativecommons.org/licenses/by-sa/4.0/deed.de"; l.textContent="CC BY-SA 4.0"; p.append(l); footer.append(p);
+    const l = document.createElement("a"); l.href="https://creativecommons.org/licenses/by-sa/4.0/deed.de"; l.textContent="CC BY-SA 4.0"; p.append(l); footer.append(p); const privacy=document.createElement("p");privacy.className="wrap";privacy.textContent="Diese Seite ist ein privates Angebot und steht in keinem Zusammenhang mit meinem Dienstherrn oder einer Schule. Alle Inhalte, Einschätzungen und Meinungen sind ausschließlich meine persönliche, private Sicht.";footer.append(privacy);
   }
 });
 
@@ -210,7 +211,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     original.setAttribute("aria-label", "Originaldatei herunterladen");
     a.after(original);
     const open = document.createElement("a"); open.className="gridcraft-link workbook-open"; open.textContent="Direkt bearbeiten";
-    const workspace = new URL("werkstatt.html",root); workspace.searchParams.set("file",name); workspace.searchParams.set("from",location.pathname.slice(root.pathname.length)); open.href=workspace.href; original.after(open);
+    const workspace = new URL("werkstatt.html",root); workspace.searchParams.set("file",name); workspace.searchParams.set("from",location.pathname.slice(root.pathname.length)); open.href=workspace.href; original.after(open); open.classList.add("primary-workbook"); original.hidden=true; original.setAttribute("aria-hidden","true");
     a.href = new URL("downloads/xlsx/" + encodeURIComponent(name), root).href;
     a.setAttribute("download", name);
     a.querySelectorAll("small").forEach(s => {s.textContent = s.textContent.replace(/\.ods/g, ".xlsx");});
