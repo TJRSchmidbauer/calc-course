@@ -1,0 +1,49 @@
+name: MINT workbook and browser checks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'assets/mint-xlsx.js'
+      - 'assets/lehrplan-module.json'
+      - 'werkstatt.html'
+      - 'tools/test-mint.mjs'
+      - 'tools/test-mint-browser.mjs'
+      - '.github/workflows/test-mint.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-openpyxl
+      - run: node tools/test-mint.mjs
+      - name: Validate workbook parts, styles and starter formulas
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from openpyxl import load_workbook
+          for p in Path("mint-test-output").glob("*.xlsx"):
+              with ZipFile(p) as z:
+                  assert z.testzip() is None, p
+                  assert "xl/styles.xml" in z.namelist(), p
+              w=load_workbook(p)
+              assert w.active["A1"].style_id==1, p
+              if p.stem=="m9":
+                  assert w.active["B3"].value=="=(B2+$D$2/B2)/2"
+                  assert w.active["C2"].value=="=ABS(B2^2-$D$2)"
+                  assert w.active["B4"].style_id==2
+              w.close()
+              print("OK",p.name)
+          PY
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Test Heron instructions and editor in browser
+        run: |
+          python3 -m http.server 8765 > /tmp/mint-server.log 2>&1 &
+          node tools/test-mint-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mint-test-output
+          path: mint-test-output/
