@@ -89,7 +89,7 @@
       "Prüfe die Gesamtzahl in B5.",
       "Fülle C2 bis C4 aus und formatiere als Prozent.",
       "Markiere A1:B4 für ein Säulendiagramm; lasse die Gesamtzeile weg.",
-      "Untersuche die Mittelwertformel in F7 =AVERAGE(E2:E6). Vergleiche Mittelwert und Einzelwerte."
+      "Untersuche die Mittelwertformel in F7 =MITTELWERT(E2:E6). Vergleiche Mittelwert und Einzelwerte."
     ],
     "hinweis": "Der Nenner bleibt beim Kopieren gleich. Prozentformat wandelt 0,48 in 48 % um.",
     "transfer": "Verändere eine Fahrzeit auf 30 min. Vergleiche Mittelwert und Median.",
@@ -250,11 +250,11 @@
     },
     "schritte": [
       "Prüfe die vier fest vorgegebenen Punkte geometrisch.",
-      "Kopiere D2 bis D5 und berechne in F2 =4*AVERAGE(D2:D5).",
-      "Erweitere auf 1000 Zeilen mit RAND() in B und C und der Trefferformel in D.",
+      "Kopiere D2 bis D5 und berechne in F2 =4*MITTELWERT(D2:D5).",
+      "Erweitere auf 1000 Zeilen mit ZUFALLSZAHL() in B und C und der Trefferformel in D.",
       "Passe den Bereich der Mittelwertformel an. Wiederhole die Simulation und vergleiche die Schätzwerte."
     ],
-    "hinweis": "RAND() liefert gleichverteilte Werte zwischen 0 und 1 (1 ausgeschlossen). Neue Berechnung verändert Zufallswerte.",
+    "hinweis": "ZUFALLSZAHL() liefert gleichverteilte Werte zwischen 0 und 1 (1 ausgeschlossen). Neue Berechnung verändert Zufallswerte.",
     "transfer": "Vergleiche mehrere Simulationen mit N=100 und N=1000. Warum ist eine einzelne größere Stichprobe nicht zwingend besser?",
     "typische_fehler": "Nicht nur Punkte innerhalb des Kreises erzeugen; Randbedingung x²+y²≤1.",
     "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
