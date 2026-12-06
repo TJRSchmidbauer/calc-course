@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Targeted browser-copy repairs. Recalculate with the reference engine afterwards."""
+from pathlib import Path
+from zipfile import ZipFile
+from lxml import etree
+import re, json
+root=Path(__file__).resolve().parents[1]
+ns={"s":"http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+S="{"+ns["s"]+"}"
+def split_args(s):
+    out=[]; start=0; depth=0; quote=False; i=0
+    while i<len(s):
+        c=s[i]
+        if c=='"':
+            if quote and i+1<len(s) and s[i+1]=='"': i+=2; continue
+            quote=not quote
+        elif not quote:
+            if c=='(': depth+=1
+            elif c==')': depth-=1
+            elif c==',' and depth==0: out.append(s[start:i]); start=i+1
+        i+=1
+    return out+[s[start:]]
+def close(s,p):
+    depth=1; quote=False; i=p+1
+    while i<len(s):
+        c=s[i]
+        if c=='"':
+            if quote and i+1<len(s) and s[i+1]=='"': i+=2; continue
+            quote=not quote
+        elif not quote:
+            if c=='(': depth+=1
+            elif c==')':
+                depth-=1
+                if depth==0:return i
+        i+=1
+    raise ValueError("unbalanced formula")
+def fix_regex(s):
+    # Replace the specific unsupported guard, not the numeric/result checks.
+    # A formula check and result check remain; literal-number detection is weaker.
+    pattern=re.compile(r'NOT\(ISNA\((?:_xlfn\.)?ORG\.LIBREOFFICE\.REGEX\(',re.I)
+    while (m:=pattern.search(s)):
+        end=close(s,m.start()+3)
+        s=s[:m.start()]+"FALSE()"+s[end+1:]
+    return s
+def fix_formula(s,filename,cell):
+    s=fix_regex(s)
+    s=re.sub(r'("(?:<=|>=|<>|<|>|=)-?\d+),(\d+")',r'\1.\2',s)
+    s=re.sub(r'TEXT\(([^,()]+),"TTTT"\)',r'CHOOSE(WEEKDAY(\1,2),"Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag")',s,flags=re.I)
+    if 'mehr-puzzle' in filename and cell=="B16" and "SUMPRODUCT" in s:
+        terms="+".join(f"--({chr(66+c)}{4+r}={r*10+c+1})" for r in range(10) for c in range(10))
+        s=f'IF(({terms})=100,"✔ Puzzle komplett!",({terms})&" von 100 Zahlen am richtigen Platz")'
+    if 'absolute-bezuege-expedition' in filename and cell=="A16" and "SUMPRODUCT" in s:
+        for r in range(5,15):
+            term="+".join(f"--({chr(c)}{r}=A{r}*{chr(c)}4)" for c in range(66,76))
+            s=s.replace(f"SUMPRODUCT(B{r}:K{r}=A{r}*B4:K4)",f"({term})")
+    return s
+report=[]
+for p in sorted((root/"downloads/xlsx").glob("*.xlsx")):
+    changes=[]; tmp=p.with_suffix(".tmp")
+    with ZipFile(p) as old, ZipFile(tmp,"w") as new:
+        for info in old.infolist():
+            data=old.read(info.filename)
+            if re.fullmatch(r"xl/worksheets/sheet\d+\.xml",info.filename):
+                tree=etree.fromstring(data,parser=etree.XMLParser(resolve_entities=False,no_network=True))
+                dirty=False
+                for cell in tree.xpath(".//s:c[s:f]",namespaces=ns):
+                    f=cell.find(S+"f")
+                    if not f.text:continue
+                    before=f.text; after=fix_formula(before,p.name,cell.get("r"))
+                    if "ORG.LIBREOFFICE.REGEX" in after.upper():
+                        raise ValueError(f"Unrecognized REGEX guard: {p.name} {cell.get('r')}")
+                    if before!=after:
+                        f.text=after;dirty=True
+                        changes.append({"part":info.filename,"cell":cell.get("r"),"regexGuardReduced":"ORG.LIBREOFFICE.REGEX" in before.upper()})
+                if dirty:data=etree.tostring(tree,encoding="UTF-8",xml_declaration=True)
+            new.writestr(info,data)
+    if changes:tmp.replace(p);report.append({"file":p.name,"changes":changes})
+    else:tmp.unlink()
+(root/"downloads/gridcraft-repairs.json").write_text(json.dumps(report,indent=2,ensure_ascii=False))
+print(f"{len(report)} Browser-Arbeitsmappen angepasst; {sum(len(x['changes']) for x in report)} Formelzellen geändert.")
