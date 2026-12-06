@@ -189,7 +189,7 @@
       "Vergleiche mit 1/6 und besprecht verschiedene Klassenreihen."
     ],
     "hinweis": "Der Beginn des Zählbereichs bleibt fest, das Ende wandert mit.",
-    "transfer": "Simuliere 600 Würfe mit RANDBETWEEN(1,6). Sichere die Zufallswerte als Werte, wenn du Ergebnisse vergleichen willst.",
+    "transfer": "Simuliere 600 Würfe mit ZUFALLSBEREICH(1;6). Sichere die Zufallswerte als Werte, wenn du Ergebnisse vergleichen willst.",
     "typische_fehler": "Häufigkeit ist keine Garantie für den nächsten Wurf.",
     "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
