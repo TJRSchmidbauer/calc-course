@@ -172,9 +172,9 @@ document.addEventListener("DOMContentLoaded", () => {
     brand.replaceChildren();
     const logo = document.createElement("strong"); logo.className = "ts-logo"; logo.append("ts");
     const dot = document.createElement("span"); dot.textContent = "."; logo.append(dot);
-    brand.append(logo, document.createTextNode(" GridCraft Lernwerkstatt"));
+    brand.append(logo, document.createTextNode(" TKS Lernwerkstatt"));
   }
-  document.title = document.title.replace(/Calc-Kurs/g,"GridCraft Lernwerkstatt");
+  document.title = document.title.replace(/Calc-Kurs/g,"TKS Lernwerkstatt");
   if (!document.querySelector(".gridcraft-note")) {
     const main = document.querySelector("main");
     if (main) {
