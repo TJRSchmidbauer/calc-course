@@ -1,6 +1,10 @@
 name: GridCraft compatibility audit
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Prepare course materials']
+    types: [completed]
+    branches: [main]
   push:
     paths:
       - '.github/workflows/check-gridcraft.yml'
@@ -11,10 +15,13 @@ permissions:
   contents: read
 jobs:
   audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - run: |
           sudo apt-get update
           sudo apt-get install -y python3-openpyxl pkg-config libssl-dev
