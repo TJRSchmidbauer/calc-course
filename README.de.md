@@ -24,6 +24,10 @@ Alle 19 Fachaufgaben enthalten Lernziele, Vorwissen, Arbeitszeit, Modellannahmen
 
 [Übersichten und Schnellstart](docs/infografiken/README.md)
 
+## Deutsche Formelsprache
+
+Der integrierte Editor startet mit deutscher Formelsyntax: `=SUMME(A1:A5)`, `=WENN(A1>0;1;0)`, `=20+0,3*A2`. Die Arbeitsmappen behalten intern die standardisierte XLSX-Syntax; die ODS-Originale bleiben unverändert. Der Patch deckt rund 80 Funktionszuordnungen ab; Zahlen- und Datumsanzeige sowie seltene Funktionen sind nicht vollständig lokalisiert.
+
 ## Funktionen
 
 - 25 ursprüngliche Lernmodule, 2 neue Regressionslektionen und 19 fachbezogene Aufgaben.
@@ -54,11 +58,11 @@ Repository herunterladen und im Stammordner ausführen:
 python3 -m http.server 8765
 ```
 
-Danach http://localhost:8765 öffnen. Die bereitgestellte GridCraft-Version ist v0.20.0. Der Workflow „Prepare course materials“ erzeugt Arbeitsmappen; nur bei aktivierter Update-Option lädt er die offizielle Webversion mit Prüfsummenprüfung herunter.
+Danach http://localhost:8765 öffnen. Die bereitgestellte GridCraft-Version ist v0.20.0 mit einem deutschen Formelpatch. Der Workflow „Prepare course materials“ erzeugt Arbeitsmappen, ohne die lokalisierte Version zu überschreiben.
 
 ## Entwicklungsstand
 
-174 Arbeitsmappen wurden mit GridCraft v0.20.0 geöffnet. Im ersten Engine-Test stimmten 2.361 von 2.587 vergleichbaren Formelzellen überein; 226 wichen ab, 945 volatile Formelzellen wurden separat erfasst. Der [Engine-Test vom 6. Dezember 2026](https://github.com/TJRSchmidbauer/tks-course/actions/runs/47693181175) meldet nach den Korrekturen 2.585 von 2.585 vergleichbaren Formelzellen ohne Abweichung. Zwei irrtümliche Formelzellen wurden zu Text; nach fachlicher Prüfung wurden fehlerhafte Referenzwerte korrigiert. Die ursprünglichen ODS-Dateien bleiben unverändert. Browserbedienung, Diagramme, Selbstkontrolle und die neuen Q12-Aufgaben sind noch nicht vollständig praktisch validiert. Lokale Speicherung ist implementiert, aber kein Ersatz für Dateisicherungen.
+174 Arbeitsmappen wurden mit GridCraft v0.20.0 geöffnet. Im ersten Engine-Test stimmten 2.361 von 2.587 vergleichbaren Formelzellen überein; 226 wichen ab, 945 volatile Formelzellen wurden separat erfasst. Der [Engine-Test vom 6. Dezember 2026](https://github.com/TJRSchmidbauer/tks-course/actions/runs/47693181175) meldet nach den Korrekturen 2.585 von 2.585 vergleichbaren Formelzellen ohne Abweichung. Zwei irrtümliche Formelzellen wurden zu Text; nach fachlicher Prüfung wurden fehlerhafte Referenzwerte korrigiert. Die ursprünglichen ODS-Dateien bleiben unverändert. Der [deutsche Editor-Build](https://github.com/TJRSchmidbauer/tks-course/actions/runs/47703183899) und der [TKS-Integrationstest](https://github.com/TJRSchmidbauer/tks-course/actions/runs/47705511337) waren erfolgreich: 52 Prüfungen einschließlich deutscher Formeln, Speichern, Download, Fortsetzen, Zurücksetzen, aller 19 Fachmodule und repräsentativer Arbeitsmappen aller 25 ursprünglichen Lektionen. Die vollständige praktische Prüfung sämtlicher Kontrollformeln, Diagramme und Endgeräte steht weiterhin aus. Lokale Speicherung ist implementiert, aber kein Ersatz für Dateisicherungen.
 
 ## KI-Transparenz
 
