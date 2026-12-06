@@ -6,13 +6,30 @@
     "titel": "Pflanzenwachstum",
     "bezug": "Ergänzende Anwendung",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/5/nt_gym",
-    "daten": "Tag;Höhe in cm\n0;0\n2;0,8\n4;2,1\n6;3,5\n8;4,2",
+    "daten": "Tag;Höhe in cm;Zuwachs in cm\n0;0;\n2;0,8;\n4;2,1;\n6;3,5;\n8;4,2;",
     "auftrag": "Erstelle ein Punktdiagramm. Beschreibe das Wachstum und benenne eine mögliche Störgröße.",
-    "loesung": "Die Höhe nimmt im Beobachtungszeitraum um 4,2 cm zu. Mögliche Störgrößen: Licht, Wassermenge, Temperatur. Beispieldaten ersetzen keine Messung.",
+    "loesung": "Zuwächse: 0,8; 1,3; 1,4; 0,7 cm. Insgesamt 4,2 cm. Der Zuwachs ist nicht konstant. Aus einer Messreihe lässt sich die Ursache nicht eindeutig ableiten.",
     "lektionen": [
       "k8/01-erste-schritte.html",
       "k8/06-diagramme.html"
-    ]
+    ],
+    "lernziel": "Messwerte erfassen, ein Diagramm lesen und Beobachtung von Erklärung unterscheiden.",
+    "vorwissen": "Längen messen; Tabellen lesen.",
+    "dauer": 25,
+    "idee": "Wie verändert sich die Höhe eines Keimlings? Die Zahlen sind erfundene Übungswerte, keine echten Messungen.",
+    "schritte": [
+      "Lies Tag und Höhe samt Einheit ab.",
+      "Markiere A1:B6 und erstelle ein XY-Punktdiagramm. Beschrifte beide Achsen.",
+      "Berechne in C3 die Höhenänderung seit der vorherigen Messung und fülle bis C6 aus.",
+      "Beschreibe die Entwicklung mit Zahlen. Plane eine eigene Messreihe unter möglichst gleichen Bedingungen."
+    ],
+    "formeln": {
+      "C3": "=B3-B2"
+    },
+    "hinweis": "Die erste Zeile hat keinen vorherigen Messwert. Ein Punktdiagramm zeigt numerische Zeitabstände.",
+    "transfer": "Vergleiche zwei Pflanzen bei gleicher Wassermenge und unterschiedlichem Licht. Wiederhole die Messung mit mehreren Pflanzen.",
+    "typische_fehler": "Tag und Höhe nicht vertauschen; keine Ursache allein aus der Kurve ableiten.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "nu7",
@@ -23,76 +40,164 @@
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/nt_gym",
     "daten": "Körper;Masse in g;Volumen in cm³;Dichte in g/cm³\nA;27;10;\nB;78;10;\nC;54;20;",
     "auftrag": "Berechne in D2 die Dichte mit =B2/C2 und übertrage die Formel. Vergleiche A und C; erkläre die begrenzte Messgenauigkeit.",
-    "loesung": "2,7; 7,8; 2,7 g/cm³",
+    "loesung": "A: 2,7; B: 7,8; C: 2,7 g/cm³. A und C können aus demselben Material bestehen, müssen es aber nicht. Messunsicherheit und Hohlräume beachten.",
     "lektionen": [
       "k8/02-erste-formeln.html"
-    ]
+    ],
+    "lernziel": "Dichte als Quotient von Masse und Volumen berechnen und mit Einheiten interpretieren.",
+    "vorwissen": "Division, Masse und Volumen.",
+    "dauer": 25,
+    "idee": "Zwei verschieden große Körper können dieselbe Dichte haben. Die Übungswerte sind idealisiert.",
+    "formeln": {
+      "D2": "=B2/C2"
+    },
+    "schritte": [
+      "Vergleiche A und C zunächst ohne Rechnung.",
+      "Untersuche D2 und ziehe die Formel bis D4.",
+      "Vergleiche die Dichten und begründe, warum gleiche Dichte kein eindeutiger Stoffnachweis ist.",
+      "Verändere Masse und Volumen eines Körpers im gleichen Verhältnis."
+    ],
+    "hinweis": "ρ=m/V. Nur bei positivem Volumen rechnen. 1 g/cm³ = 1000 kg/m³.",
+    "transfer": "Plane die Volumenbestimmung eines unregelmäßigen, wasserunlöslichen Körpers durch Wasserverdrängung.",
+    "typische_fehler": "Masse nicht durch Dichte teilen; Einheiten nicht mischen.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "m6",
     "fach": "Mathematik",
     "klasse": 6,
-    "titel": "Daten und Mittelwert",
-    "bezug": "Expliziter Lehrplanbezug M6.3",
+    "titel": "Häufigkeiten und Mittelwert",
+    "bezug": "Lehrplanorientierte Anwendung · Daten und Anteile",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik",
-    "daten": "Kategorie;Absolute Häufigkeit;Relative Häufigkeit\nBus;12;\nRad;8;\nZu Fuß;5;\nGesamt;;",
-    "auftrag": "Berechne die Summe und die relativen Häufigkeiten mit festem Gesamtbezug. Erstelle ein Säulen- oder Kreisdiagramm. Vergleiche die Aussagekraft.",
-    "loesung": "Gesamtzahl 25; 48 %, 32 %, 20 %. Mittelwert der zusätzlichen Rohdaten: 7.",
+    "daten": "Verkehrsmittel;Anzahl;Anteil;;Fahrzeit in min\nBus;12;;;5\nRad;8;;;6\nZu Fuß;5;;;7\nGesamt;;;;8\n;;;;9\n;;;;\n;;;;Mittelwert",
+    "auftrag": "Berechne Anteile und den Mittelwert der fünf Fahrzeiten. Stelle die Verkehrsmittel grafisch dar.",
+    "loesung": "25 Befragte; 48 %, 32 %, 20 %. Summe der Anteile 100 %. Fahrzeitmittel (5+6+7+8+9)/5 = 7 min. Die fünf Fahrzeiten sind ein separater Beispieldatensatz.",
     "lektionen": [
       "k8/03-funktionen.html",
       "k9/02-prozentrechnung.html"
-    ]
+    ],
+    "lernziel": "Absolute und relative Häufigkeiten unterscheiden und einen Mittelwert aus Rohdaten berechnen.",
+    "vorwissen": "Brüche und Grundrechenarten.",
+    "dauer": 30,
+    "formeln": {
+      "B5": "=SUM(B2:B4)",
+      "C2": "=B2/$B$5"
+    },
+    "idee": "Eine erfundene Klassenbefragung enthält zwei verschiedene Merkmale: Verkehrsmittel und Fahrzeiten einer fünfköpfigen Beispielgruppe.",
+    "schritte": [
+      "Prüfe die Gesamtzahl in B5.",
+      "Fülle C2 bis C4 aus und formatiere als Prozent.",
+      "Markiere A1:B4 für ein Säulendiagramm; lasse die Gesamtzeile weg.",
+      "Berechne in F7 =AVERAGE(E2:E6). Vergleiche Mittelwert und Einzelwerte."
+    ],
+    "hinweis": "Der Nenner bleibt beim Kopieren gleich. Prozentformat wandelt 0,48 in 48 % um.",
+    "transfer": "Verändere eine Fahrzeit auf 30 min. Vergleiche Mittelwert und Median.",
+    "typische_fehler": "Prozentformat nicht zusätzlich mit 100 multiplizieren.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "m7",
     "fach": "Mathematik",
     "klasse": 7,
     "titel": "Terme und Wertetabellen",
-    "bezug": "Expliziter Lehrplanbezug M7.1.1",
+    "bezug": "Lehrplanorientierte Anwendung · Mathematik 7",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik",
     "daten": "x;2x²-3\n-2;\n-1;\n0;\n1;\n2;",
     "auftrag": "Berechne die Termwerte mit =2*A2^2-3 und fülle nach unten. Prüfe zwei Werte von Hand.",
-    "loesung": "5, -1, -3, -1, 5",
+    "loesung": "5, −1, −3, −1, 5; für ±3 ergibt sich 15. Gleiche Werte bei x und −x, weil x²=(−x)².",
     "lektionen": [
       "k8/04-ausfuellen.html"
-    ]
+    ],
+    "lernziel": "Termwerte durch relative Bezüge berechnen und algebraisch überprüfen.",
+    "vorwissen": "Potenzen, Rechenreihenfolge und negative Zahlen.",
+    "dauer": 20,
+    "idee": "Eine Wertetabelle zeigt, wie ein Term auf verschiedene Eingaben reagiert.",
+    "formeln": {
+      "B2": "=2*A2^2-3"
+    },
+    "schritte": [
+      "Berechne für x=−2 und x=0 von Hand.",
+      "Vergleiche B2 mit deiner Rechnung und kopiere bis B6.",
+      "Beschreibe die Symmetrie der Wertetabelle.",
+      "Ergänze x=−3 und x=3."
+    ],
+    "hinweis": "Beim Quadrieren einer negativen Zahl entsteht eine positive Zahl. A2 ist ein relativer Bezug.",
+    "transfer": "Vergleiche mit 2x²−3x und erkläre, warum die Symmetrie verschwindet.",
+    "typische_fehler": "Potenz vor Multiplikation und Subtraktion berechnen.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "m8f",
     "fach": "Mathematik",
     "klasse": 8,
     "titel": "Tarife vergleichen",
-    "bezug": "Expliziter Lehrplanbezug M8.1",
+    "bezug": "Lehrplanorientierte Anwendung · Mathematik 8",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/mathematik",
     "daten": "Verbrauch in kWh;Tarif A in Euro;Tarif B in Euro\n0;;\n100;;\n200;;\n300;;\n400;;",
     "auftrag": "Tarif A: 20 + 0,30x; Tarif B: 50 + 0,20x. Erzeuge Wertetabellen und ein XY-Diagramm. Ermittle den Schnittpunkt.",
-    "loesung": "300 kWh, 110 Euro",
+    "loesung": "Bei 300 kWh kosten beide 110 €. Bei 200 kWh: A 80 €, B 90 €. Bei 400 kWh: A 140 €, B 130 €. Unter 300 kWh ist A günstiger, darüber B.",
     "lektionen": [
       "k8/07-projekt-klassenfahrt.html",
       "extra/06-handyvertrag.html"
-    ]
+    ],
+    "lernziel": "Lineare Kostenfunktionen modellieren und einen Schnittpunkt interpretieren.",
+    "vorwissen": "Lineare Funktionen, Koordinatensystem.",
+    "dauer": 30,
+    "idee": "Zwei fiktive Stromtarife für denselben Abrechnungszeitraum unterscheiden sich durch Grundpreis und Arbeitspreis.",
+    "formeln": {
+      "B2": "=20+0.3*A2",
+      "C2": "=50+0.2*A2"
+    },
+    "schritte": [
+      "Identifiziere Grundpreis und Preis pro kWh.",
+      "Kopiere B2:C2 bis Zeile 6.",
+      "Erstelle ein XY-Diagramm beider Tarife.",
+      "Berechne den Schnittpunkt zusätzlich algebraisch und entscheide für 200 und 400 kWh."
+    ],
+    "hinweis": "Setze 20+0,30x=50+0,20x. x≥0.",
+    "transfer": "Ändere Grundpreis und Arbeitspreis. Wann existiert kein Schnittpunkt für x≥0?",
+    "typische_fehler": "Grundpreis nicht pro kWh berechnen; gleiche Abrechnungszeiträume vergleichen.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "m8z",
     "fach": "Mathematik",
     "klasse": 8,
     "titel": "Würfel und relative Häufigkeit",
-    "bezug": "Expliziter Lehrplanbezug M8.5",
+    "bezug": "Lehrplanorientierte Anwendung · Mathematik 8",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/mathematik",
     "daten": "Wurf;Augenzahl;Anzahl Sechsen bisher;Relative Häufigkeit\n1;6;;\n2;2;;\n3;4;;\n4;6;;\n5;1;;\n6;3;;",
     "auftrag": "Zähle die Sechsen im wachsenden Bereich ab B2 mit ZÄHLENWENN bzw. COUNTIF. Teile durch die Wurfzahl. Erweitere die Reihe durch eigene Würfe und vergleiche mit 1/6.",
-    "loesung": "Nach sechs Würfen 2/6; kleine Stichproben können stark schwanken.",
+    "loesung": "Sechsenanzahlen 1,1,1,2,2,2; nach sechs Würfen 1/3 statt 1/6. Bei fairen unabhängigen Würfen stabilisiert sich der Anteil langfristig tendenziell, nicht monoton.",
     "lektionen": [
       "k8/05-absolute-bezuege.html",
       "extra/01-zaehlenwenn.html"
-    ]
+    ],
+    "lernziel": "Relative Häufigkeiten berechnen und empirische Ergebnisse von theoretischer Wahrscheinlichkeit unterscheiden.",
+    "vorwissen": "Brüche, Zufallsexperimente.",
+    "dauer": 30,
+    "idee": "Sechs vorgegebene Würfe sind nur ein kleines Beispiel, kein Beweis für einen fairen Würfel.",
+    "formeln": {
+      "C2": "=COUNTIF($B$2:B2,6)",
+      "D2": "=C2/A2"
+    },
+    "schritte": [
+      "Kopiere C2:D2 bis Zeile 7.",
+      "Formatiere Spalte D als Prozent und erstelle ein XY-Diagramm.",
+      "Würfle selbst weitere 30-mal und erweitere die Tabelle.",
+      "Vergleiche mit 1/6 und besprecht verschiedene Klassenreihen."
+    ],
+    "hinweis": "Der Beginn des Zählbereichs bleibt fest, das Ende wandert mit.",
+    "transfer": "Simuliere 600 Würfe mit RANDBETWEEN(1,6). Sichere die Zufallswerte als Werte, wenn du Ergebnisse vergleichen willst.",
+    "typische_fehler": "Häufigkeit ist keine Garantie für den nächsten Wurf.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "m9",
     "fach": "Mathematik",
     "klasse": 9,
     "titel": "Heron-Verfahren",
-    "bezug": "Expliziter Lehrplanbezug M9.1",
+    "bezug": "Lehrplanorientierte Anwendung · Mathematik 9",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik",
     "daten": "Schritt;Näherung;Abweichung |x² − a|;Radikand\n0;3;;10\n1;;;\n2;;;\n3;;;\n4;;;\n5;;;",
     "auftrag": "Nähere √10 mit dem Heron-Verfahren an. Zwei Startformeln sind bereits eingetragen. Ergänze die Tabelle selbst und untersuche, wie schnell die Näherung besser wird.",
@@ -105,7 +210,7 @@
       "B3": "=(B2+$D$2/B2)/2",
       "C2": "=ABS(B2^2-$D$2)"
     },
-    "idee": "Ein Rechteck mit Flächeninhalt a besitzt bei Seitenlänge x die zweite Seitenlänge a/x. Bilde den Mittelwert beider Seiten. Das neue Rechteck nähert sich einem Quadrat mit Seitenlänge √a.",
+    "idee": "Ein Rechteck mit Flächeninhalt a hat die Seiten x und a/x. Ersetze eine Seite durch deren arithmetisches Mittel und bestimme die andere erneut als a geteilt durch die neue Seite. Die Rechtecke nähern sich einem Quadrat.",
     "schritte": [
       "Prüfe den Startwert B2 = 3 und den Radikanden D2 = 10.",
       "Untersuche die vorbereitete Formel in B3: =(B2+$D$2/B2)/2. Warum ist D2 absolut referenziert?",
@@ -114,50 +219,108 @@
       "Ändere D2 auf 2 oder 50 und wähle einen positiven Startwert. Vergleiche die Konvergenz."
     ],
     "hinweis": "Die Heron-Formel lautet x(n+1) = (x(n) + a/x(n))/2. Die Eingaben a und x(0) müssen positiv sein. Spalte C zeigt die absolute Abweichung des Quadrats vom Radikanden.",
-    "transfer": "Begründe geometrisch, warum das arithmetische Mittel zweier positiver Rechteckseiten mindestens so groß wie √a ist. Untersuche anschließend den Einfluss des Startwerts."
+    "transfer": "Begründe geometrisch, warum das arithmetische Mittel zweier positiver Rechteckseiten mindestens so groß wie √a ist. Untersuche anschließend den Einfluss des Startwerts.",
+    "lernziel": "Ein iteratives Näherungsverfahren anwenden, Konvergenz beschreiben und absolute Zellbezüge erklären.",
+    "vorwissen": "Quadratwurzeln, Mittelwert, positive Zahlen.",
+    "dauer": 30,
+    "typische_fehler": "Startwert 0 führt zur Division durch null. Nicht die Näherung selbst frühzeitig runden.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "m10",
     "fach": "Mathematik",
     "klasse": 10,
     "titel": "Monte Carlo und π",
-    "bezug": "Expliziter Lehrplanbezug M10.2",
+    "bezug": "Lehrplanorientierte Anwendung · Mathematik 10",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/mathematik",
     "daten": "Versuch;x;y;Treffer\n1;0,2;0,3;\n2;0,9;0,8;\n3;0,5;0,4;\n4;0,7;0,9;",
     "auftrag": "Erzeuge viele unabhängige Zufallskoordinaten in [0;1]. Markiere Treffer mit WENN bzw. IF bei x²+y²≤1. Schätze π als vierfachen Trefferanteil. Vergleiche mit einem geometrischen Näherungsverfahren.",
-    "loesung": "Beispieldaten: 2 Treffer, Schätzung 2. Größere Stichproben liefern meist stabilere Schätzwerte.",
+    "loesung": "Beispiel: Treffer 1,0,1,0; π-Schätzung 2. Bei 1000 unabhängigen Punkten liegt die typische statistische Schwankung der Schätzung ungefähr bei 0,052 (Standardabweichung). Größere Stichproben verbessern die Präzision im statistischen Sinn.",
     "lektionen": [
       "extra/10-zufall.html",
       "k9/03-wenn.html"
-    ]
+    ],
+    "lernziel": "π als Flächenverhältnis durch unabhängige Zufallspunkte schätzen und Stichprobenschwankungen erklären.",
+    "vorwissen": "Kreisfläche, Satz des Pythagoras, relative Häufigkeit.",
+    "dauer": 35,
+    "idee": "Ein Viertelkreis mit Radius 1 liegt im Einheitsquadrat. Sein Flächenanteil beträgt π/4.",
+    "formeln": {
+      "D2": "=IF(B2^2+C2^2<=1,1,0)"
+    },
+    "schritte": [
+      "Prüfe die vier fest vorgegebenen Punkte geometrisch.",
+      "Kopiere D2 bis D5 und berechne in F2 =4*AVERAGE(D2:D5).",
+      "Erweitere auf 1000 Zeilen mit RAND() in B und C und der Trefferformel in D.",
+      "Passe den Bereich der Mittelwertformel an. Wiederhole die Simulation und vergleiche die Schätzwerte."
+    ],
+    "hinweis": "RAND() liefert gleichverteilte Werte zwischen 0 und 1 (1 ausgeschlossen). Neue Berechnung verändert Zufallswerte.",
+    "transfer": "Vergleiche mehrere Simulationen mit N=100 und N=1000. Warum ist eine einzelne größere Stichprobe nicht zwingend besser?",
+    "typische_fehler": "Nicht nur Punkte innerhalb des Kreises erzeugen; Randbedingung x²+y²≤1.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "m11",
     "fach": "Mathematik",
     "klasse": 11,
     "titel": "Newton-Verfahren",
-    "bezug": "Expliziter Lehrplanbezug M11.4.2",
+    "bezug": "Lehrplanorientierte Anwendung · Mathematik 11",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/11/mathematik",
     "daten": "Schritt;x;f(x);f'(x)\n0;2;;\n1;;;\n2;;;\n3;;;\n4;;;",
     "auftrag": "Für f(x)=x³−2: berechne C2 =B2^3-2, D2 =3*B2^2 und B3 =B2-C2/D2. Fülle weiter aus und diskutiere die Wahl des Startwerts.",
-    "loesung": "Nullstelle etwa 1,259921",
+    "loesung": "Aus x₀=2 folgt x₁=1,5; x₂≈1,296296; x₃≈1,260932; x₄≈1,259922. Die Nullstelle ist ∛2≈1,25992105. Newton konvergiert nicht für jeden Startwert.",
     "lektionen": [
       "k8/04-ausfuellen.html"
-    ]
+    ],
+    "lernziel": "Newton-Iteration aus der Tangentengleichung erklären und numerisch kontrollieren.",
+    "vorwissen": "Ableitungen, Tangenten, Nullstellen.",
+    "dauer": 35,
+    "idee": "Der Schnittpunkt der Tangente mit der x-Achse liefert einen neuen Näherungswert für die Nullstelle von f(x)=x³−2.",
+    "formeln": {
+      "C2": "=B2^3-2",
+      "D2": "=3*B2^2",
+      "B3": "=B2-C2/D2"
+    },
+    "schritte": [
+      "Zeichne f und eine Tangente bei x=2 auf Papier.",
+      "Kopiere C2:D2 und B3 jeweils bis Zeile 6.",
+      "Vergleiche |f(x)| in den Schritten; ergänze eine weitere Iteration, falls nötig.",
+      "Teste x₀=0 und x₀=−1. Erkläre Probleme bei verschwindender Ableitung."
+    ],
+    "hinweis": "x(n+1)=x(n)−f(x(n))/f'(x(n)). Bei f'=0 ist der Schritt nicht definiert.",
+    "transfer": "Untersuche f(x)=x²−2 und vergleiche die Newton-Formel mit Heron.",
+    "typische_fehler": "Ableitung und Funktionswert am selben x auswerten.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "ph8",
     "fach": "Physik",
     "klasse": 8,
     "titel": "Hooke und Ausgleichsgerade",
-    "bezug": "Expliziter Lehrplanbezug Ph8.3.2",
+    "bezug": "Lehrplanorientierte Anwendung · Physik 8",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/physik",
-    "daten": "Dehnung in cm;Kraft in N\n0;0\n1;0,5\n2;1,0\n3;1,5\n4;2,0\n5;2,8",
+    "daten": "Dehnung in cm;Kraft in N;Quotient in N/cm\n0;0;\n1;0,5;\n2;1,0;\n3;1,5;\n4;2,0;\n5;2,8;",
     "auftrag": "Erstelle ein XY-Diagramm mit Dehnung auf der x-Achse. Bestimme eine Ausgleichsgerade für den linearen Bereich. Begründe, warum der letzte Punkt nicht dazugehört. Nutze eigene Messwerte im Experiment.",
-    "loesung": "D etwa 0,5 N/cm = 50 N/m im linearen Bereich. Beispieldaten sind konstruiert.",
+    "loesung": "Für 1–4 cm ergibt sich jeweils 0,5 N/cm, bei 5 cm 0,56 N/cm. Der letzte Wert weicht ab; das kann Modellgrenze oder Messfehler sein. Ein einzelner Punkt beweist keine Überschreitung der Elastizitätsgrenze.",
     "lektionen": [
       "k8/06-diagramme.html"
-    ]
+    ],
+    "lernziel": "Proportionalität im Kraft-Dehnungs-Diagramm untersuchen und Federkonstante bestimmen.",
+    "vorwissen": "Kraft, Dehnung, Proportionalität.",
+    "dauer": 30,
+    "idee": "Die konstruierten Messwerte einer Feder zeigen einen zunächst linearen Bereich und einen auffälligen letzten Punkt.",
+    "formeln": {
+      "C3": "=B3/A3"
+    },
+    "schritte": [
+      "Erstelle ein XY-Diagramm mit Dehnung horizontal.",
+      "Kopiere C3 bis C7, lasse C2 leer.",
+      "Vergleiche die Quotienten und bestimme die Federkonstante im linearen Bereich.",
+      "Formuliere eine Hypothese zum letzten Punkt und plane eine Wiederholungsmessung."
+    ],
+    "hinweis": "F=D·s im Gültigkeitsbereich des Hooke'schen Gesetzes. 0,5 N/cm = 50 N/m.",
+    "transfer": "Wiederhole mit eigener Feder und vergleiche Be- und Entlastung.",
+    "typische_fehler": "Nicht durch 0 teilen; N/cm und N/m unterscheiden.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "ph10",
@@ -166,28 +329,66 @@
     "titel": "Impulserhaltung beim Stoß",
     "bezug": "Ergänzende Anwendung",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/physik",
-    "daten": "Versuch;m1 in kg;v1 vorher in m/s;m2 in kg;v2 vorher in m/s;v nachher in m/s\n1;0,2;1;0,3;0;0,4\n2;0,2;1;0,3;-0,5;0,1",
+    "daten": "Versuch;m1 in kg;v1 vorher in m/s;m2 in kg;v2 vorher in m/s;v nachher in m/s;p vorher in kg m/s;p nachher in kg m/s;Differenz in kg m/s\n1;0,2;1;0,3;0;0,4;;;\n2;0,2;1;0,3;-0,5;0,1;;;",
     "auftrag": "Berechne den Gesamtimpuls vor und nach dem vollständig unelastischen Stoß. Vergleiche beide Werte und erkläre Vorzeichen sowie mögliche Abweichungen bei realen Messdaten.",
-    "loesung": "0,2 bzw. 0,05 kg m/s vor und nach dem Stoß.",
+    "loesung": "Versuch 1: 0,2 kg m/s vorher und nachher; Versuch 2: 0,05 kg m/s vorher und nachher. Differenz jeweils 0 bis auf Rundungsfehler. Endgeschwindigkeiten 0,4 und 0,1 m/s.",
     "lektionen": [
       "k9/01-fehlerdetektiv.html"
-    ]
+    ],
+    "lernziel": "Impulsbilanz eines vollständig unelastischen Stoßes mit gerichteten Geschwindigkeiten aufstellen.",
+    "vorwissen": "Impuls p=mv, Vorzeichen bei eindimensionaler Bewegung.",
+    "dauer": 30,
+    "idee": "Zwei idealisierte Wagen bleiben nach dem Stoß zusammen. Bei vernachlässigbarem äußerem Kraftstoß bleibt der Gesamtimpuls erhalten.",
+    "formeln": {
+      "G2": "=B2*C2+D2*E2",
+      "H2": "=(B2+D2)*F2",
+      "I2": "=H2-G2"
+    },
+    "schritte": [
+      "Lege die positive Richtung fest und erkläre das negative Vorzeichen.",
+      "Prüfe die drei Startformeln und kopiere bis Zeile 3.",
+      "Vergleiche die Gesamtimpulse. Berechne die gemeinsame Endgeschwindigkeit selbst.",
+      "Verändere einen Messwert und interpretiere die Differenz."
+    ],
+    "hinweis": "p ist eine gerichtete Größe. Bei einem vollständig unelastischen Stoß bleibt kinetische Energie im Allgemeinen nicht erhalten.",
+    "transfer": "Vergleiche die kinetische Energie vorher und nachher. Erkläre, wohin die Differenz geht.",
+    "typische_fehler": "Geschwindigkeiten nicht als Beträge addieren; Gesamtmasse nach dem Stoß verwenden.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "inf9",
     "fach": "Informatik",
     "klasse": 9,
     "titel": "Funktionen und Datenflüsse",
-    "bezug": "Expliziter Lehrplanbezug Informatik 9 NTG",
+    "bezug": "Lehrplanorientierte Anwendung · Informatik 9",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/informatik",
-    "daten": "Anzahl;Einzelpreis;Zwischensumme;Rabatt;Endpreis\n3;12;;;\n10;12;;;",
+    "daten": "Anzahl;Einzelpreis in €;Zwischensumme in €;Rabatt in €;Endpreis in €\n3;12;;;\n10;12;;;\n1;99,99;;;\n1;100;;;\n1;100,01;;;",
     "auftrag": "Modelliere den Datenfluss: Anzahl und Preis → Zwischensumme → Rabatt (10 % ab 100 Euro) → Endpreis. Implementiere und teste Grenzfälle.",
-    "loesung": "36 Euro und 108 Euro. Teste zusätzlich die Rabattgrenze.",
+    "loesung": "Endpreise: 36 €, 108 €, 99,99 €, 90 €, 90,01 €. Der Sprung an der Rabattgrenze ist gewollt.",
     "lektionen": [
       "k9/03-wenn.html",
       "k9/04-wenn-rechnen.html",
       "k9/05-wenn-grenzen.html"
-    ]
+    ],
+    "lernziel": "Abhängigkeiten zwischen Eingaben, Verarbeitungsschritten und Ausgaben modellieren und Grenzfälle testen.",
+    "vorwissen": "Zellbezüge, bedingte Anweisungen.",
+    "dauer": 30,
+    "idee": "Ein fiktiver Shop gewährt 10 % Rabatt ab einschließlich 100 €.",
+    "formeln": {
+      "C2": "=A2*B2",
+      "D2": "=IF(C2>=100,C2*0.1,0)",
+      "E2": "=ROUND(C2-D2,2)"
+    },
+    "schritte": [
+      "Zeichne den Datenfluss von A und B über C und D zu E.",
+      "Prüfe die Startformeln und kopiere bis Zeile 6.",
+      "Teste die Werte knapp unter, genau auf und knapp über der Schwelle.",
+      "Ändere die Rabatthöhe und prüfe erneut."
+    ],
+    "hinweis": "Die Bedingung >= schließt die Grenze ein; runde den Endpreis auf Cent.",
+    "transfer": "Lege Rabattsatz und Schwelle als separate Eingabezellen an und referenziere sie absolut.",
+    "typische_fehler": "Rabattbetrag nicht mit Endpreis verwechseln.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "m12reg",
@@ -196,12 +397,36 @@
     "titel": "Lineare Regression – Heizenergie und Außentemperatur",
     "bezug": "M12.5 Statistik · Vertiefungskurs",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/mathematik/vertieft",
-    "daten": "Außentemperatur in °C;Heizenergie in kWh pro Tag;Prognose in kWh;Residuum in kWh;Residuum² in kWh²\n-4;57;;;\n-1;53;;;\n2;43;;;\n5;41;;;\n8;31;;;\n11;26;;;\n14;17;;;\n17;14;;;",
+    "daten": "Außentemperatur in °C;Heizenergie in kWh pro Tag;Prognose in kWh;Residuum in kWh;Residuum² in kWh²;;Parameter;Wert\n-4;57;;;;;Steigung;\n-1;53;;;;;Achsenabschnitt;\n2;43;;;;;Fehlerquadratsumme;\n5;41;;;;;R²;\n8;31;;;;;;\n11;26;;;;;;\n14;17;;;;;;\n17;14;;;;;;",
     "auftrag": "Die konstruierten Tagesdaten stammen modellhaft von einem Gebäude. Erstelle ein XY-Streudiagramm. Bestimme Steigung und Achsenabschnitt mit STEIGUNG/SLOPE und ACHSENABSCHNITT/INTERCEPT oder über die Mittelwertformeln aus der Einführung. Berechne in C2:C9 die Prognosen, in D2:D9 die Residuen (Messwert minus Prognose) und in E2:E9 deren Quadrate. Summiere die Quadrate. Schätze den Verbrauch bei 10 °C; diskutiere die Vorhersage bei 30 °C. Ändere einen Messwert und untersuche den Einfluss auf die Gerade.",
-    "loesung": "Steigung -2.15079 kWh/(Tag·°C), Achsenabschnitt 49.23016 kWh/Tag; Fehlerquadratsumme 20.905, R² 0.9882; Prognose bei 10 °C 27.72 kWh/Tag. Bei 30 °C ergibt sich ein negativer Modellwert; die Extrapolation ist physikalisch unbrauchbar. Korrelation ist keine Kausalität.",
+    "loesung": "Steigung −2,15079 kWh/(Tag·°C), Achsenabschnitt 49,23016 kWh/Tag; SSE 20,90476 (kWh/Tag)², R²≈0,98819. Bei 10 °C ≈27,72 kWh/Tag, bei 30 °C ≈−15,29 kWh/Tag: physikalisch unbrauchbare Extrapolation.",
     "lektionen": [
       "extra/11-regression.html"
-    ]
+    ],
+    "lernziel": "Lineare Regression als Minimierung der Fehlerquadratsumme erklären und Prognosen kritisch bewerten.",
+    "vorwissen": "Lineare Funktionen, Mittelwert, Streudiagramm.",
+    "dauer": 45,
+    "idee": "Künstliche Tagesdaten eines Gebäudes erlauben eine modellhafte Untersuchung des Heizbedarfs. Sie sind keine realen Energiedaten.",
+    "formeln": {
+      "H2": "=SLOPE(B2:B9,A2:A9)",
+      "H3": "=INTERCEPT(B2:B9,A2:A9)",
+      "C2": "=$H$2*A2+$H$3",
+      "D2": "=B2-C2",
+      "E2": "=D2^2",
+      "H4": "=SUM(E2:E9)",
+      "H5": "=RSQ(B2:B9,A2:A9)"
+    },
+    "schritte": [
+      "Erstelle das Streudiagramm A1:B9.",
+      "Interpretiere Steigung und Achsenabschnitt einschließlich Einheiten.",
+      "Kopiere C2:E2 bis Zeile 9 und untersuche Residuen und Fehlerquadratsumme.",
+      "Berechne Prognosen bei 10 und 30 °C. Unterscheide Interpolation und Extrapolation.",
+      "Ändere einen Messwert und untersuche die Änderung der Modellparameter."
+    ],
+    "hinweis": "Residuum = Beobachtung minus Modellwert. R² beschreibt die erklärte Streuung im linearen Modell mit Achsenabschnitt.",
+    "transfer": "Diskutiere einen Heizgrenztemperatur-Ansatz und mögliche Einflussgrößen wie Dämmung, Wind und Nutzung.",
+    "typische_fehler": "R² ist kein Kausalitätsnachweis; nicht außerhalb des Datenbereichs blind extrapolieren.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "ph12-potential",
@@ -210,12 +435,35 @@
     "titel": "Potential im homogenen Feld",
     "bezug": "Ph12 · experimentelle Modellbildung · gA/eA",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/physik/grundlegend",
-    "daten": "Ort in cm;Potential in V;Modellwert;Residuum;Residuum²\n0;1.02;;;\n1;1.79;;;\n2;2.61;;;\n3;3.38;;;\n4;4.21;;;\n5;4.99;;;",
-    "auftrag": "Konstruierte Beispieldaten. U = a·x+b; E = −dU/dx (Einheiten umrechnen). Erstelle ein XY-Diagramm, berechne Modellwerte, Residuen und Fehlerquadratsumme. Vergleiche mit einem linearen Modell und begründe die physikalische Modellwahl.",
-    "loesung": "Nutze die automatische Anpassung im Kurvenlabor als Vergleich. Kleine Residuen allein beweisen kein physikalisches Gesetz.",
+    "daten": "Ort in cm;Potential in V;Modellwert;Residuum;Residuum²;;Parameter;Wert\n0;1.02;;;;;Steigung (V/cm);\n1;1.79;;;;;Achsenabschnitt (V);\n2;2.61;;;;;Fehlerquadratsumme;\n3;3.38;;;;;;\n4;4.21;;;;;;\n5;4.99;;;;;;",
+    "auftrag": "Untersuche das physikalische Modell anhand der konstruierten Daten. Nutze die vorbereiteten Parameter und Formeln als Einstieg.",
+    "loesung": "Lineare Anpassung: Steigung ≈0,7969 V/cm, Achsenabschnitt ≈1,0095 V; E_x≈−79,7 V/m. Kleine Residuen stützen, beweisen aber nicht das Modell.",
     "lektionen": [
       "extra/12-physik-regression.html"
-    ]
+    ],
+    "formeln": {
+      "C2": "=$H$2*A2+$H$3",
+      "D2": "=B2-C2",
+      "E2": "=D2^2",
+      "H2": "=SLOPE(B2:B7,A2:A7)",
+      "H3": "=INTERCEPT(B2:B7,A2:A7)",
+      "H4": "=SUM(E2:E7)"
+    },
+    "lernziel": "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.",
+    "vorwissen": "Funktionen, physikalisches Grundmodell, XY-Diagramme.",
+    "dauer": 40,
+    "idee": "Im idealen homogenen elektrischen Feld ändert sich das Potential φ linear mit der Ortskoordinate. Die konstruierten Werte simulieren kleine Messabweichungen.",
+    "schritte": [
+      "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.",
+      "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.",
+      "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.",
+      "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.",
+      "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt."
+    ],
+    "hinweis": "E_x=−dφ/dx. 1 V/cm = 100 V/m. Das Vorzeichen hängt von der gewählten x-Richtung ab.",
+    "transfer": "Vergleiche mit einem inhomogenen Feld und erkläre die Bedeutung lokaler Steigungen.",
+    "typische_fehler": "Einheiten der Parameter beachten; kleine Residuen allein beweisen kein Gesetz. Nicht beliebig viele Parameter an wenige Daten anpassen.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "ph12-querfeld",
@@ -224,12 +472,33 @@
     "titel": "Elektronenbahn im Querfeld",
     "bezug": "Ph12 · experimentelle Modellbildung · eA",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/physik/erhoeht",
-    "daten": "x in cm;y in cm;Modellwert;Residuum;Residuum²\n0;0;;;\n1;0.12;;;\n2;0.43;;;\n3;0.98;;;\n4;1.76;;;\n5;2.72;;;",
-    "auftrag": "Konstruierte Beispieldaten. y = a·x² bei idealisierten Anfangsbedingungen; prüfe Abweichungen. Erstelle ein XY-Diagramm, berechne Modellwerte, Residuen und Fehlerquadratsumme. Vergleiche mit einem linearen Modell und begründe die physikalische Modellwahl.",
-    "loesung": "Nutze die automatische Anpassung im Kurvenlabor als Vergleich. Kleine Residuen allein beweisen kein physikalisches Gesetz.",
+    "daten": "x in cm;y in cm;Modellwert;Residuum;Residuum²;;Parameter;Wert\n0;0;;;;;a (1/cm);0.11\n1;0.12;;;;;Fehlerquadratsumme;\n2;0.43;;;;;;\n3;0.98;;;;;;\n4;1.76;;;;;;\n5;2.72;;;;;;",
+    "auftrag": "Untersuche das physikalische Modell anhand der konstruierten Daten. Nutze die vorbereiteten Parameter und Formeln als Einstieg.",
+    "loesung": "k≈0,109 cm⁻¹. Bei x=5 cm ergibt k=0,11 den Modellwert 2,75 cm (Beobachtung 2,72 cm). Die Vorzeichenrichtung wird durch Ladung und Feld bestimmt.",
     "lektionen": [
       "extra/12-physik-regression.html"
-    ]
+    ],
+    "formeln": {
+      "C2": "=$H$2*A2^2",
+      "D2": "=B2-C2",
+      "E2": "=D2^2",
+      "H3": "=SUM(E2:E7)"
+    },
+    "lernziel": "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.",
+    "vorwissen": "Funktionen, physikalisches Grundmodell, XY-Diagramme.",
+    "dauer": 40,
+    "idee": "Bei konstanter horizontaler Geschwindigkeit und konstanter vertikaler Beschleunigung folgt aus x=v₀t und y=a_y t²/2 eine Parabel. Die Daten sind konstruiert.",
+    "schritte": [
+      "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.",
+      "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.",
+      "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.",
+      "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.",
+      "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt."
+    ],
+    "hinweis": "y=kx² nur bei y₀=0 und v_y0=0; k ist nicht die Beschleunigung.",
+    "transfer": "Leite k=a_y/(2v₀²) her und rechne in SI-Einheiten um.",
+    "typische_fehler": "Einheiten der Parameter beachten; kleine Residuen allein beweisen kein Gesetz. Nicht beliebig viele Parameter an wenige Daten anpassen.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "ph12-coulomb",
@@ -238,12 +507,33 @@
     "titel": "Coulombkraft",
     "bezug": "Ph12 · experimentelle Modellbildung · eA",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/physik/erhoeht",
-    "daten": "Abstand in cm;Kraft in mN;Modellwert;Residuum;Residuum²\n2;20.1;;;\n3;8.8;;;\n4;5.1;;;\n5;3.18;;;\n6;2.24;;;\n8;1.24;;;",
-    "auftrag": "Konstruierte Beispieldaten. F = a/r²; linearisiere mit 1/r² und beachte SI-Einheiten. Erstelle ein XY-Diagramm, berechne Modellwerte, Residuen und Fehlerquadratsumme. Vergleiche mit einem linearen Modell und begründe die physikalische Modellwahl.",
-    "loesung": "Nutze die automatische Anpassung im Kurvenlabor als Vergleich. Kleine Residuen allein beweisen kein physikalisches Gesetz.",
+    "daten": "Abstand in cm;Kraft in mN;Modellwert;Residuum;Residuum²;;Parameter;Wert\n2;20.1;;;;;a (mN·cm²);80\n3;8.8;;;;;Fehlerquadratsumme;\n4;5.1;;;;;;\n5;3.18;;;;;;\n6;2.24;;;;;;\n8;1.24;;;;;;",
+    "auftrag": "Untersuche das physikalische Modell anhand der konstruierten Daten. Nutze die vorbereiteten Parameter und Formeln als Einstieg.",
+    "loesung": "a≈80 mN·cm²≈8,0·10⁻⁶ N·m². Bei r=4 cm: Modell 5 mN, Beobachtung 5,1 mN. Die Linearisierung F gegen 1/r² ergibt idealerweise eine Gerade durch den Ursprung.",
     "lektionen": [
       "extra/12-physik-regression.html"
-    ]
+    ],
+    "formeln": {
+      "C2": "=$H$2/A2^2",
+      "D2": "=B2-C2",
+      "E2": "=D2^2",
+      "H3": "=SUM(E2:E7)"
+    },
+    "lernziel": "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.",
+    "vorwissen": "Funktionen, physikalisches Grundmodell, XY-Diagramme.",
+    "dauer": 40,
+    "idee": "Für zwei punktförmige Ladungen im Vakuum gilt der Betrag der Coulombkraft proportional zu 1/r². Die Messwerte sind konstruiert.",
+    "schritte": [
+      "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.",
+      "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.",
+      "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.",
+      "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.",
+      "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt."
+    ],
+    "hinweis": "r muss positiv sein. 1 mN·cm² = 10⁻⁷ N·m².",
+    "transfer": "Diskutiere endliche Ladungsausdehnung und Abstandsfehler bei kleinen r.",
+    "typische_fehler": "Einheiten der Parameter beachten; kleine Residuen allein beweisen kein Gesetz. Nicht beliebig viele Parameter an wenige Daten anpassen.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "ph12-entladung",
@@ -252,12 +542,33 @@
     "titel": "Kondensatorentladung",
     "bezug": "Ph12 · experimentelle Modellbildung · gA/eA",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/physik/grundlegend",
-    "daten": "Zeit in s;Spannung in V;Modellwert;Residuum;Residuum²\n0;5;;;\n1;3.6;;;\n2;2.57;;;\n3;1.85;;;\n4;1.32;;;\n5;0.95;;;\n6;0.68;;;",
-    "auftrag": "Konstruierte Beispieldaten. U = U0·exp(−t/τ); bestimme τ und vergleiche mit RC. Erstelle ein XY-Diagramm, berechne Modellwerte, Residuen und Fehlerquadratsumme. Vergleiche mit einem linearen Modell und begründe die physikalische Modellwahl.",
-    "loesung": "Nutze die automatische Anpassung im Kurvenlabor als Vergleich. Kleine Residuen allein beweisen kein physikalisches Gesetz.",
+    "daten": "Zeit in s;Spannung in V;Modellwert;Residuum;Residuum²;;Parameter;Wert\n0;5;;;;;U0 (V);5\n1;3.6;;;;;Zeitkonstante (s);3\n2;2.57;;;;;Fehlerquadratsumme;\n3;1.85;;;;;;\n4;1.32;;;;;;\n5;0.95;;;;;;\n6;0.68;;;;;;",
+    "auftrag": "Untersuche das physikalische Modell anhand der konstruierten Daten. Nutze die vorbereiteten Parameter und Formeln als Einstieg.",
+    "loesung": "U₀≈5 V, τ≈3 s. Bei t=3 s: Modell 1,839 V; Beobachtung 1,85 V. Nach 6 s ≈0,677 V. Eine lineare Abnahme ist physikalisch ungeeignet.",
     "lektionen": [
       "extra/12-physik-regression.html"
-    ]
+    ],
+    "formeln": {
+      "C2": "=$H$2*EXP(-A2/$H$3)",
+      "D2": "=B2-C2",
+      "E2": "=D2^2",
+      "H4": "=SUM(E2:E8)"
+    },
+    "lernziel": "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.",
+    "vorwissen": "Funktionen, physikalisches Grundmodell, XY-Diagramme.",
+    "dauer": 40,
+    "idee": "Ein idealer Kondensator entlädt sich über einen ohmschen Widerstand exponentiell. Die Werte sind konstruiert.",
+    "schritte": [
+      "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.",
+      "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.",
+      "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.",
+      "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.",
+      "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt."
+    ],
+    "hinweis": "τ=RC. Bei t=τ gilt U=U₀/e≈0,368U₀. Logarithmiere nur positive Spannungen.",
+    "transfer": "Vergleiche nichtlineare Anpassung in U mit linearer Regression von ln(U); die Fehlergewichtung unterscheidet sich.",
+    "typische_fehler": "Einheiten der Parameter beachten; kleine Residuen allein beweisen kein Gesetz. Nicht beliebig viele Parameter an wenige Daten anpassen.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "ph12-aufladung",
@@ -266,12 +577,33 @@
     "titel": "Kondensatoraufladung",
     "bezug": "Ph12 · experimentelle Modellbildung · gA/eA",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/physik/grundlegend",
-    "daten": "Zeit in s;Spannung in V;Modellwert;Residuum;Residuum²\n0;0;;;\n1;1.42;;;\n2;2.43;;;\n3;3.16;;;\n4;3.69;;;\n5;4.06;;;\n6;4.33;;;",
-    "auftrag": "Konstruierte Beispieldaten. U = 5·(1−exp(−t/τ)); bestimme τ. Erstelle ein XY-Diagramm, berechne Modellwerte, Residuen und Fehlerquadratsumme. Vergleiche mit einem linearen Modell und begründe die physikalische Modellwahl.",
-    "loesung": "Nutze die automatische Anpassung im Kurvenlabor als Vergleich. Kleine Residuen allein beweisen kein physikalisches Gesetz.",
+    "daten": "Zeit in s;Spannung in V;Modellwert;Residuum;Residuum²;;Parameter;Wert\n0;0;;;;;Endspannung (V);5\n1;1.42;;;;;Zeitkonstante (s);3\n2;2.43;;;;;Fehlerquadratsumme;\n3;3.16;;;;;;\n4;3.69;;;;;;\n5;4.06;;;;;;\n6;4.33;;;;;;",
+    "auftrag": "Untersuche das physikalische Modell anhand der konstruierten Daten. Nutze die vorbereiteten Parameter und Formeln als Einstieg.",
+    "loesung": "U∞≈5 V, τ≈3 s. Bei 3 s ergibt das Modell 3,161 V, passend zu 3,16 V. Bei 6 s ≈4,323 V. U∞ wird im idealen Modell nur asymptotisch erreicht.",
     "lektionen": [
       "extra/12-physik-regression.html"
-    ]
+    ],
+    "formeln": {
+      "C2": "=$H$2*(1-EXP(-A2/$H$3))",
+      "D2": "=B2-C2",
+      "E2": "=D2^2",
+      "H4": "=SUM(E2:E8)"
+    },
+    "lernziel": "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.",
+    "vorwissen": "Funktionen, physikalisches Grundmodell, XY-Diagramme.",
+    "dauer": 40,
+    "idee": "Ein zunächst ungeladener idealer Kondensator nähert sich über einen Widerstand der konstanten Quellenspannung asymptotisch. Die Werte sind konstruiert.",
+    "schritte": [
+      "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.",
+      "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.",
+      "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.",
+      "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.",
+      "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt."
+    ],
+    "hinweis": "Bei t=τ sind etwa 63,2 % der Endspannung erreicht.",
+    "transfer": "Vergleiche Auf- und Entladung bei gleichem R und C.",
+    "typische_fehler": "Einheiten der Parameter beachten; kleine Residuen allein beweisen kein Gesetz. Nicht beliebig viele Parameter an wenige Daten anpassen.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   },
   {
     "id": "ph12-schwingung",
@@ -280,11 +612,32 @@
     "titel": "Elektromagnetische Schwingung",
     "bezug": "Ph12 · experimentelle Modellbildung · gA/eA",
     "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/physik/grundlegend",
-    "daten": "Zeit in ms;Spannung in V;Modellwert;Residuum;Residuum²\n0;2;;;\n1;1.42;;;\n2;0;;;\n3;-1.4;;;\n4;-2;;;\n5;-1.43;;;\n6;0;;;\n7;1.41;;;\n8;2;;;",
-    "auftrag": "Konstruierte Beispieldaten. U = A·cos(2πt/T); bestimme T und f. Erstelle ein XY-Diagramm, berechne Modellwerte, Residuen und Fehlerquadratsumme. Vergleiche mit einem linearen Modell und begründe die physikalische Modellwahl.",
-    "loesung": "Nutze die automatische Anpassung im Kurvenlabor als Vergleich. Kleine Residuen allein beweisen kein physikalisches Gesetz.",
+    "daten": "Zeit in ms;Spannung in V;Modellwert;Residuum;Residuum²;;Parameter;Wert\n0;2;;;;;Amplitude (V);2\n1;1.42;;;;;Periode (ms);8\n2;0;;;;;Fehlerquadratsumme;\n3;-1.4;;;;;;\n4;-2;;;;;;\n5;-1.43;;;;;;\n6;0;;;;;;\n7;1.41;;;;;;\n8;2;;;;;;",
+    "auftrag": "Untersuche das physikalische Modell anhand der konstruierten Daten. Nutze die vorbereiteten Parameter und Formeln als Einstieg.",
+    "loesung": "A≈2 V, T≈8 ms=0,008 s, f≈125 Hz. Bei 2 und 6 ms Nulldurchgänge, bei 4 ms Minimum. Eine reale Schwingung kann gedämpft sein.",
     "lektionen": [
       "extra/12-physik-regression.html"
-    ]
+    ],
+    "formeln": {
+      "C2": "=$H$2*COS(2*PI()*A2/$H$3)",
+      "D2": "=B2-C2",
+      "E2": "=D2^2",
+      "H4": "=SUM(E2:E10)"
+    },
+    "lernziel": "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.",
+    "vorwissen": "Funktionen, physikalisches Grundmodell, XY-Diagramme.",
+    "dauer": 40,
+    "idee": "Eine idealisierte ungedämpfte LC-Schwingung mit maximaler Anfangsspannung lässt sich durch einen Kosinus beschreiben. Die Werte sind konstruiert.",
+    "schritte": [
+      "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.",
+      "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.",
+      "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.",
+      "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.",
+      "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt."
+    ],
+    "hinweis": "T in ms; f=1/T mit T in Sekunden. Das Modell setzt Phase 0 und Offset 0 voraus.",
+    "transfer": "Erweitere das Modell um exp(−t/τ) als Dämpfungsfaktor und prüfe, ob die zusätzlichen Parameter gerechtfertigt sind.",
+    "typische_fehler": "Einheiten der Parameter beachten; kleine Residuen allein beweisen kein Gesetz. Nicht beliebig viele Parameter an wenige Daten anpassen.",
+    "beispieltyp": "Konstruierte Übungsdaten / Modellwerte; keine erhobenen Messdaten."
   }
 ]
