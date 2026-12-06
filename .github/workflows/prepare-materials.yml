@@ -1,6 +1,11 @@
 name: Prepare course materials
 on:
   workflow_dispatch:
+    inputs:
+      update_gridcraft:
+        description: 'GridCraft auf die neueste offizielle Version aktualisieren'
+        type: boolean
+        default: false
   push:
     paths:
       - 'tools/prepare-pages.sh'
@@ -25,6 +30,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libreoffice-calc python3-openpyxl python3-lxml
       - run: bash tools/prepare-pages.sh
+        env:
+          UPDATE_GRIDCRAFT: ${{ inputs.update_gridcraft && '1' || '0' }}
+          GH_TOKEN: ${{ github.token }}
       - run: python3 tools/clean-workbooks.py
       - run: python3 tools/repair-gridcraft.py
       - run: |
