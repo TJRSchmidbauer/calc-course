@@ -156,7 +156,7 @@ fn german_text_code(code: &str, display: bool) -> String {
             match (display,c) {
                 (false,'T'|'t')=>'d', (false,'J'|'j')=>'y',
                 (true,'D'|'d')=>'T', (true,'Y'|'y')=>'J',
-                (false,',')=>'.',
+                (false,',') if chars.iter().any(|c| *c == ':')=>'.',
                 _=>c,
             }
         } else {
@@ -207,22 +207,31 @@ change("crates/numfmt/src/render.rs",[
 ("fill_int(toks, &whole_idx, &whole_s, sec.thousands, force, parts);","fill_int(toks, &whole_idx, &whole_s, sec.thousands, force, parts, sec.german);"),
 ("fill_int(toks, &num_idx, &num_s, false, true, parts);","fill_int(toks, &num_idx, &num_s, false, true, parts, sec.german);")
 ])
-# First input events must be consumed by the grid exactly once. Forward the rest
-# of the same-frame text burst to the seeded editor before the focus handoff.
+# Preserve fast initial keystrokes by transferring focus and cursor before
+# the first TextEdit draw. Consume only the seed text, not the remaining input.
 change("crates/ui-egui/src/grid/keyboard.rs",[
-("    for ev in events {","    let mut events = events.into_iter();\n    while let Some(ev) = events.next() {"),
-('                seed_editor(app, text);\n                return;','''                let mut initial = text;
-                for pending in events {
-                    match pending {
-                        egui::Event::Text(t) if !t.is_empty() && t.chars().all(|c| !c.is_control()) => initial.push_str(&t),
-                        egui::Event::Key { key: egui::Key::Enter | egui::Key::Tab | egui::Key::Escape, pressed: true, .. } => break,
-                        _ => {}
+('                seed_editor(app, text);\n                return;','''                ctx.input_mut(|i| {
+                    if let Some(pos) = i.events.iter().position(|ev| matches!(ev, egui::Event::Text(t) if t == &text)) {
+                        i.events.remove(pos);
                     }
-                }
-                // TextEdit may be drawn later in this frame. Remove the text already seeded.
-                ctx.input_mut(|i| i.events.retain(|e| !matches!(e, egui::Event::Text(_))));
-                seed_editor(app, initial);
+                });
+                seed_editor(app, text);
                 return;''')
+])
+change("crates/ui-egui/src/formula_bar.rs",[
+('    let synced = mine && !dialog_open && (ed.request_focus || ed.sync_caret);','''    // Grid typing starts an editor within the same frame as the first text
+    // event. The seed has already been consumed; let TextEdit see later events
+    // at the correct cursor, instead of requesting focus after it was drawn.
+    if mine && on_sheet && !dialog_open && ed.request_focus && ed.enter_mode
+        && ed.select_from.is_none() && !ed.keep_selection {
+        ui.ctx().memory_mut(|m| m.request_focus(id));
+        let mut state = egui::text_edit::TextEditState::load(ui.ctx(), id).unwrap_or_default();
+        state.cursor.set_char_range(Some(egui::text::CCursorRange::one(egui::text::CCursor::new(ed.caret))));
+        state.store(ui.ctx(), id);
+        ed.request_focus = false;
+        ed.sync_caret = false;
+    }
+    let synced = mine && !dialog_open && (ed.request_focus || ed.sync_caret);''')
 ])
 # UI tests for the reported examples.
 p=root/"crates/ui-egui/tests/it/formula_locale.rs"
