@@ -159,3 +159,36 @@
 
   window.Kurs = { feedback, quiz, store, bild };
 })();
+
+/* GridCraft adaptation: preserve original exercise engine and translations. */
+document.addEventListener("DOMContentLoaded", () => {
+  const script = Array.from(document.scripts).find(s => /\/assets\/kurs\.js(?:\?|$)/.test(s.src));
+  if (!script) return;
+  const css = document.createElement("link");
+  css.rel = "stylesheet"; css.href = new URL("ts-theme.css", script.src).href;
+  if (!document.querySelector('link[href*="ts-theme.css"]')) document.head.append(css);
+  const brand = document.querySelector(".top .brand");
+  if (brand) {
+    brand.replaceChildren();
+    const logo = document.createElement("strong"); logo.className = "ts-logo"; logo.append("ts");
+    const dot = document.createElement("span"); dot.textContent = "."; logo.append(dot);
+    brand.append(logo, document.createTextNode(" GridCraft Lernwerkstatt"));
+  }
+  document.title = document.title.replace(/Calc-Kurs/g,"GridCraft Lernwerkstatt");
+  if (!document.querySelector(".gridcraft-note")) {
+    const main = document.querySelector("main");
+    if (main) {
+      const note = document.createElement("aside"); note.className = "gridcraft-note";
+      const link = document.createElement("a"); link.className = "gridcraft-link"; link.href = "https://getartcraft.com/apps/gridcraft"; link.target = "_blank"; link.rel = "noopener"; link.textContent = "GridCraft öffnen";
+      note.append(link, document.createTextNode(" · Browserübungen sind direkt nutzbar. Originale Programmabbildungen und ODS-Dateien stammen aus dem Calc-Kurs; sie sind noch nicht vollständig für GridCraft angepasst."));
+      main.prepend(note);
+    }
+  }
+  const footer = document.querySelector("footer");
+  if (footer) {
+    const p = document.createElement("div"); p.className = "wrap";
+    p.append("Bearbeitung: Tobias Schmidbauer (2026) · Original: ");
+    const a = document.createElement("a"); a.href = "https://calc.herrseibert.de/"; a.textContent = "Herr Seibert"; p.append(a," · ");
+    const l = document.createElement("a"); l.href="https://creativecommons.org/licenses/by-sa/4.0/deed.de"; l.textContent="CC BY-SA 4.0"; p.append(l); footer.append(p);
+  }
+});
