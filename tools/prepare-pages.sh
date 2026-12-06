@@ -2,6 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 tools/prepare-workbooks.py
+# Reuse the installed release for ordinary workbook repairs.
+if [[ "${UPDATE_GRIDCRAFT:-0}" != "1" ]] && python3 -c 'import json,pathlib; assert pathlib.Path(json.load(open("editor-manifest.json"))["entry"]).is_file()'; then
+  echo "Using existing pinned GridCraft release"
+  exit 0
+fi
 # Obtain the official web release and checksum manifest from the same release.
 python3 - <<'PY'
 import json, urllib.request, pathlib, hashlib, zipfile, tempfile
@@ -21,7 +26,7 @@ with tempfile.TemporaryDirectory() as d:
         for item in z.infolist():
             if not (target/item.filename).resolve().is_relative_to(target): raise SystemExit("Unsafe archive")
         z.extractall(target)
-    indexes=list(target.rglob("index.html"))
+    indexes=[target / item.filename for item in z.infolist() if item.filename.endswith("/index.html") or item.filename=="index.html"]
     if not indexes: raise SystemExit("No web entry point")
     entry=min(indexes,key=lambda p:len(p.parts))
     pathlib.Path("editor-manifest.json").write_text(json.dumps({"entry":str(entry.relative_to(pathlib.Path.cwd())),"release":release["tag_name"]}),encoding="utf-8")
