@@ -16,6 +16,10 @@ Wähle die Jahrgangsstufe 5–12. Die Kacheln unter „Passende Lernlektionen“
 
 Die Selbstkontrolle der Browserfassung ist noch nicht uneingeschränkt freigegeben. Einige Prüfungen der Formelstruktur wurden vereinfacht; bei Zweifeln die Lösung fachlich kontrollieren und das ODS-Original verwenden.
 
+### Deutsche Formeleingabe
+
+Der integrierte Editor startet mit deutscher Formelsyntax. Beispiele: `=SUMME(A1:A5)`, `=MITTELWERT(B2:B6)`, `=WENN(A2>0;1;0)`, `=20+0,3*A2`. Argumente werden mit Semikolon getrennt. Die deutsche Formelanzeige und das Speichern sowie Wiederöffnen wurden im Browser getestet. Zahlen- und Datumsanzeige sind noch nicht vollständig lokalisiert; seltene Funktionen können weiterhin englische Namen haben.
+
 ## 3. Speichern und Abgeben
 
 In GridCraft über Datei → Speichern sichern. Bei Kursarbeitsmappen wird der gespeicherte Stand in IndexedDB abgelegt. Lade die Datei zur Abgabe oder als Sicherung herunter. Auf gemeinsam genutzten Geräten Browserdaten nach dem Sichern der Dateien löschen. Lokale Daten sind kein Backup und werden nicht zwischen Geräten synchronisiert.
