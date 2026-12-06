@@ -24,6 +24,10 @@ All 19 subject tasks now include learning goals, prerequisites, estimated durati
 
 [Illustrated guides](docs/infografiken/README.md)
 
+## German formula input
+
+The embedded editor defaults to German formula syntax, including `=SUMME(A1:A5)`, `=WENN(A1>0;1;0)` and `=20+0,3*A2`. The patch covers roughly 80 function mappings; stored XLSX formulas remain canonical. Number/date display and less common function names are not fully localized.
+
 ## Features
 
 - 25 original modules, 2 new regression lessons and 19 subject-specific exercises.
@@ -54,11 +58,11 @@ Download the repository and run from its root:
 python3 -m http.server 8765
 ```
 
-Open http://localhost:8765. The bundled GridCraft release is v0.20.0. The Prepare course materials workflow converts workbooks and optionally retrieves the official web release with checksum verification.
+Open http://localhost:8765. The bundled GridCraft release is v0.20.0 with a German formula locale patch. The Prepare course materials workflow converts workbooks without overwriting the localized editor.
 
 ## Development status
 
-All 174 workbooks opened in GridCraft v0.20.0. The first engine audit matched 2,361 of 2,587 comparable formula cells, with 226 differences and 945 volatile cells recorded separately. The [December 6, 2026 engine audit](https://github.com/TJRSchmidbauer/tks-course/actions/runs/47693181175) matched all 2,585 comparable cells after repairs, including the correction of erroneous reference values and conversion of two accidental formulas to text. Original ODS files are retained. Browser interaction, charts, self-checks and new grade 12 tasks still require full practical validation. Local storage is implemented but is not a backup.
+All 174 workbooks opened in GridCraft v0.20.0. The first engine audit matched 2,361 of 2,587 comparable formula cells, with 226 differences and 945 volatile cells recorded separately. The [December 6, 2026 engine audit](https://github.com/TJRSchmidbauer/tks-course/actions/runs/47693181175) matched all 2,585 comparable cells after repairs, including the correction of erroneous reference values and conversion of two accidental formulas to text. Original ODS files are retained. The [German build](https://github.com/TJRSchmidbauer/tks-course/actions/runs/47703183899) and [TKS integration](https://github.com/TJRSchmidbauer/tks-course/actions/runs/47705511337) passed, including 52 integration checks covering German input, save, download, restore, reset, all 19 subject modules and representative workbooks from the 25 original lessons. Full practical validation of every self-check, chart and device remains outstanding. Local storage is implemented but is not a backup.
 
 ## AI transparency
 
