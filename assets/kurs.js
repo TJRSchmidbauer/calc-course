@@ -180,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (main) {
       const note = document.createElement("aside"); note.className = "gridcraft-note";
       const link = document.createElement("a"); link.className = "gridcraft-link"; link.href = "https://getartcraft.com/apps/gridcraft"; link.target = "_blank"; link.rel = "noopener"; link.textContent = "GridCraft öffnen";
-      note.append(link, document.createTextNode(" · Browserübungen sind direkt nutzbar. Originale Programmabbildungen und ODS-Dateien stammen aus dem Calc-Kurs; sie sind noch nicht vollständig für GridCraft angepasst."));
+      note.append(link, document.createTextNode(" · Browserübungen sind direkt nutzbar. Für externe Übungen bevorzugt die XLSX-Datei verwenden; ältere ODS-Dateien und Abbildungen sind Originalmaterial."));
       main.prepend(note);
     }
   }
