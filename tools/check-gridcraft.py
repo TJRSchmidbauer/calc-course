@@ -32,7 +32,7 @@ for p in files:
 report=root/"compatibility-report"
 report.mkdir(exist_ok=True)
 (report/"inventory.json").write_text(json.dumps(inventory,indent=2))
-run=subprocess.run([cli,"check",str(root/"downloads/xlsx"),"--json","--max-report","100"],capture_output=True,text=True,timeout=900)
+run=subprocess.run([cli,"check",str(root/"downloads/xlsx"),"--json","--max-report","10000"],capture_output=True,text=True,timeout=900)
 (report/"engine.json").write_text(run.stdout)
 (report/"engine.log").write_text(run.stderr)
 try:
@@ -40,5 +40,6 @@ try:
 except ValueError:
     raise SystemExit("GridCraft-Check hat keinen JSON-Bericht erzeugt; siehe Artefakt")
 print(json.dumps(result.get("totals",{}),indent=2))
+print("REPORT DETAILS:", json.dumps(result,ensure_ascii=False)[:180000])
 print("Hinweis: Kein UI-Test. Zufallsformeln und fehlende Referenzwerte separat prüfen.")
 sys.exit(run.returncode)
