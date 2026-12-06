@@ -104,3 +104,145 @@ fn tks_german_ui_entry_and_xlsx_roundtrip() {
 }
 ''')
 print(f"TKS German locale patch applied ({len(aliases)} function names).")
+
+
+# TEXT format strings are the only quoted strings translated. Store standard XLSX
+# format codes with the explicit German LCID, not a private function or marker.
+change("crates/formula/src/input.rs",[
+('            for arg in args {\n                normalize(arg, locale, known_name, bindings, depth + 1, display)?;\n            }\n        }\n        Expr::Invoke', '''            if locale == FormulaLocale::De && name.eq_ignore_ascii_case("TEXT") && !bound(name, bindings)
+                && let Some(Expr::Text(code)) = args.get_mut(1)
+            {
+                if display {
+                    if let Some(body) = code.strip_prefix("[$-407]") {
+                        *code = german_text_code(body, true).into();
+                    }
+                } else if !code.starts_with("[$") && !code.is_empty() {
+                    *code = format!("[$-407]{}", german_text_code(code, false)).into();
+                }
+            }
+            for arg in args {
+                normalize(arg, locale, known_name, bindings, depth + 1, display)?;
+            }
+        }
+        Expr::Invoke''')
+])
+p=root/"crates/formula/src/input.rs"
+with p.open("a") as f: f.write(r'''
+/// Translate format tokens, never quoted or escaped literals. Date separators stay literal.
+fn german_text_code(code: &str, display: bool) -> String {
+    let chars: Vec<char> = code.chars().collect();
+    let mut quoted = false;
+    let mut bracket = false;
+    let mut escaped = false;
+    let mut date = false;
+    for &c in &chars {
+        if escaped { escaped = false; continue; }
+        if c == '\\' || c == '_' || c == '*' { escaped = true; continue; }
+        if c == '"' { quoted = !quoted; continue; }
+        if quoted { continue; }
+        if c == '[' { bracket = true; continue; }
+        if c == ']' { bracket = false; continue; }
+        if !bracket && matches!(c.to_ascii_lowercase(), 't'|'j'|'d'|'y'|'m'|'h'|'s') { date = true; }
+    }
+    let mut out = String::new();
+    quoted = false; bracket = false; escaped = false;
+    for &c in &chars {
+        if escaped { out.push(c); escaped = false; continue; }
+        if c == '\\' || c == '_' || c == '*' { out.push(c); escaped = true; continue; }
+        if c == '"' { quoted = !quoted; out.push(c); continue; }
+        if !quoted && c == '[' { bracket = true; }
+        if !quoted && c == ']' { bracket = false; }
+        let v = if quoted || bracket { c } else if date {
+            match (display,c) {
+                (false,'T'|'t')=>'d', (false,'J'|'j')=>'y',
+                (true,'D'|'d')=>'T', (true,'Y'|'y')=>'J',
+                (false,',')=>'.',
+                _=>c,
+            }
+        } else {
+            match c { ','=>'.', '.'=>',', _=>c }
+        };
+        out.push(v);
+    }
+    out
+}
+''')
+# German names and separator output apply only to explicitly German-tagged sections.
+change("crates/numfmt/src/parse.rs",[
+("pub(crate) struct Section {\n","pub(crate) struct Section {\n    pub german: bool,\n"),
+("struct Raw {\n","struct Raw {\n    german: bool,\n"),
+("let mut raw = Raw { toks:", "let mut raw = Raw { german: false, toks:"),
+("bracket(&mut raw_parts(toks,",'''if matches!(content.to_ascii_lowercase().as_str(), "$-407" | "$-0407" | "$-de-de") {
+                        raw.german = true;
+                    }
+                    bracket(&mut raw_parts(toks,'''),
+("let Raw { toks, color, cond, currency, calendar, prefix, invalid } = raw;","let Raw { toks, color, cond, currency, calendar, prefix, invalid, german } = raw;"),
+("let mut sec = Section {\n        toks:","let mut sec = Section {\n        german,\n        toks:")
+])
+change("crates/numfmt/src/render.rs",[
+("let date = sec.calendar.date(&dt)?;","""let mut date = sec.calendar.date(&dt)?;
+    if sec.german && sec.calendar == Calendar::Gregorian {
+        const MONTHS: [&str;12] = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+        const SHORT: [&str;12] = ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+        const DAYS: [&str;7] = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+        const DS: [&str;7] = ["So","Mo","Di","Mi","Do","Fr","Sa"];
+        let m = (dt.month as usize).wrapping_sub(1);
+        let d = dt.weekday as usize;
+        date.month_name = MONTHS.get(m).copied().unwrap_or("");
+        date.month_short = SHORT.get(m).copied().unwrap_or("");
+        date.day_name = DAYS.get(d).copied().unwrap_or("");
+        date.day_short = DS.get(d).copied().unwrap_or("");
+    }"""),
+('text.push(\'.\');\n                        for (k, div)',"text.push(if sec.german { ',' } else { '.' });\n                        for (k, div)"),
+('parts.set_piece(p, ".");','parts.set_piece(p, if sec.german { "," } else { "." });'),
+# Replace only generated grouping separators, not arbitrary literals.
+("fn fill_int(toks: &[Tok], idxs: &[usize], digits: &str, thousands: bool, force_zero: bool, parts: &mut Parts)", "fn fill_int(toks: &[Tok], idxs: &[usize], digits: &str, thousands: bool, force_zero: bool, parts: &mut Parts, german: bool)"),
+("parts.buf.push(',');","parts.buf.push(if german { '.' } else { ',' });"),
+("fn with_commas(digits: &str, thousands: bool)", "fn with_commas(digits: &str, thousands: bool, german: bool)"),
+("s.push(',');","s.push(if german { '.' } else { ',' });"),
+("fill_int(toks, &exp_idx, &digits, false, false, &mut parts);","fill_int(toks, &exp_idx, &digits, false, false, &mut parts, sec.german);"),
+("fill_int(toks, &int_idx, &int_s, sec.thousands, false, &mut parts);","fill_int(toks, &int_idx, &int_s, sec.thousands, false, &mut parts, sec.german);"),
+("with_commas(&int_s, sec.thousands)","with_commas(&int_s, sec.thousands, sec.german)"),
+("fill_int(toks, &whole_idx, &whole_s, sec.thousands, true, parts);","fill_int(toks, &whole_idx, &whole_s, sec.thousands, true, parts, sec.german);"),
+("fill_int(toks, &whole_idx, &whole_s, sec.thousands, force, parts);","fill_int(toks, &whole_idx, &whole_s, sec.thousands, force, parts, sec.german);"),
+("fill_int(toks, &num_idx, &num_s, false, true, parts);","fill_int(toks, &num_idx, &num_s, false, true, parts, sec.german);")
+])
+# First input events must be consumed by the grid exactly once. Forward the rest
+# of the same-frame text burst to the seeded editor before the focus handoff.
+change("crates/ui-egui/src/grid/keyboard.rs",[
+("    for ev in events {","    let mut events = events.into_iter();\n    while let Some(ev) = events.next() {"),
+('                seed_editor(app, text);\n                return;','''                let mut initial = text;
+                for pending in events {
+                    match pending {
+                        egui::Event::Text(t) if !t.is_empty() && t.chars().all(|c| !c.is_control()) => initial.push_str(&t),
+                        egui::Event::Key { key: egui::Key::Enter | egui::Key::Tab | egui::Key::Escape, pressed: true, .. } => break,
+                        _ => {}
+                    }
+                }
+                // TextEdit may be drawn later in this frame. Remove the text already seeded.
+                ctx.input_mut(|i| i.events.retain(|e| !matches!(e, egui::Event::Text(_))));
+                seed_editor(app, initial);
+                return;''')
+])
+# UI tests for the reported examples.
+p=root/"crates/ui-egui/tests/it/formula_locale.rs"
+with p.open("a") as f: f.write(r'''
+#[test]
+fn tks_german_text_and_aliases() {
+    let mut app = app();
+    app.run("app.language.set", json!({"language":"de"})).unwrap();
+    for (input, expected) in [
+        ("=TEXT(DATUM(2026;12;6);\"TTTT\")", Value::text("Sonntag")),
+        ("=TEXT(1,5;\"0,00\")", Value::text("1,50")),
+        ("=TEXT(1234,5;\"#.##0,00\")", Value::text("1.234,50")),
+        ("=TEXT(DATUM(2026;12;6);\"TT.MM.JJJJ\")", Value::text("06.12.2026")),
+        ("=IDENTISCH(\"A\";\"a\")", Value::Bool(false)),
+        ("=FEHLER.TYP(1/0)", Value::Number(2.0)),
+        ("=ZELLE(\"row\";B3)", Value::Number(3.0)),
+        ("=SUM(1,2)", Value::Number(1.2)),
+    ] {
+        assert!(enter(&mut app, input), "{input}");
+        assert_eq!(app.session.active().unwrap().wb.active().unwrap().value(CellRef::new(0,0)), expected, "{input}");
+    }
+}
+''')
