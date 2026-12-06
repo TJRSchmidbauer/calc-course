@@ -191,6 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
     p.append("Bearbeitung: Tobias Schmidbauer (2026) · Original: ");
     const a = document.createElement("a"); a.href = "https://calc.herrseibert.de/"; a.textContent = "Herr Seibert"; p.append(a," · ");
     const l = document.createElement("a"); l.href="https://creativecommons.org/licenses/by-sa/4.0/deed.de"; l.textContent="CC BY-SA 4.0"; p.append(l); footer.append(p); const privacy=document.createElement("p");privacy.className="wrap";privacy.textContent="Diese Seite ist ein privates Angebot und steht in keinem Zusammenhang mit meinem Dienstherrn oder einer Schule. Alle Inhalte, Einschätzungen und Meinungen sind ausschließlich meine persönliche, private Sicht.";footer.append(privacy);
+    if (!footer.querySelector('.ki-hinweis')) { const ai=document.createElement('p'); ai.className='wrap ki-hinweis'; ai.textContent="KI-Hinweis: Bei der Erstellung und Weiterentwicklung der Lernmaterialien und der Programmierung wurde künstliche Intelligenz eingesetzt (Claude von Anthropic und ChatGPT von OpenAI). KI-unterstützte Inhalte können Fehler enthalten. Aufgaben, Lösungen und Berechnungen sollten vor dem Unterrichtseinsatz fachlich geprüft werden. Für die Nutzung der Lernwerkstatt ist kein KI-Dienst erforderlich."; footer.append(ai); }
   }
 });
 
