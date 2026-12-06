@@ -47,6 +47,32 @@ try{
    await cmd('cell.set',{cell:'K2',input:'2'});await cmd('cell.set',{cell:'L2',input:'8'});
    await entry('J8','=SVERWEIS(2;K1:L2;2;FALSCH)','=VLOOKUP(2,K1:L2,2,FALSE)',8);
  }
+ // Test the actual native HTML entry field with real keyboard input.
+ for(const [i,input,formula,value] of [
+ [1,'=SUMME(1;2)','=SUM(1,2)',3],
+ [2,'=TEXT(DATUM(2026;12;6);"TTTT")','=TEXT(DATE(2026,12,6),"[$-407]dddd")','Sonntag'],
+ [3,'=TEXT(1,5;"0,00")','=TEXT(1.5,"[$-407]0.00")','1,50'],
+ [4,'=LÄNGE("abc")','=LEN("abc")',3],
+ [5,'=IDENTISCH("a";"A")','=EXACT("a","A")',false],
+ [6,'=FEHLER.TYP(1/0)','=ERROR.TYPE(1/0)',2],
+ [7,'=ZELLE("row";B3)','=CELL("row",B3)',3],
+ [8,'=20+0,3*10','=20+0.3*10',23]
+ ]){
+   const address='M'+i;
+   await page.locator('#safe-cell').fill(address);
+   await page.locator('#safe-input').fill('');
+   await page.locator('#safe-input').pressSequentially(input,{delay:0});
+   assert.equal(await page.locator('#safe-input').inputValue(),input);
+   await page.locator('#safe-apply').click();
+   await waitFor(async()=>{const v=await get(address);return v?.formula===formula&&v.value===value},'safe entry '+input);
+   report.push({test:'verified native formula entry',address,input,formula,value,passed:true});
+ }
+ // Overwrite a formula through the same safe entry path.
+ await page.locator('#safe-cell').fill('M1');
+ await page.locator('#safe-input').fill('=SUMME(3;4)');
+ await page.locator('#safe-apply').click();
+ await waitFor(async()=>{const v=await get('M1');return v?.formula==='=SUM(3,4)'&&v.value===7},'safe entry overwrite');
+ report.push({test:'safe entry overwrite',passed:true});
  await cmd('selection.set',{range:'J3'});await req('ui.edit.begin');
  assert.equal((await req('ui.inspect')).editor?.text,'=WENN(WAHR;MITTELWERT(2;4);0)');
  await req('ui.edit.cancel');
