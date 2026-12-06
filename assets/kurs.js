@@ -192,3 +192,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const l = document.createElement("a"); l.href="https://creativecommons.org/licenses/by-sa/4.0/deed.de"; l.textContent="CC BY-SA 4.0"; p.append(l); footer.append(p);
   }
 });
+
+/* Native workbook downloads: only use generated files after manifest verification. */
+document.addEventListener("DOMContentLoaded", async () => {
+  const script = Array.from(document.scripts).find(s => /\/assets\/kurs\.js(?:\?|$)/.test(s.src));
+  if (!script) return;
+  const root = new URL("../", script.src);
+  let manifest;
+  try { const response = await fetch(new URL("downloads/xlsx-manifest.json", root)); if (!response.ok) return; manifest = await response.json(); } catch (_) { return; }
+  const available = new Set(manifest.files || []);
+  for (const a of document.querySelectorAll('a[href$=".ods"]')) {
+    const name = decodeURIComponent(new URL(a.href).pathname.split("/").pop()).replace(/\.ods$/i, ".xlsx");
+    if (!available.has(name)) continue;
+    const original = a.cloneNode(true);
+    original.className = "original-workbook";
+    original.textContent = "ODS (Original)";
+    original.setAttribute("aria-label", "Originaldatei herunterladen");
+    a.after(original);
+    a.href = new URL("downloads/xlsx/" + encodeURIComponent(name), root).href;
+    a.setAttribute("download", name);
+    a.querySelectorAll("small").forEach(s => {s.textContent = s.textContent.replace(/\.ods/g, ".xlsx");});
+  }
+});
