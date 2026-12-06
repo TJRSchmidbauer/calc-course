@@ -21,3 +21,6 @@ button,.btn,.choice,.theme-btn,.lang-btn,.gridcraft-link,.toolbar a{min-height:4
 /* Until licensed font binaries are bundled, use device fonts without network requests. */
 body,button,input,select,textarea{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
 .primary-workbook{margin:4px 8px 4px 0}.workbook-download{font-size:.875rem}.original-workbook[hidden]{display:none!important}.gridcraft-note{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.gridcraft-note .gridcraft-link{flex:none}
+
+/* Integrated curriculum applications */
+.gym-transfer{scroll-margin-top:16px}.gym-exercise{padding:16px 0;border-top:1px solid var(--line)}.gym-exercise h3{margin:4px 0 8px}.gym-meta{font-size:.875rem;color:var(--muted);margin:0}.gym-exercise details{margin-top:12px}.gym-exercise summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0}.gym-jump{display:inline-flex;align-items:center;min-height:44px}.claim{color:var(--accent);font-weight:500}.gym-exercise:last-child{padding-bottom:0}
