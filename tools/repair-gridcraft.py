@@ -45,10 +45,20 @@ def fix_regex(s):
         if end!=len(expr)-1:raise ValueError("unexpected regex suffix")
         args=split_args(expr[m.end():end])
         if len(args)==2:
-            return '_xlfn.REGEXTEST('+translate(args[0])+','+args[1]+')'
+            pat=args[1]
+            if pat=='"^=[-0-9.,+*/()^ ]+$"':
+                pat=r'"^[=][0-9.,+*/()^ \-]+$"'
+            return '_xlfn.REGEXTEST('+translate(args[0])+','+pat+')'
         if len(args)==4 and args[3]=='"g"':
             # Calc uses semicolon separators in FORMULA, XLSX uses commas.
             pat=args[1].replace('[;(]','[,(]').replace('[;)]','[,)]')
+            if pat=='"(?<=[,(])0(?=[,)])"':
+                # Rust regex does not support lookaround. Consume the separators,
+                # restore them via capture groups; repeat for adjacent zero arguments.
+                value=translate(args[0])
+                for _ in range(2):
+                    value='_xlfn.REGEXREPLACE('+value+',"(\\(|,|;)0(\\)|,|;)","$1$2")'
+                return value
             return '_xlfn.REGEXREPLACE('+translate(args[0])+','+pat+','+args[2]+')'
         raise ValueError("unsupported regex arguments: "+repr(args))
     while (m:=pattern.search(s)):
@@ -95,6 +105,13 @@ for p in sorted((root/"downloads/xlsx").glob("*.xlsx")):
                 for cell in tree.xpath(".//s:c[s:f]",namespaces=ns):
                     f=cell.find(S+"f")
                     if not f.text:continue
+                    if p.name.startswith('x01-zaehlenwenn') and cell.get('r')=='A27' and 'zählt nur passende' in f.text:
+                        for child in list(cell):cell.remove(child)
+                        cell.set('t','inlineStr')
+                        etree.SubElement(etree.SubElement(cell,S+'is'),S+'t').text='SUMMEWENN(Bereich;Kriterium;Summenbereich) zählt nur passende Beträge zusammen.'
+                        changes.append({'part':info.filename,'cell':'A27','repair':'explanation-as-text'})
+                        dirty=True
+                        continue
                     before=f.text; after=fix_formula(before,p.name,cell.get("r"))
                     if "ORG.LIBREOFFICE.REGEX" in after.upper():
                         changes.append({"part":info.filename,"cell":cell.get("r"),"unresolved":True,"formula":after})
