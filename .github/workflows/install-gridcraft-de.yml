@@ -23,28 +23,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/${{ github.repository }}/actions/runs/47703183899 --jq '.conclusion' | grep -Fx success
-          gh api repos/${{ github.repository }}/actions/artifacts/16011100880 --jq '.digest' | grep -Fx 'sha256:59d9da156db0cd034aed7cf543d95911525ec3a8499d33cdb7bea3fa6550a7d7'
-          gh api repos/${{ github.repository }}/actions/artifacts/16011100880/zip > /tmp/gridcraft-de.zip
-          echo '59d9da156db0cd034aed7cf543d95911525ec3a8499d33cdb7bea3fa6550a7d7  /tmp/gridcraft-de.zip' | sha256sum -c
+          gh api repos/${{ github.repository }}/actions/runs/47712661000 --jq '.conclusion' | grep -Fx success
+          gh api repos/${{ github.repository }}/actions/artifacts/16014870525 --jq '.digest' | grep -Fx 'sha256:eccf65a33ff0799545697693b0f5c3358ded0d88894855af5e6ea9795d0284d7'
+          gh api repos/${{ github.repository }}/actions/artifacts/16014870525/zip > /tmp/gridcraft-de.zip
+          echo 'eccf65a33ff0799545697693b0f5c3358ded0d88894855af5e6ea9795d0284d7  /tmp/gridcraft-de.zip' | sha256sum -c
           mkdir -p /tmp/gridcraft-de-artifact
           unzip -q /tmp/gridcraft-de.zip -d /tmp/gridcraft-de-artifact
           find /tmp/gridcraft-de-artifact -maxdepth 3 -type f | head -40
           source_dir=$(dirname "$(find /tmp/gridcraft-de-artifact -name TKS-PATCH.txt -print -quit)")
           test -f "$source_dir/index.html"
-          mkdir -p editor/gridcraft-web-0.20.0-de
-          cp -a "$source_dir/." editor/gridcraft-web-0.20.0-de/
+          rm -rf editor/gridcraft-web-0.20.0-de2
+          mkdir -p editor/gridcraft-web-0.20.0-de2
+          cp -a "$source_dir/." editor/gridcraft-web-0.20.0-de2/
           # Preserve distribution license files and server config if hidden artifact files were omitted.
           for f in .htaccess LICENSE LICENSE-MIT LICENSE-APACHE NOTICE COPYRIGHT; do
-            if [ ! -f "editor/gridcraft-web-0.20.0-de/$f" ] && [ -f "editor/gridcraft-web-0.20.0/$f" ]; then
-              cp "editor/gridcraft-web-0.20.0/$f" editor/gridcraft-web-0.20.0-de/
+            if [ ! -f "editor/gridcraft-web-0.20.0-de2/$f" ] && [ -f "editor/gridcraft-web-0.20.0/$f" ]; then
+              cp "editor/gridcraft-web-0.20.0/$f" editor/gridcraft-web-0.20.0-de2/
             fi
           done
-          test -n "$(find editor/gridcraft-web-0.20.0-de -name '*.wasm' -print -quit)"
+          test -n "$(find editor/gridcraft-web-0.20.0-de2 -name '*.wasm' -print -quit)"
           python3 - <<'PY'
           import json
           from pathlib import Path
-          Path('editor-manifest.json').write_text(json.dumps({'entry':'editor/gridcraft-web-0.20.0-de/index.html','release':'v0.20.0','formulaLocale':'de','sourceRun':47703183899,'artifactId':16011100880},indent=2)+'\n')
+          Path('editor-manifest.json').write_text(json.dumps({'entry':'editor/gridcraft-web-0.20.0-de2/index.html','release':'v0.20.0','formulaLocale':'de','sourceRun':47712661000,'artifactId':16014870525},indent=2)+'\n')
           PY
       - name: Test actual TKS site against staged editor
         run: |
@@ -63,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f editor/gridcraft-web-0.20.0-de editor-manifest.json
+          git add -f editor/gridcraft-web-0.20.0-de2 editor-manifest.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Install verified GridCraft v0.20.0 German formula editor"
           for attempt in 1 2 3; do
