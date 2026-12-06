@@ -210,10 +210,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     original.textContent = "ODS (Original)";
     original.setAttribute("aria-label", "Originaldatei herunterladen");
     a.after(original);
-    const open = document.createElement("a"); open.className="gridcraft-link workbook-open"; open.textContent="Direkt bearbeiten";
-    const workspace = new URL("werkstatt.html",root); workspace.searchParams.set("file",name); workspace.searchParams.set("from",location.pathname.slice(root.pathname.length)); open.href=workspace.href; original.after(open); open.classList.add("primary-workbook"); original.hidden=true; original.setAttribute("aria-hidden","true");
+    const open = document.createElement("a"); open.className="gridcraft-link workbook-open"; open.textContent=/-(LOESUNG|BEISPIEL)\.xlsx$/i.test(name)?"Lösung ansehen":"Aufgabe bearbeiten";
+    const workspace = new URL("werkstatt.html",root); workspace.searchParams.set("file",name); workspace.searchParams.set("from",location.pathname.slice(root.pathname.length)); open.href=workspace.href; a.before(open); open.classList.add("primary-workbook"); original.hidden=true; original.setAttribute("aria-hidden","true");
     a.href = new URL("downloads/xlsx/" + encodeURIComponent(name), root).href;
-    a.setAttribute("download", name);
+    a.setAttribute("download", name); a.classList.add("workbook-download"); a.setAttribute("aria-label",name+" herunterladen");
     a.querySelectorAll("small").forEach(s => {s.textContent = s.textContent.replace(/\.ods/g, ".xlsx");});
   }
 });
@@ -231,3 +231,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.querySelectorAll(".gridcraft-link").forEach(a => { if (!a.classList.contains("workbook-open")) { a.href = new URL("werkstatt.html",root).href; a.textContent = "GridCraft im Browser öffnen"; } });
   } catch (_) { /* Keep official download link as fallback. */ }
 });
+
+/* Same-origin cache, no external services. */
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  const script=Array.from(document.scripts).find(s=>/\/assets\/kurs\.js(?:\?|$)/.test(s.src));
+  if(script) navigator.serviceWorker.register(new URL("../sw.js",script.src)).catch(()=>{});
+}
