@@ -174,5 +174,19 @@
       "k9/04-wenn-rechnen.html",
       "k9/05-wenn-grenzen.html"
     ]
+  },
+  {
+    "id": "m12reg",
+    "fach": "Mathematik",
+    "klasse": 12,
+    "titel": "Lineare Regression – Heizenergie und Außentemperatur",
+    "bezug": "M12.5 Statistik · Vertiefungskurs",
+    "quelle": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/mathematik/vertieft",
+    "daten": "Außentemperatur in °C;Heizenergie in kWh pro Tag;Prognose in kWh;Residuum in kWh;Residuum² in kWh²\n-4;57;;;\n-1;53;;;\n2;43;;;\n5;41;;;\n8;31;;;\n11;26;;;\n14;17;;;\n17;14;;;",
+    "auftrag": "Die konstruierten Tagesdaten stammen modellhaft von einem Gebäude. Erstelle ein XY-Streudiagramm. Bestimme Steigung und Achsenabschnitt mit STEIGUNG/SLOPE und ACHSENABSCHNITT/INTERCEPT oder über die Mittelwertformeln aus der Einführung. Berechne in C2:C9 die Prognosen, in D2:D9 die Residuen (Messwert minus Prognose) und in E2:E9 deren Quadrate. Summiere die Quadrate. Schätze den Verbrauch bei 10 °C; diskutiere die Vorhersage bei 30 °C. Ändere einen Messwert und untersuche den Einfluss auf die Gerade.",
+    "loesung": "Steigung -2.15079 kWh/(Tag·°C), Achsenabschnitt 49.23016 kWh/Tag; Fehlerquadratsumme 20.905, R² 0.9882; Prognose bei 10 °C 27.72 kWh/Tag. Bei 30 °C ergibt sich ein negativer Modellwert; die Extrapolation ist physikalisch unbrauchbar. Korrelation ist keine Kausalität.",
+    "lektionen": [
+      "extra/11-regression.html"
+    ]
   }
 ]
