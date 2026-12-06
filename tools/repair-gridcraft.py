@@ -137,12 +137,12 @@ for p in sorted((root/"downloads/xlsx").glob("*.xlsx")):
                         if v is not None:
                             expected=cache_fixes[p.name][addr]
                             # Require original known false feedback, rather than rewriting arbitrary cache values.
-                            old=v.text or ''
-                            if old!=expected and (old.startswith('✘ In der Formel steht eine Zahl') or old.startswith('○ Noch nicht fertig:') or (addr=='A19' and not old)):
+                            previous_cache=v.text or ''
+                            if previous_cache!=expected and (previous_cache.startswith('✘ In der Formel steht eine Zahl') or previous_cache.startswith('○ Noch nicht fertig:') or (addr=='A19' and not previous_cache)):
                                 cell.set('t','str')
                                 v.text=expected
                                 dirty=True
-                                changes.append({'part':info.filename,'cell':addr,'repair':'reference-cache-correction','old':old,'new':expected})
+                                changes.append({'part':info.filename,'cell':addr,'repair':'reference-cache-correction','old':previous_cache,'new':expected})
                     if p.name=='k9-01-fehlerdetektiv-mehr-fehlersuche.xlsx' and info.filename=='xl/worksheets/sheet1.xml' and addr=='D25' and before=='C25-B22':
                         v=cell.find(S+'v')
                         if v is not None and v.text=='#VALUE!':
