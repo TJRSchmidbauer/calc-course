@@ -209,6 +209,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     original.textContent = "ODS (Original)";
     original.setAttribute("aria-label", "Originaldatei herunterladen");
     a.after(original);
+    const open = document.createElement("a"); open.className="gridcraft-link workbook-open"; open.textContent="Direkt bearbeiten";
+    const workspace = new URL("werkstatt.html",root); workspace.searchParams.set("file",name); workspace.searchParams.set("from",location.pathname.slice(root.pathname.length)); open.href=workspace.href; original.after(open);
     a.href = new URL("downloads/xlsx/" + encodeURIComponent(name), root).href;
     a.setAttribute("download", name);
     a.querySelectorAll("small").forEach(s => {s.textContent = s.textContent.replace(/\.ods/g, ".xlsx");});
@@ -225,6 +227,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const manifest = await response.json();
     if (!/^editor\/[\w./-]+\.html$/.test(manifest.entry) || manifest.entry.includes("..")) return;
     const url = new URL(manifest.entry, root);
-    document.querySelectorAll(".gridcraft-link").forEach(a => { a.href = url.href; a.textContent = "GridCraft im Browser öffnen"; });
+    document.querySelectorAll(".gridcraft-link").forEach(a => { if (!a.classList.contains("workbook-open")) { a.href = new URL("werkstatt.html",root).href; a.textContent = "GridCraft im Browser öffnen"; } });
   } catch (_) { /* Keep official download link as fallback. */ }
 });
