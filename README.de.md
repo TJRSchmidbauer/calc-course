@@ -40,6 +40,10 @@ Danach http://localhost:8765 öffnen. Die bereitgestellte GridCraft-Version ist 
 
 Die Konvertierung und strukturelle Prüfung aller 174 Arbeitsmappen sowie die Bereitstellung des Editors im Repository sind bestätigt. Die direkte Aufgabenübergabe und Download-Funktion sind implementiert, aber noch nicht vollständig im Browser getestet. Fachliche Prüfung der Kontrollformeln, Anpassung der Funktionssyntax, ursprünglicher Programmabbildungen und Lernvideos sowie dauerhafte lokale Speicherung stehen noch aus.
 
+## KI-Transparenz
+
+KI-Hinweis: Bei der Erstellung und Weiterentwicklung der Lernmaterialien und der Programmierung wurde künstliche Intelligenz eingesetzt (Claude von Anthropic und ChatGPT von OpenAI). KI-unterstützte Inhalte können Fehler enthalten. Aufgaben, Lösungen und Berechnungen sollten vor dem Unterrichtseinsatz fachlich geprüft werden. Für die Nutzung der Lernwerkstatt ist kein KI-Dienst erforderlich.
+
 ## Herkunft und Lizenz
 
 - Originalkurs: Herr Seibert, [calc.herrseibert.de](https://calc.herrseibert.de/) · [Originalrepository](https://github.com/baumlaube/calc-course). Original erstellt mit Claude von Anthropic.
