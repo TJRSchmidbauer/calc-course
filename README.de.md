@@ -1,4 +1,4 @@
-# GridCraft Lernwerkstatt
+# TKS Lernwerkstatt
 
 [English version](README.md) · [Lernwerkstatt starten](https://tjrschmidbauer.github.io/calc-course/) · [Tabelleneditor öffnen](https://tjrschmidbauer.github.io/calc-course/werkstatt.html)
 
