@@ -180,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (main) {
       const note = document.createElement("aside"); note.className = "gridcraft-note";
       const link = document.createElement("a"); link.className = "gridcraft-link"; link.href = new URL("../werkstatt.html",script.src).href;  link.textContent = "GridCraft öffnen";
-      note.append(link, document.createTextNode(" · Alle Berechnungen erfolgen im Browser. Arbeitsstände werden auf diesem Gerät gespeichert, wenn in GridCraft gespeichert wird."));
+      note.append(link);
       main.prepend(note);
     }
   }
@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const p = document.createElement("div"); p.className = "wrap";
     p.append("Bearbeitung: Tobias Schmidbauer (2026) · Original: ");
     const a = document.createElement("a"); a.href = "https://calc.herrseibert.de/"; a.textContent = "Herr Seibert"; p.append(a," · ");
-    const l = document.createElement("a"); l.href="https://creativecommons.org/licenses/by-sa/4.0/deed.de"; l.textContent="CC BY-SA 4.0"; p.append(l); footer.append(p); const privacy=document.createElement("p");privacy.className="wrap";privacy.textContent="Diese Seite ist ein privates Angebot und steht in keinem Zusammenhang mit meinem Dienstherrn oder einer Schule. Alle Inhalte, Einschätzungen und Meinungen sind ausschließlich meine persönliche, private Sicht.";footer.append(privacy);
+    const l = document.createElement("a"); l.href="https://creativecommons.org/licenses/by-sa/4.0/deed.de"; l.textContent="CC BY-SA 4.0"; p.append(l); footer.append(p); const privacy=document.createElement("p");privacy.className="wrap";privacy.textContent="Diese Seite ist ein privates Angebot und steht in keinem Zusammenhang mit meinem Dienstherrn oder einer Schule. Alle Inhalte, Einschätzungen und Meinungen sind ausschließlich meine persönliche, private Sicht.";footer.append(privacy);const home=document.createElement('p');home.className='wrap';const h=document.createElement('a');h.href='https://schmidbauer.io/';h.textContent='schmidbauer.io';home.append(h,' · Verstehen. Bauen. Teilen.');footer.append(home);
     if (!footer.querySelector('.ki-hinweis')) { const ai=document.createElement('p'); ai.className='wrap ki-hinweis'; ai.textContent="KI-Hinweis: Bei der Erstellung und Weiterentwicklung der Lernmaterialien und der Programmierung wurde künstliche Intelligenz eingesetzt (Claude von Anthropic und ChatGPT von OpenAI). KI-unterstützte Inhalte können Fehler enthalten. Aufgaben, Lösungen und Berechnungen sollten vor dem Unterrichtseinsatz fachlich geprüft werden. Für die Nutzung der Lernwerkstatt ist kein KI-Dienst erforderlich."; footer.append(ai); }
   }
 });
@@ -260,3 +260,9 @@ document.addEventListener("DOMContentLoaded", async ()=>{
  main.append(section);
  const link=el("a","Fachanwendungen dieser Lektion",main.querySelector(".gridcraft-note")||main,"gym-jump");link.href="#fachtransfer";
 });
+
+/* Jahrgangsneutrale Bezeichnungen statt der alten Zählung (läuft nach der Sprachhilfe). */
+(function(){
+ const fix=()=>{if(!/\/(k8|k9|extra)\//.test(location.pathname))return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue.replace(/Klasse 8(?= ·|:)/g,"Grundlagen").replace(/Klasse 9(?= ·|:)/g,"Aufbau").replace(/Calc-Wörter/g,"Tabellen-Wörter");if(t!==n.nodeValue)n.nodeValue=t;}};
+ document.addEventListener("DOMContentLoaded",()=>setTimeout(fix,0));document.addEventListener("i18n-ready",fix);
+})();
