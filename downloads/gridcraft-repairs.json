@@ -1989,24 +1989,9 @@
     "file": "x01-zaehlenwenn-LOESUNG.xlsx",
     "changes": [
       {
-        "part": "xl/worksheets/sheet1.xml",
-        "cell": "A27",
-        "repair": "explanation-as-text"
-      },
-      {
         "part": "xl/worksheets/sheet3.xml",
         "cell": "E6",
         "regexGuardReduced": false
-      }
-    ]
-  },
-  {
-    "file": "x01-zaehlenwenn.xlsx",
-    "changes": [
-      {
-        "part": "xl/worksheets/sheet1.xml",
-        "cell": "A27",
-        "repair": "explanation-as-text"
       }
     ]
   },
