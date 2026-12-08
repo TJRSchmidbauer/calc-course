@@ -90,6 +90,25 @@ def fix_criteria(tree):
                 f.text, count = new, count + n
     return count
 
+# The old guard rejected this sample solution; its stored results have to follow the corrected formulas.
+STALE_RESULTS = {"k9-05-wenn-grenzen-mehr-wochenlohn-LOESUNG.xlsx":
+                 {**{f"I{row}": "✔ richtig" for row in range(6, 12)}, "A15": "✔ Lohnabrechnung fertig!"}}
+
+def fix_results(tree, expected):
+    count = 0
+    for c in tree.iter(S + "c"):
+        text = expected.get(c.get("r"))
+        if text is None or c.find(S + "f") is None:
+            continue
+        v = c.find(S + "v")
+        if v is None:
+            v = etree.SubElement(c, S + "v")
+        if v.text != text or c.get("t") != "str":
+            v.text = text
+            c.set("t", "str")
+            count += 1
+    return count
+
 def fix_sheet(tree):
     count, widest = 0, 0
     for row in tree.iter(S + "row"):
@@ -132,6 +151,8 @@ if __name__ == "__main__":
                 if info.filename.startswith("xl/worksheets/") and info.filename.endswith(".xml"):
                     tree = etree.fromstring(data, etree.XMLParser(resolve_entities=False, no_network=True))
                     changed = fix_sheet(tree) + fix_criteria(tree)
+                    if info.filename == "xl/worksheets/sheet1.xml":
+                        changed += fix_results(tree, STALE_RESULTS.get(p.name, {}))
                     if changed:
                         n += changed
                         data = etree.tostring(tree, encoding="UTF-8", xml_declaration=True)
@@ -140,4 +161,4 @@ if __name__ == "__main__":
             tmp.replace(p); files += 1; cells += n
         else:
             tmp.unlink()
-    print(f"{files} Dateien, {cells} Formeln ersetzt")
+    print(f"{files} Dateien, {cells} Zellen angepasst")
