@@ -12,6 +12,8 @@ on:
       - 'tools/prepare-workbooks.py'
       - 'tools/clean-workbooks.py'
       - 'tools/repair-gridcraft.py'
+      - 'tools/replace-regex.py'
+      - 'tools/fix-notes.py'
       - '.github/workflows/prepare-materials.yml'
 concurrency:
   group: prepare-course-main
@@ -35,6 +37,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - run: python3 tools/clean-workbooks.py
       - run: python3 tools/repair-gridcraft.py
+      - run: python3 tools/replace-regex.py
+      - run: python3 tools/fix-notes.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

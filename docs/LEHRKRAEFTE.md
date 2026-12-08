@@ -10,11 +10,11 @@ Wähle die Jahrgangsstufe 5–12. Die Kacheln unter „Passende Lernlektionen“
 
 ## 2. Aufgabe bearbeiten
 
-Öffne eine Lektion und bearbeite die Einführung. Der Abschnitt „Anwenden im Gymnasium“ verbindet die Werkzeuge mit einem Fachkontext. Öffne eine Arbeitsmappe über „Aufgabe bearbeiten“. Alternativ lade das ODS-Original für LibreOffice am PC oder die XLSX-Browserfassung herunter.
+Öffne eine Lektion und bearbeite die Einführung. Der Abschnitt „Anwenden im Gymnasium“ verbindet die Werkzeuge mit einem Fachkontext. Öffne eine Arbeitsmappe über „Aufgabe bearbeiten“. Alternativ lade das ODS-Original für LibreOffice am PC oder die XLSX-Datei (Excel) herunter. Die Fachaufgaben und die Zusatzseiten 13–16 gibt es ebenfalls in beiden Formaten (downloads/fach, erzeugt mit tools/build-fach-downloads.py).
 
 ![Lektion mit Fachtransfer](screenshots/lektion.png)
 
-Die Selbstkontrolle der Browserfassung ist noch nicht uneingeschränkt freigegeben. Einige Prüfungen der Formelstruktur wurden vereinfacht; bei Zweifeln die Lösung fachlich kontrollieren und das ODS-Original verwenden.
+Die Selbstkontrolle der Browserfassung ist noch nicht uneingeschränkt freigegeben. Einige Prüfungen der Formelstruktur wurden vereinfacht; bei Zweifeln die Lösung fachlich kontrollieren und das ODS-Original verwenden. Die XLSX-Prüfformeln kommen seit Dezember 2026 ohne die REGEX-Funktionen von Microsoft 365 aus (tools/replace-regex.py); in Microsoft Excel selbst wurden sie noch nicht erprobt. Die ODS-Selbstkontrolle ist für LibreOffice mit deutschem Gebietsschema gedacht.
 
 ### Deutsche Formeleingabe
 

@@ -26,7 +26,7 @@ Alle 19 Fachaufgaben enthalten Lernziele, Vorwissen, Arbeitszeit, Modellannahmen
 
 ## Deutsche Formelsprache
 
-Der integrierte Editor startet mit deutscher Formelsyntax: `=SUMME(A1:A5)`, `=WENN(A1>0;1;0)`, `=20+0,3*A2`. Die Arbeitsmappen behalten intern die standardisierte XLSX-Syntax; die ODS-Originale bleiben unverändert. Der Patch deckt rund 80 Funktionszuordnungen ab; Zahlen- und Datumsanzeige sowie seltene Funktionen sind nicht vollständig lokalisiert.
+Der integrierte Editor startet mit deutscher Formelsyntax: `=SUMME(A1:A5)`, `=WENN(A1>0;1;0)`, `=20+0,3*A2`. Die Arbeitsmappen behalten intern die standardisierte XLSX-Syntax; die ODS-Originale behalten ihre Formeln. Der Patch deckt rund 80 Funktionszuordnungen ab; Zahlen- und Datumsanzeige sowie seltene Funktionen sind nicht vollständig lokalisiert.
 
 ## Funktionen
 

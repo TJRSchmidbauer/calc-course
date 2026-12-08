@@ -254,6 +254,7 @@ document.addEventListener("DOMContentLoaded", async ()=>{
  for(const m of matches){
  const item=el("article","",section,"gym-exercise");el("p",m.fach+" · Jahrgangsstufe "+m.klasse,item,"gym-meta");el("h3",m.titel,item);el("p",m.auftrag,item);
  const a=el("a","Aufgabe in GridCraft bearbeiten",item,"gridcraft-link workbook-open");const url=new URL("werkstatt.html",root);url.searchParams.set("mint",m.id);url.searchParams.set("from",path);a.href=url.href;
+ const files=el("p","Als Datei: ",item);for(const ext of ["xlsx","ods"]){const f=el("a",ext==="xlsx"?"XLSX (Excel)":"ODS (LibreOffice)",files);f.href=new URL("downloads/fach/"+m.id+"."+ext,root).href;f.setAttribute("download","");if(ext==="xlsx")files.append(" · ");}
  const d=el("details","",item);el("summary","Hinweise und Erwartungshorizont",d);el("p",m.loesung,d);
  const src=el("a",m.bezug+" · LehrplanPLUS",d);src.href=m.quelle;src.rel="noreferrer";
  }
@@ -263,6 +264,6 @@ document.addEventListener("DOMContentLoaded", async ()=>{
 
 /* Jahrgangsneutrale Bezeichnungen statt der alten Zählung (läuft nach der Sprachhilfe). */
 (function(){
- const fix=()=>{if(!/\/(k8|k9|extra)\//.test(location.pathname))return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue.replace(/Klasse 8(?= ·|:)/g,"Grundlagen").replace(/Klasse 9(?= ·|:)/g,"Aufbau").replace(/Calc-Wörter/g,"Tabellen-Wörter").replace(/Jetzt in LibreOffice Calc/g,"Jetzt in GridCraft").replace(/weiter in Calc\b/g,"weiter in GridCraft").replace(/In LibreOffice Calc ziehst/g,"In GridCraft ziehst");if(t!==n.nodeValue)n.nodeValue=t;}};
+ const fix=()=>{if(!/\/(k8|k9|extra)\//.test(location.pathname))return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue.replace(/Klasse 8(?= ·|:)/g,"Grundlagen").replace(/Klasse 9(?= ·|:)/g,"Aufbau").replace(/Calc-Wörter/g,"Tabellen-Wörter").replace(/Jetzt in LibreOffice Calc/g,"Jetzt an der Datei").replace(/weiter in Calc\b/g,"weiter an der Datei").replace(/In LibreOffice Calc ziehst/g,"In der Tabellenkalkulation ziehst");if(t!==n.nodeValue)n.nodeValue=t;}};
  document.addEventListener("DOMContentLoaded",()=>setTimeout(fix,0));document.addEventListener("i18n-ready",fix);
 })();
