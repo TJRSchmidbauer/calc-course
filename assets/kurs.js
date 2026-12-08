@@ -211,7 +211,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     original.textContent = "ODS (Original)";
     original.setAttribute("aria-label", "Originaldatei herunterladen");
     a.after(original);
-    const open = document.createElement("a"); open.className="gridcraft-link workbook-open"; open.textContent=/-(LOESUNG|BEISPIEL)\.xlsx$/i.test(name)?"Lösung ansehen":"Aufgabe bearbeiten";
+    const open = document.createElement("a"); open.className="gridcraft-link workbook-open"; open.textContent=/-(LOESUNG|BEISPIEL)\.xlsx$/i.test(name)?"Lösung in GridCraft ansehen":"Aufgabe in GridCraft öffnen";
     const workspace = new URL("werkstatt.html",root); workspace.searchParams.set("file",name); workspace.searchParams.set("from",location.pathname.slice(root.pathname.length)); open.href=workspace.href; a.before(open); open.classList.add("primary-workbook"); const actions=document.createElement("span"); actions.className="workbook-actions"; open.before(actions); actions.append(open,a,original); original.hidden=false; original.removeAttribute("aria-hidden"); original.textContent="ODS herunterladen"; original.title="Mit LibreOffice am PC bearbeiten"; original.setAttribute("download",name.replace(/\.xlsx$/i,".ods")); original.setAttribute("aria-label","Original-Arbeitsmappe für LibreOffice herunterladen");
     a.href = new URL("downloads/xlsx/" + encodeURIComponent(name), root).href;
     a.setAttribute("download", name); a.classList.add("workbook-download"); a.setAttribute("aria-label",name+" herunterladen"); a.title="XLSX-Datei herunterladen"; a.textContent="XLSX herunterladen";
@@ -263,6 +263,6 @@ document.addEventListener("DOMContentLoaded", async ()=>{
 
 /* Jahrgangsneutrale Bezeichnungen statt der alten Zählung (läuft nach der Sprachhilfe). */
 (function(){
- const fix=()=>{if(!/\/(k8|k9|extra)\//.test(location.pathname))return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue.replace(/Klasse 8(?= ·|:)/g,"Grundlagen").replace(/Klasse 9(?= ·|:)/g,"Aufbau").replace(/Calc-Wörter/g,"Tabellen-Wörter");if(t!==n.nodeValue)n.nodeValue=t;}};
+ const fix=()=>{if(!/\/(k8|k9|extra)\//.test(location.pathname))return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue.replace(/Klasse 8(?= ·|:)/g,"Grundlagen").replace(/Klasse 9(?= ·|:)/g,"Aufbau").replace(/Calc-Wörter/g,"Tabellen-Wörter").replace(/Jetzt in LibreOffice Calc/g,"Jetzt in GridCraft").replace(/weiter in Calc\b/g,"weiter in GridCraft").replace(/In LibreOffice Calc ziehst/g,"In GridCraft ziehst");if(t!==n.nodeValue)n.nodeValue=t;}};
  document.addEventListener("DOMContentLoaded",()=>setTimeout(fix,0));document.addEventListener("i18n-ready",fix);
 })();
