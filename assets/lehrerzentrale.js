@@ -13,7 +13,7 @@ function settings(){return {mode:controls.mode?.value||"full",level:controls.lev
 const entry=id=>ctx.structure.entries.find(e=>e.id===id);
 const moduleFor=e=>ctx.modules.find(m=>m.id===e?.module);
 function select(parent,title,name,values,initial){const l=mk("label",title,parent),s=mk("select","",l);s.id="teacher-"+name;for(const [v,t] of Object.entries(values)){const o=mk("option",t,s);o.value=v}s.value=initial;controls[name]=s;s.onchange=()=>{ctx.updateAssignment();renderPreview()};return s}
-function jump(id){const e=entry(id);if(!e)return;ctx.g.value=e.grade;ctx.fillUnits(e.id);renderPreview();$("zuweisen").scrollIntoView({block:"start"});}
+function jump(id){const e=entry(id);if(!e)return;ctx.g.value=e.grade;ctx.fillUnits(e.id);ctx.unit.value=e.id;ctx.updateAssignment();renderPreview();$("zuweisen").scrollIntoView({block:"start"});}
 function record(e){recent=[e.id,...recent.filter(id=>id!==e.id)].slice(0,6);save(recentkey,recent);renderQuick()}
 function renderQuick(){const n=$("teacher-quick");n.replaceChildren();if(!favorites.length&&!recent.length)return;for(const [title,ids] of [["Favoriten",favorites],["Zuletzt geöffnet",recent]]){const valid=ids.filter(id=>entry(id));if(!valid.length)continue;mk("strong",title,n);const row=mk("div","",n,"teacher-actions");for(const id of valid){const e=entry(id);btn(e.number+" "+e.title,row,()=>jump(id))}}}
 function renderPreview(){const e=entry(ctx.unit.value);if(!e)return;const m=moduleFor(e);const n=$("teacher-preview");n.replaceChildren();n.className="teacher-preview";
@@ -21,7 +21,7 @@ function renderPreview(){const e=entry(ctx.unit.value);if(!e)return;const m=modu
  if(!subject){controls.mode.value="full";controls.level.value="standard";ctx.updateAssignment()}
  const o=settings(),left=mk("div","",n),right=mk("div","",n);
  mk("h3",e.number+" · "+e.title,left);mk("p",m?m.fach+" · Richtwert "+m.dauer+" Min.":"Tabellenkalkulation · keine geprüfte Zeitangabe",left);
- if(m){const status=ctx.status.eintraege[m.id];mk("p",status?.status==="geprueft"?"Fachlich geprüft: "+status.von:"Entwurf · fachliche Prüfung erforderlich",left,"note");mk("strong","Lernziel",left);mk("p",m.lernziel,left);mk("strong","Vorwissen",left);mk("p",m.vorwissen,left);link(m.bezug,m.quelle,left);
+ if(m){const status=ctx.status?.eintraege?.[m.id];mk("p",status?.status==="geprueft"?"Fachlich geprüft: "+status.von:"Entwurf · fachliche Prüfung erforderlich",left,"note");mk("strong","Lernziel",left);mk("p",m.lernziel,left);mk("strong","Vorwissen",left);mk("p",m.vorwissen,left);link(m.bezug,m.quelle,left);
  const d=mk("details","",left);mk("summary","Erwartungshorizont und typische Fehler",d);mk("p",m.loesung,d);mk("p",m.typische_fehler,d);const row=mk("div","",left,"teacher-actions");link("Lehrerfassung (PDF)","downloads/lehrer/"+m.id+".pdf",row);link("XLSX","downloads/fach/"+m.id+".xlsx",row);link("ODS","downloads/fach/"+m.id+".ods",row);
  if(o.minutes<m.dauer&&["full","practice","transfer"].includes(o.mode))mk("p","Zeit reicht voraussichtlich nicht für die vollständige Bearbeitung. Wähle einen Ausschnitt oder mehr Zeit.",left,"note");
  }else{mk("p",e.description,left);mk("p","Für diese Bestandslektion ist nur der vollständige Lernpfad verfügbar.",left,"note")}
@@ -29,7 +29,7 @@ function renderPreview(){const e=entry(ctx.unit.value);if(!e)return;const m=modu
  for(const phase of TKSUnterricht.phases(e,m,o)){const p=mk("div","",right,"teacher-phase");mk("strong",phase.min+" Min. · "+phase.title,p);mk("p",phase.text,p)}
  const actions=mk("div","",right,"teacher-actions");
  btn(favorites.includes(e.id)?"Favorit entfernen":"Als Favorit merken",actions,()=>{favorites=favorites.includes(e.id)?favorites.filter(id=>id!==e.id):[...favorites,e.id];if(!save(favkey,favorites))alert("Speichern im Browser nicht möglich.");renderQuick();renderPreview()});
- btn("Zum Paket hinzufügen",actions,()=>{items.push({id:e.id,note:ctx.note.value.trim(),...o});persist();renderPackages()});
+ btn("Zum Paket hinzufügen",actions,()=>{if(items.length>=100){alert("Ein Paket kann höchstens 100 Aufgaben enthalten.");return;}items.push({id:e.id,note:ctx.note.value.trim().slice(0,1000),...o});persist();renderPackages()});
  btn("Plan drucken",actions,()=>{document.body.classList.add("teacher-print");window.print();document.body.classList.remove("teacher-print")});
  if(m){const a=link("Präsentieren",TKSUnterricht.url(e,"",{...o,mode:"present"}).href,actions);a.target="_blank";a.rel="noopener noreferrer"}
 }
