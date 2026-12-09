@@ -6,7 +6,7 @@ const structure=JSON.parse(await fs.readFile('assets/kursstruktur.json','utf8'))
 const modules=JSON.parse(await fs.readFile('assets/lehrplan-module.json','utf8'));
 const langs=['en','fr','es','uk','ru','tr','pl','ro','bs','sq','vi','ar','fa'];
 const norm=s=>String(s).replace(/\s+/g,' ').trim();
-const results=[],failures=[],errors=[],external=[],animationResults=[];
+const results=[],failures=[],errors=[],external=[],animationResults=[],coverage=[];
 const correct={nu5:1,m6:0,nu7:2,m7:1,m8f:1,m8z:1,ph8:1,m9:0,inf9:1,m10:0,ph10:0,m11:1};
 const browser=await chromium.launch();
 const context=await browser.newContext({locale:'de-DE',viewport:{width:1280,height:850}});
@@ -124,11 +124,26 @@ try{
    }
   }
  }
+ // Report untranslated prose separately, so a green smoke test cannot hide gaps.
+ const gaps=new Map();
+ for(const row of results){
+  for(const raw of row.unmatched){
+   const de=norm(raw);
+   if(de.length<12||!/[A-Za-zÄÖÜäöüß]{3}/.test(de)||/^[-+0-9.,:;\s]+$/.test(de))continue;
+   const key=row.entry+'\u0000'+de;
+   if(!gaps.has(key))gaps.set(key,{entry:row.entry,text:de,languages:[]});
+   const item=gaps.get(key);if(!item.languages.includes(row.lang))item.languages.push(row.lang);
+  }
+ }
+ coverage.push(...[...gaps.values()].sort((a,b)=>b.languages.length-a.languages.length||a.entry.localeCompare(b.entry)));
+ console.log('Unmatched prose candidates:',coverage.length);
+ for(const gap of coverage.slice(0,120))console.log('COVERAGE_GAP',JSON.stringify(gap));
  if(errors.length||external.length)failures.push({errors,external:[...new Set(external)]});
  console.log('Checked',results.length,'route/language combinations;',animationResults.length,'animation/language combinations;',failures.length,'failures');
  assert.equal(failures.length,0,JSON.stringify(failures.slice(0,20)));
 }finally{
  await fs.mkdir('kursstruktur-report',{recursive:true});
- await fs.writeFile('kursstruktur-report/sprachhilfe.json',JSON.stringify({results,animationResults,failures,errors,external},null,2));
+ await fs.writeFile('kursstruktur-report/sprachhilfe.json',JSON.stringify({results,animationResults,failures,errors,external,coverage},null,2));
+ await fs.writeFile('kursstruktur-report/uebersetzungsluecken.json',JSON.stringify(coverage,null,2));
  await browser.close();
 }
