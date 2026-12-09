@@ -69,3 +69,7 @@ Die vier Zusatzlektionen 13–16 ergänzen die bestehenden Kurz-Checks um verän
 ## Fachmodule der Jahrgangsstufen 5–11
 
 Alle zwölf Fachmodule erhalten ein fachlich eigenes, vierstufiges, klickgesteuertes Beispiel im ersten Register: Beobachtung, Rechenidee, Variation und Übertragung auf die Arbeitsmappe. Ein freiwilliger Kurz-Check mit erklärender Rückmeldung schließt die Animation ab. Zufallsexperimente verwenden die vorgegebenen Beispielwerte als Ausgangspunkt und ergänzen lokal erzeugte Zufallswerte. Die Modellanimationen sind idealisiert und keine realen Messungen. Die vorhandenen Lehrplanbezüge und Kennzeichnungen als ergänzende Anwendung bleiben unverändert; eine neue vollständige fachliche Lehrplanabnahme ist damit nicht erfolgt.
+
+## Sprachhilfe (DaZ)
+
+Deutsch bleibt die verbindliche Originalfassung. Lokale Wörterbücher aus der Vorlage werden als ergänzende Klartextübersetzung angezeigt, nicht als Ersatz für HTML oder interaktive Übungen. Die Sprachwahl verzichtet auf Nationalflaggen. Die KI-Übersetzungen sind nicht zuverlässig durch Tobias Schmidbauer sprachlich überprüfbar; Fehler sind möglich. Nicht übersetzte Texte bleiben deutsch. Keine automatische Übersetzung individueller Arbeitsaufträge, keine externe API. Übersetzungen sollen sachlich, altersgerecht und frei von kulturellen Zuschreibungen sein; eine muttersprachliche Prüfung bleibt erforderlich.
