@@ -32,7 +32,7 @@ function mount(parent,mod){
  const s=specs[mod.id];if(!s)return false;
  const box=el("div",undefined,"anim fach-animation junior-animation"),say=el("p",s.title,"anim-say"),p=document.createElementNS(ns,"svg");p.setAttribute("viewBox","0 0 640 300");p.setAttribute("role","img");p.setAttribute("aria-label",s.title);
  const controls=el("div",undefined,"fach-controls"),status=el("p",undefined,"fach-values"),sheet=el("p",undefined,"fach-sheet"),nav=el("div",undefined,"anim-ctl"),dots=el("span",undefined,"anim-dots"),next=el("button","▶ Start","btn anim-btn");
- next.type="button";sheet.append("In GridCraft: ",el("code",s.code));for(let i=0;i<4;i++)dots.append(el("i"));nav.append(dots,next);
+ next.type="button";sheet.append(el("span","In GridCraft:","anim-part")," ",el("code",s.code));for(let i=0;i<4;i++)dots.append(el("i"));nav.append(dots,next);
  let stage=-1,data=s.init?s.init():null;
  const inputs=s.controls.map(([name,min,max,step,v])=>{const l=el("label",name+" "),out=el("output",fmt(v)),input=el("input");input.type="range";Object.assign(input,{min,max,step,value:v});input.setAttribute("aria-label",name);input.oninput=()=>{out.textContent=fmt(+input.value);render()};l.append(out,input);controls.append(l);return {input,out,initial:v,l}});
  const quiz=el("div",undefined,"fach-mini-check");quiz.hidden=true;
