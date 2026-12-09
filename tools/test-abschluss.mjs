@@ -57,7 +57,7 @@ try{
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
   assert(!overflow,'course overflow '+size.width);
   await page.screenshot({path:'kursstruktur-report/mobil-'+size.width+'.png',fullPage:true});
-  await teacher();assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)),'teacher overflow '+size.width);
+  await teacher();const over=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),r:Math.round(e.getBoundingClientRect().right),w:Math.round(e.getBoundingClientRect().width)})).filter(e=>e.r>innerWidth+2).slice(0,25)}));assert(over.scroll<=over.width+2,'teacher overflow '+JSON.stringify(over));
   checks.push('Responsive Chromium '+size.width+' px');
  }
  // Repeat the exact previously visited route with its cached translation assets offline.
