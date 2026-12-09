@@ -16,7 +16,7 @@ async function open(e,note=''){
  await page.waitForURL(u=>u.pathname.endsWith(e.kind==='fachaufgabe'?'/aufgabe.html':'/'+e.path)&&u.searchParams.get('einheit')===e.id);
  await page.waitForFunction(n=>document.title.startsWith(n+' '),e.number);
  assert((await page.locator('h1').innerText()).startsWith(e.number+' '));
- if(e.kind==='fachaufgabe')await page.locator('#context').getByText('Jahrgangsstufe '+e.grade,{exact:false}).waitFor();
+ if(e.kind==='fachaufgabe')await page.waitForFunction(g=>document.querySelector('#context')?.textContent.includes('Jahrgangsstufe '+g),e.grade);
  else await page.locator('#course-path').getByText('← Jahrgangsstufe '+e.grade,{exact:true}).waitFor();
  if(note)assert.equal(await page.locator('.zuweisung p').innerText(),note);
  report.push({id:e.id,number:e.number,ok:true});
@@ -42,6 +42,18 @@ try{
  await open(e);await page.locator('#lernen-schritte .reg-tabs').waitFor();
  assert.equal(await page.locator('.reg-panel:not([hidden])').count(),1);
  assert(await page.locator('#reg-tab-kurz-check').isDisabled());
+ await page.locator('.reg-panel:not([hidden]) .reg-next button').click();
+ await page.locator('.reg-panel:not([hidden]) .reg-next button').click();
+ await page.locator('#kurz-check .choices').nth(0).locator('button').nth(0).click();
+ await page.locator('#kurz-check .choices').nth(1).locator('button').nth(1).click();
+ await page.locator('#kurz-check .btn-row button').click();
+ await page.locator('#kurz-check .reg-next button').click();
+ const extra=page.locator('.reg-panel:not([hidden]) a.workbook-open');
+ assert((await extra.getAttribute('href')).includes('fachdatei=extra-14-diagramme-pruefen.xlsx'));
+ await extra.click();
+ await page.waitForFunction(()=>!document.querySelector('#restart').disabled,{},{timeout:120000});
+ assert(await page.locator('#error').isHidden());
+
  // Teacher assignment with UTF-8 / special characters; fragment remains local.
  await page.goto(root+'/lehrkraefte.html');
  await page.locator('#assignment-grade').selectOption('9');
@@ -50,7 +62,7 @@ try{
  await page.locator('#assignment-note').fill(note);
  const link=await page.locator('#assignment-url').inputValue();
  const url=new URL(link);assert.equal(url.searchParams.get('id'),'j9-m9');assert.equal(new URLSearchParams(url.hash.slice(1)).get('auftrag'),note);
- await page.goto(link);await page.locator('#title').getByText('9.7 Heron-Verfahren').waitFor();
+ await page.goto(link);await page.waitForFunction(()=>document.querySelector('#title')?.textContent==='9.7 Heron-Verfahren');
  assert.equal(await page.locator('.zuweisung p').innerText(),note);
  assert.equal(await page.locator('.reg-panel:not([hidden])').count(),1);
  await page.locator('.reg-panel:not([hidden]) .reg-next button').click();
@@ -58,11 +70,12 @@ try{
  const map=page.locator('.reg-panel:not([hidden]) a.workbook-open');
  assert(await map.isVisible());
  await map.click();
- await page.locator('#course-context').getByText('9.7 · Jahrgangsstufe 9').waitFor();
- await page.locator('.work-step strong').getByText('Schritt 1 von 5').waitFor();
+ await page.waitForFunction(()=>document.querySelector('#course-context')?.textContent==='9.7 · Jahrgangsstufe 9');
+ await page.waitForFunction(()=>document.querySelector('.work-step strong')?.textContent==='Schritt 1 von 5');
  await page.locator('.work-step button').last().click();
- await page.locator('.work-step strong').getByText('Schritt 2 von 5').waitFor();
+ await page.waitForFunction(()=>document.querySelector('.work-step strong')?.textContent==='Schritt 2 von 5');
  assert((await page.locator('#back').getAttribute('href')).includes('einheit=j9-m9'));
+ await page.waitForFunction(()=>!document.querySelector('#restart').disabled,{},{timeout:120000});
  assert.equal(await page.locator('#error').isHidden(),true);
  // Confirm there is no remote application request and no request URL contains the note.
  assert(requests.every(u=>u.startsWith(root)||u.startsWith('data:')||u.startsWith('blob:')),JSON.stringify(requests.filter(u=>!u.startsWith(root))));
