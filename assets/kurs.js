@@ -217,6 +217,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     a.setAttribute("download", name); a.classList.add("workbook-download"); a.setAttribute("aria-label",name+" herunterladen"); a.title="XLSX-Datei herunterladen"; a.textContent="XLSX herunterladen";
     a.querySelectorAll("small").forEach(s => {s.textContent = s.textContent.replace(/\.ods/g, ".xlsx");});
   }
+  document.dispatchEvent(new Event("tks-links-ready"));
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -260,10 +261,66 @@ document.addEventListener("DOMContentLoaded", async ()=>{
  }
  main.append(section);
  const link=el("a","Fachanwendungen dieser Lektion",main.querySelector(".gridcraft-note")||main,"gym-jump");link.href="#fachtransfer";
+ document.dispatchEvent(new Event("tks-links-ready"));
 });
 
-/* Jahrgangsneutrale Bezeichnungen statt der alten Zählung (läuft nach der Sprachhilfe). */
+/* Jahrgangskontext: alte URLs und Inhalte bleiben, die Kursidentität kommt aus dem Register. */
 (function(){
- const fix=()=>{if(!/\/(k8|k9|extra)\//.test(location.pathname))return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue.replace(/Klasse 8(?= ·|:)/g,"Grundlagen").replace(/Klasse 9(?= ·|:)/g,"Aufbau").replace(/Calc-Wörter/g,"Tabellen-Wörter").replace(/Jetzt in LibreOffice Calc/g,"Jetzt an der Datei").replace(/weiter in Calc\b/g,"weiter an der Datei").replace(/In LibreOffice Calc ziehst/g,"In der Tabellenkalkulation ziehst");if(t!==n.nodeValue)n.nodeValue=t;}};
- document.addEventListener("DOMContentLoaded",()=>setTimeout(fix,0));document.addEventListener("i18n-ready",fix);
+ const src=document.currentScript?.src;if(!src)return;
+ const root=new URL("../",src), path=location.pathname.slice(root.pathname.length);
+ if(!/^(k8|k9|extra)\//.test(path))return;
+ const loaded=new Promise((resolve,reject)=>{const sc=document.createElement("script");sc.src=new URL("assets/kurspfad.js",root);sc.onload=()=>resolve(window.KursPfad);sc.onerror=reject;document.head.append(sc)});
+ const ready=loaded.then(async k=>({k,d:await k.data}));
+ function node(tag,text){const el=document.createElement(tag);if(text)el.textContent=text;return el}
+ async function apply(){
+  try{
+   const {k,d}=await ready;
+   const e=k.current(d), main=document.querySelector("main");if(!main)return;
+   const matches=d.entries.filter(x=>x.path===path);
+   const name=e?e.title:(matches[0]?.title||main.querySelector("h1")?.textContent||"Werkzeug");
+   document.title=(e?e.number+" ":"")+name+" · TKS Lernwerkstatt";
+   const old=main.querySelector(".path");if(old)old.remove();
+   const h=main.querySelector("h1");
+   if(h){let prefix=h.querySelector(".course-number");if(e&&!prefix){prefix=node("span",e.number+" ");prefix.className="course-number";h.prepend(prefix)}}
+   const chip=main.querySelector(".hero .meta .chip");
+   if(chip&&/^(Klasse [89]|Grundlagen|Aufbau)\s*·/.test(chip.textContent))chip.textContent=e?"Jahrgangsstufe "+e.grade:"Jahrgangsübergreifendes Werkzeug";
+   const brand=document.querySelector(".top .brand");if(brand)brand.href=new URL("index.html#"+(e?"j"+e.grade:"mehr"),root).href;
+   let bar=document.getElementById("course-path");if(!bar){bar=node("nav");bar.id="course-path";bar.className="path";main.prepend(bar)}
+   bar.replaceChildren();
+   const back=node("a",e?"← Jahrgangsstufe "+e.grade:"← Werkzeuge");back.href=new URL("index.html#"+(e?"j"+e.grade:"mehr"),root).href;bar.append(back);
+   if(e){
+    const peers=d.entries.filter(x=>x.grade===e.grade), list=node("ol");
+    for(const peer of peers){const li=node("li");const a=node(peer.id===e.id?"span":"a",peer.number);a.title=peer.title;if(peer.id===e.id){li.className="now";a.setAttribute("aria-current","step")}else a.href=k.url(peer).href;li.append(a);list.append(li)}bar.append(list);
+    const copy=node("button","Link kopieren");copy.type="button";copy.className="btn";copy.onclick=()=>k.copy(k.url(e,k.note()).href,copy);bar.append(copy);
+   }else if(matches.length){
+    const p=node("span","Jahrgang auswählen: ");for(const peer of matches){const a=node("a",peer.number+" · Klasse "+peer.grade);a.href=k.url(peer,k.note()).href;p.append(a," ")}bar.append(p);
+   }
+   for(const a of main.querySelectorAll('a[href]')){
+    const u=new URL(a.href,root);
+    if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname))continue;
+    const rel=u.pathname.slice(root.pathname.length);
+    if(rel==="index.html"&&/^#(?:j\d+|k\d+|zusatz)$/.test(u.hash)&&e){a.href=new URL("index.html#j"+e.grade,root).href;continue}
+    if(rel==="werkstatt.html"&&e){
+     const mint=u.searchParams.get("mint"), module=d.entries.find(x=>x.module===mint&&mint);
+     if(module){a.href=k.url(module).href;continue}
+     u.searchParams.set("einheit",e.id);u.searchParams.set("grade",e.grade);
+     if(k.note())u.hash=new URLSearchParams({auftrag:k.note()}).toString();
+     a.href=u.href;continue;
+    }
+    const match=d.entries.find(x=>x.path===rel&&e&&x.grade===e.grade);
+    if(match&&rel!==path)a.href=k.url(match).href;
+   }
+   if(e){
+    const bar=main.querySelector(".reg-tabs");
+    if(bar){let n=bar.querySelector(".reg-nr");if(!n){n=node("span");n.className="reg-nr";n.setAttribute("aria-hidden","true");bar.append(n)}n.textContent=e.number;}
+    k.assignment(main);
+    const foot=main.querySelector("#fachtransfer");if(foot){for(const article of foot.querySelectorAll(".gym-exercise")){const p=article.querySelector(".gym-meta");if(p&&!p.textContent.includes("Jahrgangsstufe "+e.grade+" ·"))article.hidden=true}}
+   }else{for(const n of main.querySelectorAll(".reg-nr"))n.hidden=true}
+   const w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);let n;
+   while((n=w.nextNode())){const t=n.nodeValue.replace(/Calc-Wörter/g,"Tabellen-Wörter").replace(/Jetzt in LibreOffice Calc/g,"Jetzt an der Datei").replace(/weiter in Calc\b/g,"weiter an der Datei");if(t!==n.nodeValue)n.nodeValue=t}
+  }catch(e){console.warn("Kurskontext:",e)}
+ }
+ document.addEventListener("DOMContentLoaded",apply);document.addEventListener("i18n-ready",apply);
+ // Workbook links and transfer cards are generated asynchronously by the original integration.
+ document.addEventListener("tks-links-ready",apply);
 })();
