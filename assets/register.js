@@ -14,7 +14,10 @@
    */
   function Register(box, opts = {}) {
     const store = window.Kurs.store;
-    const key = "register:" + (opts.key || location.pathname);
+    const context=new URLSearchParams(location.search).get("einheit");
+    const contextual=/^j(?:[5-9]|1[012])-[a-z0-9-]+$/.test(context||"");
+    const identity=contextual?context:(opts.key||location.pathname);
+    const key = "register:" + identity;
     const panels = Array.from(box.children).filter((e) => e.matches("section"));
     const wait = new Set(panels.filter((p) => p.hasAttribute("data-wait")).map((p) => p.id));
     let saved = {};
@@ -30,7 +33,7 @@
       const last = panels[panels.length - 1].id;
       const fertig = reached === panels.length - 1 && done.has(last);
       store.set(key, JSON.stringify({ reached, done: [...done].filter((id) => wait.has(id)), n: panels.length, fertig }));
-      if (opts.key) store.set("calc-zuletzt", opts.key);
+      if (opts.key || contextual) store.set("calc-zuletzt", identity);
     };
     const hadState = store.get(key) !== null;
 
@@ -63,7 +66,7 @@
       const nb = document.createElement("button");
       nb.type = "button";
       nb.className = "btn";
-      nb.textContent = last ? T("Weiter zu den Übungen in Calc ↓") : T("Weiter →");
+      nb.textContent = last ? (opts.lastLabel || T("Weiter zur Arbeitsmappe ↓")) : T("Weiter →");
       nb.addEventListener("click", () => {
         if (last) {
           const after = opts.after && document.getElementById(opts.after);
@@ -79,7 +82,7 @@
       return { b, nav, p };
     });
     bar.append(...tabs.map((t) => t.b));
-    if (opts.nr) {   // Lektionsnummer rechts im Balken: Die Lehrkraft sieht im Vorbeigehen, ob die richtige Lektion offen ist
+    if (opts.nr && !contextual || opts.nr && opts.key===identity) {   // Lektionsnummer rechts im Balken: Die Lehrkraft sieht im Vorbeigehen, ob die richtige Lektion offen ist
       const nr = document.createElement("span");
       nr.className = "reg-nr";
       nr.textContent = opts.nr;
