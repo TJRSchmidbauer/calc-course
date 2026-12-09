@@ -36,5 +36,15 @@
   "Kondensatoraufladung": "Carga de un condensador",
   "Passt U(t) = U∞·(1 − e^(−t/τ))? Bestimmt U∞ und τ und berechnet, nach welcher Zeit 99 % der Endspannung erreicht sind.": "¿Se ajusta U(t) = U∞·(1 − e^(−t/τ))? Determina U∞ y τ y calcula el tiempo para alcanzar el 99 % de la tensión final.",
   "Elektromagnetische Schwingung": "Oscilación electromagnética",
-  "Bestimmt Amplitude und Periodendauer, daraus die Frequenz. Welche Induktivität gehört nach der Thomson-Gleichung zu C = 10 µF?": "Determina amplitud y período, y luego frecuencia. ¿Qué inductancia corresponde a C = 10 µF según la ecuación de Thomson?"
+  "Bestimmt Amplitude und Periodendauer, daraus die Frequenz. Welche Induktivität gehört nach der Thomson-Gleichung zu C = 10 µF?": "Determina amplitud y período, y luego frecuencia. ¿Qué inductancia corresponde a C = 10 µF según la ecuación de Thomson?",
+  "Darum geht es": "De qué trata",
+  "Deine Aufgabe": "Tu tarea",
+  "Jetzt in GridCraft": "Ahora en GridCraft",
+  "Überprüfe dein Ergebnis": "Comprueba tu resultado",
+  "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.": "Ajustar un modelo con fundamento físico a datos de ejemplo, interpretar los parámetros con sus unidades y evaluar los residuos.",
+  "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.": "Crea un gráfico de dispersión XY con las columnas A y B. Formula una hipótesis de modelo.",
+  "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.": "Examina la fórmula del modelo en C2 y los parámetros en H. Copia C2:E2 hasta la última fila de mediciones.",
+  "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.": "Añade los valores del modelo como segunda serie de datos y observa los residuos.",
+  "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.": "Ajusta los parámetros libres para reducir la suma de cuadrados de los errores; en la regresión lineal, comprueba los valores determinados automáticamente.",
+  "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt.": "Compara con el laboratorio de curvas y justifica físicamente por qué el modelo solo es válido bajo ciertas condiciones."
 }
