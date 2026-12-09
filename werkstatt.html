@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TKS Lernwerkstatt · Arbeitsfläche</title><link rel="stylesheet" href="assets/kurs.css?v=20261209-layout"><link rel="stylesheet" href="assets/ts-theme.css?v=20261209-layout"><style>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TKS Lernwerkstatt · Arbeitsfläche</title><link rel="icon" type="image/svg+xml" href="favicon.svg?v=spreadsheet20261209"><link rel="stylesheet" href="assets/kurs.css?v=20261209-layout"><link rel="stylesheet" href="assets/ts-theme.css?v=20261209-layout"><style>
 body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line)}.toolbar button,.toolbar a{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none;cursor:pointer}.toolbar button:disabled{opacity:.5;cursor:default}.filename{flex:1;min-width:120px;overflow-wrap:anywhere;font-size:14px}#status{padding:5px 12px;font-size:13px;background:var(--surface-2)}iframe{flex:1;min-height:0;width:100%;border:0}#error{padding:20px}#error[hidden]{display:none}
 .ai-info{font-size:13px;position:relative}.ai-info summary{cursor:pointer;padding:8px;min-height:44px;display:flex;align-items:center}.ai-info[open] p{position:absolute;top:100%;left:0;z-index:10;width:min(320px,75vw);padding:12px;background:var(--surface,#FBF4EC);color:var(--text,#2E2A28);border:1px solid var(--line,#cbbcb0);border-radius:8px;margin:0}
 #mint-task{background:#FBF4EC;color:#2E2A28;border-bottom:1px solid #D9C9BD;padding:8px 14px;max-height:24dvh;overflow:auto;flex-shrink:0}#mint-task summary{cursor:pointer;font-weight:600;padding:5px 0}#mint-task p{margin:6px 0;max-width:95ch}#mint-task ol{padding-left:24px;margin:6px 0}#mint-task li{margin:3px 0}#mint-task details{border-top:1px solid #D9C9BD;margin-top:8px}#mint-task .task-kicker{font-size:12px;color:#A0502C}#mint-task .task-intro{font-weight:600}
@@ -75,9 +75,9 @@ const manifest=await fetch("editor-manifest.json").then(r=>{if(!r.ok)throw Error
 if(!/^editor\/[\w./-]+\.html$/.test(manifest.entry)||manifest.entry.includes(".."))throw Error("Ungültiger Editorpfad");
 if(mint){const modules=await fetch("assets/lehrplan-module.json").then(r=>{if(!r.ok)throw Error("Modul fehlt");return r.json();});const m=modules.find(x=>x.id===mint);if(!m)throw Error("Unbekanntes Modul");original=window.mintWorkbook(m.daten,{formulas:m.formeln||{}});$("filename").textContent=m.titel;
 const task=document.createElement("details");task.id="mint-task";task.open=true;
-const title=document.createElement("summary");title.textContent=(courseEntry?courseEntry.number+" ":"")+m.titel+" · Arbeitsauftrag und Hilfen";task.append(title);
+const title=document.createElement("summary");title.textContent=(courseEntry?courseEntry.number+" ":"")+m.titel;task.append(title);
 function para(parent,value,cls){if(!value)return;const p=document.createElement("p");if(cls)p.className=cls;p.textContent=value;parent.append(p);}
-function fold(label,value){if(!value)return;const d=document.createElement("details"),t=document.createElement("summary");t.textContent=label;d.append(t);para(d,value);task.append(d);}
+function fold(label,value){if(!value)return;const d=document.createElement("details"),t=document.createElement("summary");t.textContent=label;d.append(t);for(const part of Array.isArray(value)?value:[value])para(d,part);task.append(d);}
 para(task,m.fach+" · Jahrgangsstufe "+m.klasse+(m.dauer?" · ca. "+m.dauer+" min":""),"task-kicker");
 para(task,m.auftrag,"task-intro");
 if(m.schritte?.length){
@@ -88,14 +88,14 @@ if(m.schritte?.length){
  function show(){label.textContent="Schritt "+(index+1)+" von "+m.schritte.length;body.textContent=m.schritte[index];prev.disabled=index===0;next.disabled=index===m.schritte.length-1;try{localStorage.setItem(key,String(index))}catch(e){}}
  prev.onclick=()=>{index=Math.max(0,index-1);show()};next.onclick=()=>{index=Math.min(m.schritte.length-1,index+1);show()};show();
 }
-fold("Worum geht es?",[m.idee,m.lernziel,m.vorwissen,m.beispieltyp].filter(Boolean).join(" "));
+fold("Worum geht es?",[m.idee,m.lernziel,m.vorwissen,m.beispieltyp].filter(Boolean));
 fold("Tipp / Vorgehensweise",m.hinweis);fold("Typische Stolperstellen",m.typische_fehler);fold("Musterlösung / Selbstkontrolle",m.loesung);fold("Vertiefung",m.transfer);
-if(KursPfad.note()){const p=document.createElement("p");p.textContent="Dein Arbeitsauftrag: "+KursPfad.note();p.style.whiteSpace="pre-wrap";title.after(p);}status.after(task);}else if(fachdatei){
+if(KursPfad.note()){const p=document.createElement("p");p.textContent="Dein Arbeitsauftrag: "+KursPfad.note();p.style.whiteSpace="pre-wrap";p.dataset.noSprachhilfe="";title.after(p);}status.after(task);}else if(fachdatei){
  const allowed=/^extra-(13-datenfluss|14-diagramme-pruefen|15-tabelle-sinnvoll|16-punktwolke)\.xlsx$/;
  if(!allowed.test(fachdatei)||!courseEntry||courseEntry.path!=="extra/"+fachdatei.slice(6).replace(/\.xlsx$/,".html"))throw Error("Unbekannte Fachdatei");
  original=await fetch("downloads/fach/"+encodeURIComponent(fachdatei)).then(r=>{if(!r.ok)throw Error("Fachdatei fehlt");return r.arrayBuffer()});$("filename").textContent=courseFilename(name);
 }else if(name){const files=await fetch("downloads/xlsx-manifest.json").then(r=>{if(!r.ok)throw Error("Dateiliste fehlt");return r.json();});if(!files.files.includes(name)||! /^[\w.-]+\.xlsx$/.test(name))throw Error("Unbekannte Arbeitsmappe");original=await fetch("downloads/xlsx/"+encodeURIComponent(name)).then(r=>{if(!r.ok)throw Error("Arbeitsmappe fehlt");return r.arrayBuffer();});$("filename").textContent=courseFilename(name);}
-if(courseEntry&&KursPfad.note()&&!mint){const task=document.createElement("details");task.id="mint-task";task.open=true;const sum=document.createElement("summary");sum.textContent="Dein Arbeitsauftrag";task.append(sum);const p=document.createElement("p");p.textContent=KursPfad.note();p.style.whiteSpace="pre-wrap";task.append(p);status.after(task);}
+if(courseEntry&&KursPfad.note()&&!mint){const task=document.createElement("details");task.id="mint-task";task.open=true;const sum=document.createElement("summary");sum.textContent="Dein Arbeitsauftrag";task.append(sum);const p=document.createElement("p");p.textContent=KursPfad.note();p.style.whiteSpace="pre-wrap";p.dataset.noSprachhilfe="";task.append(p);status.after(task);}
 frame.src=manifest.entry+"?host=parent"+(manifest.formulaLocale==="de"?"&lang=de":"");
 if(manifest.formulaLocale==="de"){const hint=document.createElement("span");hint.textContent=" · Deutsche Formeln: SUMME, WENN, Dezimalkomma, Semikolon";hint.id="formula-language";$("filename").after(hint);hint.style.fontSize="12px";}
 setTimeout(()=>{if(!ready)status.textContent="Editor lädt noch. Falls er nicht startet, öffne ihn direkt über die Kursseite.";},20000);
