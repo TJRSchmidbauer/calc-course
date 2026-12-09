@@ -103,7 +103,7 @@ async function change(code){
  for(const b of inserted.values())b.remove();inserted.clear();clearLegends();dict={};
  const note=document.getElementById("sprachhilfe-hinweis"),local=note.querySelector("[data-local]");
  note.hidden=code==="de";note.open=code!=="de";local.textContent=code==="de"?"":langs[code][1];local.lang=code;local.dir=["ar","fa"].includes(code)?"rtl":"ltr";
- if(code!=="de"){const sets=await Promise.all([load(code,"common"),load(code,page),load(code,"fachhilfe"),load(code,"fach-ui"),load(code,"fach-animation"),load(code,"fach-junior"),load(code,"fach-junior-2"),load(code,"fach-junior-3"),load(code,"fach-kurs"),load(code,"fach-extra-demos"),load(code,"fach-extra-1"),load(code,"fach-extra-2")]);if(ticket!==generation)return;dict=Object.assign({},...sets);literalKeys=new Set(sets.slice(2).flatMap(d=>Object.keys(d)));prepare()}
+ if(code!=="de"){const sets=await Promise.all([load(code,"common"),load(code,page),load(code,"fachhilfe"),load(code,"fach-ui"),load(code,"fach-animation"),load(code,"fach-junior"),load(code,"fach-junior-2"),load(code,"fach-junior-3"),load(code,"fach-kurs"),load(code,"fach-extra-demos"),load(code,"fach-extra-1"),load(code,"fach-extra-2"),load(code,"fach-extra-3")]);if(ticket!==generation)return;dict=Object.assign({},...sets);literalKeys=new Set(sets.slice(2).flatMap(d=>Object.keys(d)));prepare()}
  loading=false;refresh();window.I18N.ready=true;document.dispatchEvent(new CustomEvent("sprachhilfe-ready",{detail:{lang}}));
 }
 function init(){
