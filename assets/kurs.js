@@ -8,18 +8,24 @@
 
   const T = (x) => (window.T ? window.T(x) : x);   // Sprachhilfe (i18n.js), falls geladen
 
-  /* Hell / Dunkel */
-  const saved = store.get("calc-theme");
-  if (saved) document.documentElement.dataset.theme = saved;
-  document.addEventListener("click", (ev) => {
-    const b = ev.target.closest(".theme-btn");
-    if (!b) return;
-    const dark = document.documentElement.dataset.theme
-      ? document.documentElement.dataset.theme === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    store.set("calc-theme", next);
+  /* Compact theme switch: the icon indicates the mode that will be activated. */
+  const media=window.matchMedia("(prefers-color-scheme: dark)");
+  const saved=store.get("calc-theme");
+  if(saved==="dark"||saved==="light")document.documentElement.dataset.theme=saved;
+  const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":media.matches;
+  function syncTheme(){
+    const dark=isDark(),label=dark?"Zum Hellmodus wechseln":"Zum Dunkelmodus wechseln";
+    for(const b of document.querySelectorAll(".theme-btn")){
+      b.setAttribute("aria-label",label);b.title=label;
+      b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>':'<path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/>')+'</svg>';
+    }
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",syncTheme);else syncTheme();
+  if(media.addEventListener)media.addEventListener("change",syncTheme);else if(media.addListener)media.addListener(syncTheme);
+  document.addEventListener("click",ev=>{
+    if(!ev.target.closest(".theme-btn"))return;
+    const next=isDark()?"light":"dark";
+    document.documentElement.dataset.theme=next;store.set("calc-theme",next);syncTheme();
   });
 
   /** Rückmeldung in einem .fb-Element anzeigen. kind: ok | hint | info */
