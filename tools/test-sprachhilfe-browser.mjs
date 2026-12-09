@@ -63,6 +63,28 @@ async function verifyAnimation(e,lang){
  }
  animationResults.push({id:e.id,lang,stages,quiz:Object.hasOwn(correct,e.module)});
 }
+async function verifyRegression(path,lang){
+ const curve=path.endsWith('12-physik-regression.html');
+ if(!curve&&!path.endsWith('11-regression.html'))return;
+ const file=curve?'fach-extra-4':'fach-extra-3';
+ const dictionary=JSON.parse(await fs.readFile('assets/i18n/'+lang+'/'+file+'.json','utf8'));
+ const pattern=curve?'Fehlerquadratsumme: {} · a = {} · Parameter = {}':'Fehlerquadratsumme: {}';
+ const stat=page.locator(curve?'#stats':'#sse');
+ if(curve){
+  const selection=page.locator('#model');
+  await selection.selectOption('linear');
+  const label=await selection.locator('option[value=linear]').textContent();
+  if(dictionary['Linear: a·x+b']!=='Linear: a·x+b')assert(label.includes(dictionary['Linear: a·x+b']),lang+' translated model option');
+  assert.equal(await selection.inputValue(),'linear');
+ }else{
+  await page.locator('#m').evaluate(n=>{n.value='-1';n.dispatchEvent(new Event('input',{bubbles:true}))});
+ }
+ await page.locator('#fit').click();
+ await stat.locator('.sprachhilfe-text[lang="'+lang+'"]').first().waitFor();
+ assert(!/NaN|Infinity/.test(await stat.innerText()),lang+' finite regression result');
+ await page.locator('#reset').click();
+ if(!curve)assert(await page.locator('.reg-math math mfrac').count()>=2,'regression and correlation fractions rendered');
+}
 async function record(e,lang,s,required=[]){
  const missing=required.filter(k=>!s.texts.some(t=>(t.de===norm(k)||t.de.endsWith(' '+norm(k)))&&t.lang===lang&&t.tr.trim()));
  const row={entry:e,lang,translated:s.count,unmatched:s.texts.filter(t=>t.de.length>3&&!t.tr).map(t=>t.de),missing};
@@ -79,7 +101,7 @@ try{
   if(e.kind==='fachaufgabe')await page.locator('#lernen .math-formula math').first().waitFor({state:'attached'});
   const m=modules.find(m=>m.id===e.module);
   const fields=m?['titel','lernziel','idee','auftrag','vorwissen','hinweis','loesung','typische_fehler','transfer','beispieltyp'].map(k=>m[k]).filter(Boolean).concat(m.schritte||[]):[];
-  for(const lang of langs){await language(lang);await record(e.id,lang,await inspect(),fields);if(m){try{await verifyAnimation(e,lang)}catch(error){const failure={entry:e.id,lang,animation:String(error)};failures.push(failure);console.log('FAIL',JSON.stringify(failure));const next=page.locator('.fach-animation .anim-btn');for(let i=0;i<4;i++){if(await page.locator('.fach-animation').getAttribute('data-stage')==='3')break;await next.click()}}}}
+  for(const lang of langs){await language(lang);await record(e.id,lang,await inspect(),fields);if(!m&&e.path&&/extra\/(11-regression|12-physik-regression)\.html$/.test(e.path)){try{await verifyRegression(e.path,lang)}catch(error){failures.push({entry:e.id,lang,regression:String(error)});console.log('FAIL',String(error))}}if(m){try{await verifyAnimation(e,lang)}catch(error){const failure={entry:e.id,lang,animation:String(error)};failures.push(failure);console.log('FAIL',JSON.stringify(failure));const next=page.locator('.fach-animation .anim-btn');for(let i=0;i<4;i++){if(await page.locator('.fach-animation').getAttribute('data-stage')==='3')break;await next.click()}}}}
   if(m&&Object.hasOwn(correct,e.module)){const quiz=page.locator('.fach-mini-check');await quiz.locator('.choice').nth(correct[e.module]).click();await quiz.locator('.btn-row button').click();assert.equal(await quiz.locator('.choice.right').count(),1);for(const lang of langs){await language(lang);await quiz.locator('.quiz-why .sprachhilfe-text').first().waitFor();}}
   await language('de');assert.equal(await page.locator('.sprachhilfe-text').count(),0,e.id+' German mode');console.log('Course',e.id,'checked');
  }
