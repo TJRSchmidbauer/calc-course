@@ -12,3 +12,15 @@ for(const lang of langs){
  for(const key of gaps)console.log('  FEHLT: '+key);
 }
 if(missing){console.error(missing+' fehlende oder unveränderte Fachtexte');process.exitCode=1;}
+
+for(const name of ['fach-ui','fach-animation','fach-junior','fach-junior-2','fach-junior-3']){
+ const reference=JSON.parse(await fs.readFile('assets/i18n/en/'+name+'.json','utf8'));
+ const keys=Object.keys(reference);
+ for(const lang of langs){
+  const dict=JSON.parse(await fs.readFile('assets/i18n/'+lang+'/'+name+'.json','utf8'));
+  const invalid=keys.filter(k=>typeof dict[k]!=='string'||!dict[k].trim());
+  const placeholders=keys.filter(k=>typeof dict[k]==='string'&&(k.match(/\{\d*\}/g)||[]).length!==(dict[k].match(/\{\d*\}/g)||[]).length);
+  if(invalid.length||placeholders.length){console.error(lang,name,{invalid,placeholders});process.exitCode=1;}
+ }
+ console.log(name+': '+keys.length+' × '+langs.length+' checked');
+}

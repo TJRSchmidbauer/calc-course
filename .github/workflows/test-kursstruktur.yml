@@ -33,6 +33,7 @@ on:
       - 'tools/test-kursstruktur.mjs'
       - 'tools/test-fachsprachhilfe.mjs'
       - 'tools/test-sprachhilfe-browser.mjs'
+      - 'tools/test-abschluss.mjs'
       - 'favicon.svg'
       - '.github/workflows/test-kursstruktur.yml'
 permissions:
@@ -91,6 +92,10 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/course-http.log 2>&1 &
           node tools/test-kursstruktur.mjs
+      - name: Teacher, responsive and offline acceptance
+        run: |
+          curl --fail --silent http://127.0.0.1:8765/index.html >/dev/null || (python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/course-http.log 2>&1 & sleep 1)
+          node tools/test-abschluss.mjs
       - name: Browser language matrix
         if: ${{ !cancelled() }}
         run: |
