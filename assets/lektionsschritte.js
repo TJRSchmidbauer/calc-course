@@ -36,7 +36,14 @@ async function init(){
    const check=document.createElement("section");check.className="card";check.id="kurz-check";check.dataset.wait="";
    const h=document.createElement("h2"),num=document.createElement("span");num.className="step-no";h.append(num," Kurz-Check");check.append(h);
    const target=panels.find(p=>p.querySelector('a[href*="downloads/fach/extra-"]'));
-   if(target)box.insertBefore(check,target);else box.append(check);
+   if(target){
+     box.insertBefore(check,target);
+     if(e){const a=document.createElement("a");a.className="gridcraft-link workbook-open";a.textContent="Arbeitsmappe in GridCraft öffnen";
+       const u=new URL("werkstatt.html",root);u.searchParams.set("fachdatei","extra-"+path.split("/").pop().replace(/\.html$/,".xlsx"));u.searchParams.set("einheit",e.id);u.searchParams.set("grade",e.grade);u.searchParams.set("from",path);
+       if(KursPfad.note())u.hash=new URLSearchParams({auftrag:KursPfad.note()}).toString();a.href=u.href;target.querySelector("h2").after(a);
+       for(const f of target.querySelectorAll('a[download]')){const ext=f.href.match(/\.(xlsx|ods)$/i)?.[0];if(ext){f.download=e.number+"-"+path.split("/").pop().replace(/^\d+-/,"").replace(/\.html$/,ext);f.textContent=ext.slice(1).toUpperCase()+" herunterladen"}}
+     }
+   }else box.append(check);
    Kurs.quiz(check,questions,{onDone:()=>Register.done(check.id)});
    // Consistent step numbering for new extras, including the inserted check.
    Array.from(box.children).forEach((p,i)=>{const n=p.querySelector(".step-no");if(n)n.textContent=String(i+1)});
