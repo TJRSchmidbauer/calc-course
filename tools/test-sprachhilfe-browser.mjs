@@ -41,7 +41,11 @@ async function verifyAnimation(e,lang){
    const code=await box.locator('.fach-sheet code').textContent();
    assert(code.trim().startsWith('='),'spreadsheet formula must remain editable German syntax');
    assert.equal(await box.locator('.fach-sheet code .sprachhilfe-text').count(),0);
-   await box.locator('.fach-sheet .sprachhilfe-text').first().waitFor();
+   const hint=e.grade===12?'In GridCraft, Zelle C2:':'In GridCraft:';
+   const ui=JSON.parse(await fs.readFile('assets/i18n/'+lang+'/fach-ui.json','utf8'));
+   // Proper names need not be duplicated when the translation is identical.
+   if(ui[hint]!==hint)await box.locator('.fach-sheet .sprachhilfe-text').first().waitFor();
+   else assert.equal(await box.locator('.fach-sheet .anim-part').innerText(),hint);
    const slider=box.locator('input[type=range]').first();
    await slider.evaluate(n=>{n.value=n.max;n.dispatchEvent(new Event('input',{bubbles:true}))});
    assert(!(await box.locator('.fach-values').innerText()).includes('NaN'));
