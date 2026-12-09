@@ -4,13 +4,14 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}.toolbar{d
 .ai-info{font-size:13px;position:relative}.ai-info summary{cursor:pointer;padding:8px;min-height:44px;display:flex;align-items:center}.ai-info[open] p{position:absolute;top:100%;left:0;z-index:10;width:min(320px,75vw);padding:12px;background:var(--surface,#FBF4EC);color:var(--text,#2E2A28);border:1px solid var(--line,#cbbcb0);border-radius:8px;margin:0}
 #mint-task{background:#FBF4EC;color:#2E2A28;border-bottom:1px solid #D9C9BD;padding:8px 14px;max-height:24dvh;overflow:auto;flex-shrink:0}#mint-task summary{cursor:pointer;font-weight:600;padding:5px 0}#mint-task p{margin:6px 0;max-width:95ch}#mint-task ol{padding-left:24px;margin:6px 0}#mint-task li{margin:3px 0}#mint-task details{border-top:1px solid #D9C9BD;margin-top:8px}#mint-task .task-kicker{font-size:12px;color:#A0502C}#mint-task .task-intro{font-weight:600}
 #safe-entry{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--surface);flex-shrink:0}#safe-entry[hidden]{display:none}#safe-entry label{font-size:13px;font-weight:600}#safe-cell{width:7ch}#safe-input{flex:1;min-width:12ch}#safe-entry input,#safe-entry button{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--surface);color:var(--text);min-height:36px}#safe-entry button{cursor:pointer}#safe-entry small{flex-basis:100%;font-size:12px;color:var(--text)}#safe-entry button:disabled{opacity:.5}
+#mint-task .work-step{border-left:3px solid #E8836B;padding:6px 10px;margin:6px 0}#mint-task .work-step button{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);padding:6px 12px;margin-right:8px;cursor:pointer}#mint-task .work-step button:disabled{opacity:.5}
 </style></head><body>
 <div class="toolbar"><a id="back" href="index.html">← Kurs</a><strong class="ts-logo">ts<span style="color:#E8836B">.</span></strong><details class="ai-info"><summary>KI-Hinweis</summary><p>KI-Hinweis: Bei der Erstellung und Weiterentwicklung der Lernmaterialien und der Programmierung wurde künstliche Intelligenz eingesetzt (Claude von Anthropic und ChatGPT von OpenAI). KI-unterstützte Inhalte können Fehler enthalten. Aufgaben, Lösungen und Berechnungen sollten vor dem Unterrichtseinsatz fachlich geprüft werden. Für die Nutzung der Lernwerkstatt ist kein KI-Dienst erforderlich.</p></details><span class="filename" id="filename">TKS Lernwerkstatt</span><button id="restart" disabled>Aufgabe neu starten</button><button id="download" disabled>Datei erneut herunterladen</button></div>
 <div id="status" role="status" aria-live="polite">Editor wird geladen …</div><div id="error" hidden></div><form id="safe-entry" hidden><label for="safe-cell">Zelle</label><input id="safe-cell" value="A1" required pattern="[A-Za-z]{1,3}[1-9][0-9]{0,6}" spellcheck="false" autocapitalize="characters"><label for="safe-input">Formel</label><input id="safe-input" placeholder="=SUMME(1;2)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required><button id="safe-apply" type="submit">Übernehmen</button><small id="safe-feedback" role="status">Alternative Formeleingabe: Formel vollständig eingeben, dann übernehmen. Direktes Tippen im Tabellenraster kann bei sehr schneller Eingabe Zeichen verlieren.</small></form><iframe id="editor" title="GridCraft Tabelleneditor" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
 <script src="assets/kurspfad.js"></script><script src="assets/mint-xlsx.js"></script><script>
 (async()=>{
 const $=id=>document.getElementById(id), frame=$("editor"), status=$("status");
-const params=new URLSearchParams(location.search), mint=params.get("mint"), name=mint?"mint-"+mint+".xlsx":params.get("file"), from=params.get("from");
+const params=new URLSearchParams(location.search), mint=params.get("mint"), fachdatei=params.get("fachdatei"), name=mint?"mint-"+mint+".xlsx":fachdatei||params.get("file"), from=params.get("from");
 if(mint) { const grade=params.get("grade"); $("back").href=/^(5|6|7|8|9|10|11|12)$/.test(grade||"")?"index.html#j"+grade:"lehrplan.html"; }
 if(from && /^(?:k8|k9|extra)\/[a-z0-9-]+\.html$/.test(from)) $("back").href=from;
 let ready=false,dirty=false,original=null,lastSaved=null,courseEntry=null;
@@ -43,7 +44,15 @@ async function storeLocal(key,value){const db=await dbPromise;return new Promise
 async function readLocal(key){const db=await dbPromise;return new Promise((resolve,reject)=>{const req=db.transaction("workbooks").objectStore("workbooks").get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 const fail=message=>{status.textContent=message;$("error").hidden=false;$("error").textContent=message;};
 const download=(filename,bytes)=>{const u=URL.createObjectURL(new Blob([bytes]));const a=document.createElement("a");a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);};
-const send=(source=original)=>{if(!ready||!source)return;const bytes=source.slice(0);frame.contentWindow.postMessage({type:"gridcraft:open",name,bytes},location.origin,[bytes]);dirty=false;status.textContent="Aufgabe an Editor übergeben · Änderungen über Datei → Speichern sichern";};
+const courseFilename=filename=>{
+ if(!courseEntry||!filename)return filename;
+ const ext=filename.match(/\.(xlsx|ods)$/i)?.[0]||"";
+ if(filename.startsWith(courseEntry.number+"-"))return filename;
+ const slug=courseEntry.title.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const base=filename.replace(/\.(xlsx|ods)$/i,"").replace(/^(?:k[89]-\d{2}-|x\d{2}-|extra-\d{2}-)/,"");
+ return courseEntry.number+"-"+(courseEntry.module||fachdatei?slug:base)+ext;
+};
+const send=(source=original)=>{if(!ready||!source)return;const bytes=source.slice(0);frame.contentWindow.postMessage({type:"gridcraft:open",name:courseFilename(name),bytes},location.origin,[bytes]);dirty=false;status.textContent="Aufgabe an Editor übergeben · Änderungen über Datei → Speichern sichern";};
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
 window.addEventListener("message",e=>{
 if(e.origin!==location.origin||e.source!==frame.contentWindow||!e.data||typeof e.data!=="object")return;
@@ -58,7 +67,7 @@ $("download").onclick=()=>{if(lastSaved)download(lastSaved.filename,lastSaved.by
 try{
 const d=await courseData;
 if(d){courseEntry=KursPfad.current(d);if(courseEntry){
- const back=KursPfad.target(courseEntry,KursPfad.note());$("back").href=back.href;$("back").textContent="← "+courseEntry.number+" Lektion";
+ const source=from&&d.entries.find(e=>e.path===from&&e.grade===courseEntry.grade);const returnEntry=source||courseEntry;const back=KursPfad.target(returnEntry,KursPfad.note());$("back").href=back.href;$("back").textContent="← "+returnEntry.number+" Lektion";
  const ctx=document.createElement("span");ctx.className="filename";ctx.id="course-context";ctx.textContent=courseEntry.number+" · Jahrgangsstufe "+courseEntry.grade;$("filename").before(ctx);
  document.title=courseEntry.number+" "+courseEntry.title+" · TKS Lernwerkstatt";
  }}
@@ -70,14 +79,22 @@ const title=document.createElement("summary");title.textContent=(courseEntry?cou
 function para(parent,value,cls){if(!value)return;const p=document.createElement("p");if(cls)p.className=cls;p.textContent=value;parent.append(p);}
 function fold(label,value){if(!value)return;const d=document.createElement("details"),t=document.createElement("summary");t.textContent=label;d.append(t);para(d,value);task.append(d);}
 para(task,m.fach+" · Jahrgangsstufe "+m.klasse+(m.dauer?" · ca. "+m.dauer+" min":""),"task-kicker");
-para(task,m.lernziel?"Lernziel: "+m.lernziel:"");
-para(task,m.vorwissen?"Vorwissen: "+m.vorwissen:"");
-para(task,m.beispieltyp);
 para(task,m.auftrag,"task-intro");
-if(m.idee)para(task,m.idee);
-if(m.schritte?.length){const list=document.createElement("ol");for(const step of m.schritte){const li=document.createElement("li");li.textContent=step;list.append(li);}task.append(list);}
+if(m.schritte?.length){
+ const section=document.createElement("div");section.className="work-step";const label=document.createElement("strong"),body=document.createElement("p"),nav=document.createElement("div");
+ const prev=document.createElement("button"),next=document.createElement("button");prev.type=next.type="button";prev.textContent="← Zurück";next.textContent="Weiter →";nav.append(prev,next);section.append(label,body,nav);task.append(section);
+ const key="tks-work-step:"+(courseEntry?.id||m.id);let index=0;
+ try{const saved=Number(localStorage.getItem(key));if(Number.isInteger(saved))index=Math.max(0,Math.min(m.schritte.length-1,saved));}catch(e){}
+ function show(){label.textContent="Schritt "+(index+1)+" von "+m.schritte.length;body.textContent=m.schritte[index];prev.disabled=index===0;next.disabled=index===m.schritte.length-1;try{localStorage.setItem(key,String(index))}catch(e){}}
+ prev.onclick=()=>{index=Math.max(0,index-1);show()};next.onclick=()=>{index=Math.min(m.schritte.length-1,index+1);show()};show();
+}
+fold("Worum geht es?",[m.idee,m.lernziel,m.vorwissen,m.beispieltyp].filter(Boolean).join(" "));
 fold("Tipp / Vorgehensweise",m.hinweis);fold("Typische Stolperstellen",m.typische_fehler);fold("Musterlösung / Selbstkontrolle",m.loesung);fold("Vertiefung",m.transfer);
-if(KursPfad.note())KursPfad.assignment(task);status.after(task);}else if(name){const files=await fetch("downloads/xlsx-manifest.json").then(r=>{if(!r.ok)throw Error("Dateiliste fehlt");return r.json();});if(!files.files.includes(name)||! /^[\w.-]+\.xlsx$/.test(name))throw Error("Unbekannte Arbeitsmappe");original=await fetch("downloads/xlsx/"+encodeURIComponent(name)).then(r=>{if(!r.ok)throw Error("Arbeitsmappe fehlt");return r.arrayBuffer();});$("filename").textContent=name;}
+if(KursPfad.note()){const p=document.createElement("p");p.textContent="Dein Arbeitsauftrag: "+KursPfad.note();p.style.whiteSpace="pre-wrap";title.after(p);}status.after(task);}else if(fachdatei){
+ const allowed=/^extra-(13-datenfluss|14-diagramme-pruefen|15-tabelle-sinnvoll|16-punktwolke)\.xlsx$/;
+ if(!allowed.test(fachdatei)||!courseEntry||courseEntry.path!=="extra/"+fachdatei.slice(6).replace(/\.xlsx$/,".html"))throw Error("Unbekannte Fachdatei");
+ original=await fetch("downloads/fach/"+encodeURIComponent(fachdatei)).then(r=>{if(!r.ok)throw Error("Fachdatei fehlt");return r.arrayBuffer()});$("filename").textContent=courseFilename(name);
+}else if(name){const files=await fetch("downloads/xlsx-manifest.json").then(r=>{if(!r.ok)throw Error("Dateiliste fehlt");return r.json();});if(!files.files.includes(name)||! /^[\w.-]+\.xlsx$/.test(name))throw Error("Unbekannte Arbeitsmappe");original=await fetch("downloads/xlsx/"+encodeURIComponent(name)).then(r=>{if(!r.ok)throw Error("Arbeitsmappe fehlt");return r.arrayBuffer();});$("filename").textContent=courseFilename(name);}
 if(courseEntry&&KursPfad.note()&&!mint){const task=document.createElement("details");task.id="mint-task";task.open=true;const sum=document.createElement("summary");sum.textContent="Dein Arbeitsauftrag";task.append(sum);const p=document.createElement("p");p.textContent=KursPfad.note();p.style.whiteSpace="pre-wrap";task.append(p);status.after(task);}
 frame.src=manifest.entry+"?host=parent"+(manifest.formulaLocale==="de"?"&lang=de":"");
 if(manifest.formulaLocale==="de"){const hint=document.createElement("span");hint.textContent=" · Deutsche Formeln: SUMME, WENN, Dezimalkomma, Semikolon";hint.id="formula-language";$("filename").after(hint);hint.style.fontSize="12px";}
