@@ -8,7 +8,14 @@ try {
  await page.goto('http://127.0.0.1:8765/werkstatt.html?mint=m9&grade=9');
  await page.locator('#mint-task[open]').waitFor();
  assert((await page.locator('#mint-task').innerText()).includes('Heron-Verfahren'));
- assert(await page.locator('#mint-task ol li').count()>=5);
+ const step=page.locator('#mint-task .work-step');
+ await step.waitFor();
+ for(let i=1;i<=5;i++){
+  assert.equal(await step.locator('strong').innerText(),'Schritt '+i+' von 5');
+  assert((await step.locator('p').innerText()).trim().length>0);
+  if(i<5)await step.locator('button').last().click();
+ }
+ assert(await step.locator('button').last().isDisabled());
  await page.getByText('Musterlösung / Selbstkontrolle',{exact:true}).click();
  await page.getByText(/3,1622776602/).first().waitFor({state:'visible'});
  await page.getByText('Musterlösung / Selbstkontrolle',{exact:true}).click();
