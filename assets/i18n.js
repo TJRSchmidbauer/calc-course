@@ -11,21 +11,24 @@ if(!Object.hasOwn(langs,lang))lang="de";
 // All existing interactive engines continue to receive German strings.
 window.T=x=>x;window.I18N={lang:"de",T:window.T,ready:true};
 const norm=s=>String(s).replace(/\s+/g," ").trim();
-const plain=html=>{const doc=new DOMParser().parseFromString(String(html),"text/html");doc.querySelectorAll("script,style,iframe,object,embed,img,svg").forEach(n=>n.remove());return norm(doc.body.textContent)};
+const plain=html=>{const doc=document.createElement("template");doc.innerHTML=String(html);doc.content.querySelectorAll("script,style,iframe,object,embed,img,svg").forEach(n=>n.remove());return norm(doc.content.textContent)};
+const strip=s=>norm(String(s).replace(/^[\d.]+\s*/,"").replace(/\s*\d+\s*Min\s*$/,""));
+let exact=new Map(),patterns=[];
+function prepare(){exact=new Map();patterns=[];for(const [k,v] of Object.entries(dict)){if(typeof v!=="string")continue;const key=norm(k);if(/\{\d*\}/.test(key)){const parts=key.split(/\{\d*\}/);if(parts.join("").length<5)continue;const esc=x=>Array.from(x,c=>"\\^$.*+?()[]{}|".includes(c)?"\\"+c:c).join("");patterns.push({re:new RegExp("^"+parts.map(esc).join("(.+?)")+"$"),v});}else{exact.set(key,v);const short=strip(key);if(short!==key&&short.length>3&&!exact.has(short))exact.set(short,v)}}}
 const skip="script,style,svg,math,code,kbd,pre,textarea,input,select,.mc-grid,.mc-bar,.ui-grid,.ui-bar,.ui-tabs,.lang-menu,.sprachhilfe-text,.sprachhilfe-hinweis,.zuweisung,.workbook-actions,footer";
-const selector="main h1,main h2,main h3,main p,main li,main summary,main .anim-say,main .quiz-q,main .choice,main .fb,main .quiz-why,main .reg-label,#mint-task p,#mint-task li";
+const selector="main h1,main h2,main h3,main p,main li,main summary,main figcaption,main .rule,main .lead,main .t,main .anim-say,main .quiz-q,main .choice,main .fb,main .quiz-why,main .quiz-score,main .reg-label,main .btn,main .fach-values,main .fach-controls label,main .woerter td,#mint-task p,#mint-task li";
 const inserted=new Map();
-function source(n){const copy=n.cloneNode(true);copy.querySelectorAll(".sprachhilfe-text,svg,math,button,input,select,textarea,.step-no,.chip").forEach(x=>x.remove());return norm(copy.textContent)}
-function lookup(key){const v=dict[key];return typeof v==="string"?plain(v):""}
+function source(n,full=false){const copy=n.cloneNode(true);copy.querySelectorAll(".sprachhilfe-text,svg,math,input,select,textarea,output,.anim-dots"+(full?"":",.step-no,.chip")).forEach(x=>x.remove());return norm(copy.textContent)}
+function lookup(key){const v=exact.get(key);if(v!==undefined)return plain(v);for(const p of patterns){const m=p.re.exec(key);if(!m)continue;let i=0;return plain(p.v.replace(/\{(\d*)\}/g,(_,n)=>m[1+(n!==""?+n:i++)]||""))}return ""}
 function refresh(){
  if(observer)observer.disconnect();
  try{
- for(const [n,b] of inserted){if(!n.isConnected||lang==="de"||b.dataset.source!==source(n)){b.remove();inserted.delete(n)}}
+ for(const [n,b] of inserted){if(!n.isConnected||!n.contains(b)||lang==="de"||b.dataset.source!==source(n)){b.remove();inserted.delete(n)}}
  if(lang==="de")return;
- for(const n of document.querySelectorAll(selector)){
- if(n.closest(skip)||n.querySelector("input,textarea,select")||inserted.has(n)||n.querySelector("code,math")||n.closest(".zuweisung"))continue;
+ for(const n of document.querySelectorAll(selector)){if(n.matches(".woerter td"))n.closest("details").open=true;
+ if(n.closest(skip)||n.querySelector("textarea,select")||inserted.has(n)||n.closest("[data-no-sprachhilfe]"))continue;if([...inserted.keys()].some(p=>p!==n&&p.contains(n)))continue;
  const key=source(n);if(!key||key.length>2500)continue;
- const tr=lookup(key);if(!tr||tr===key)continue;
+ const tr=lookup(source(n,true))||lookup(key)||lookup(strip(key));if(!tr||tr===key)continue;
  const b=document.createElement("span");b.className="sprachhilfe-text";b.lang=lang;b.dir=["ar","fa"].includes(lang)?"rtl":"ltr";b.dataset.source=key;b.textContent=tr;n.append(b);inserted.set(n,b);
  }
  }finally{if(observer)observer.observe(document.body,{childList:true,subtree:true,characterData:true})}
@@ -36,8 +39,8 @@ async function change(code){
  lang=code;const ticket=++generation;try{localStorage.setItem("tks-sprachhilfe",code)}catch{}
  for(const b of inserted.values())b.remove();inserted.clear();dict={};
  const note=document.getElementById("sprachhilfe-hinweis"),local=note.querySelector("[data-local]");
- note.hidden=code==="de";local.textContent=code==="de"?"":langs[code][1];local.lang=code;local.dir=["ar","fa"].includes(code)?"rtl":"ltr";
- if(code!=="de"){const sets=await Promise.all([load(code,"common"),load(code,page),load(code,"fachhilfe")]);if(ticket!==generation)return;dict=Object.assign({},...sets)}
+ note.hidden=code==="de";note.open=code!=="de";local.textContent=code==="de"?"":langs[code][1];local.lang=code;local.dir=["ar","fa"].includes(code)?"rtl":"ltr";
+ if(code!=="de"){const sets=await Promise.all([load(code,"common"),load(code,page),load(code,"fachhilfe")]);if(ticket!==generation)return;dict=Object.assign({},...sets);prepare()}
  refresh();
 }
 function init(){
