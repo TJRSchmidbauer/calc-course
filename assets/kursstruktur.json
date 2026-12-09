@@ -1,0 +1,745 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "j5-erste-schritte",
+      "grade": 5,
+      "number": "5.1",
+      "title": "Erste Schritte",
+      "description": "Zellen, Eingeben, Formatieren",
+      "icon": "zellen",
+      "kind": "lektion",
+      "path": "k8/01-erste-schritte.html",
+      "legacyKey": "k8-01"
+    },
+    {
+      "id": "j5-diagramme",
+      "grade": 5,
+      "number": "5.2",
+      "title": "Diagramme",
+      "description": "Das passende Diagramm wählen",
+      "icon": "diagramm",
+      "kind": "lektion",
+      "path": "k8/06-diagramme.html",
+      "legacyKey": "k8-06"
+    },
+    {
+      "id": "j5-nu5",
+      "grade": 5,
+      "number": "5.3",
+      "title": "Pflanzenwachstum",
+      "description": "NuT · Ergänzende Anwendung",
+      "icon": "pflanze",
+      "kind": "fachaufgabe",
+      "module": "nu5",
+      "subject": "NuT"
+    },
+    {
+      "id": "j6-erste-schritte",
+      "grade": 6,
+      "number": "6.1",
+      "title": "Erste Schritte",
+      "description": "Zellen, Eingeben, Formatieren",
+      "icon": "zellen",
+      "kind": "lektion",
+      "path": "k8/01-erste-schritte.html",
+      "legacyKey": "k8-01"
+    },
+    {
+      "id": "j6-erste-formeln",
+      "grade": 6,
+      "number": "6.2",
+      "title": "Erste Formeln",
+      "description": "=, Grundrechenarten, Zellbezug statt Zahl",
+      "icon": "formel",
+      "kind": "lektion",
+      "path": "k8/02-erste-formeln.html",
+      "legacyKey": "k8-02"
+    },
+    {
+      "id": "j6-funktionen",
+      "grade": 6,
+      "number": "6.3",
+      "title": "Funktionen",
+      "description": "SUMME, MITTELWERT, MIN, MAX",
+      "icon": "summe",
+      "kind": "lektion",
+      "path": "k8/03-funktionen.html",
+      "legacyKey": "k8-03"
+    },
+    {
+      "id": "j6-prozentrechnung",
+      "grade": 6,
+      "number": "6.4",
+      "title": "Prozentrechnung",
+      "description": "Rabatt, Mehrwertsteuer",
+      "icon": "prozent",
+      "kind": "lektion",
+      "path": "k9/02-prozentrechnung.html",
+      "legacyKey": "k9-02"
+    },
+    {
+      "id": "j6-diagramme",
+      "grade": 6,
+      "number": "6.5",
+      "title": "Diagramme",
+      "description": "Das passende Diagramm wählen",
+      "icon": "diagramm",
+      "kind": "lektion",
+      "path": "k8/06-diagramme.html",
+      "legacyKey": "k8-06"
+    },
+    {
+      "id": "j6-diagramme-pruefen",
+      "grade": 6,
+      "number": "6.6",
+      "title": "Diagramme prüfen",
+      "description": "Darstellungen vergleichen, Tricks erkennen",
+      "icon": "lupe",
+      "kind": "lektion",
+      "path": "extra/14-diagramme-pruefen.html"
+    },
+    {
+      "id": "j6-m6",
+      "grade": 6,
+      "number": "6.7",
+      "title": "Häufigkeiten und Mittelwert",
+      "description": "Mathematik · M6.3 · Daten und Diagramme",
+      "icon": "summe",
+      "kind": "fachaufgabe",
+      "module": "m6",
+      "subject": "Mathematik"
+    },
+    {
+      "id": "j7-erste-formeln",
+      "grade": 7,
+      "number": "7.1",
+      "title": "Erste Formeln",
+      "description": "=, Grundrechenarten, Zellbezug statt Zahl",
+      "icon": "formel",
+      "kind": "lektion",
+      "path": "k8/02-erste-formeln.html",
+      "legacyKey": "k8-02"
+    },
+    {
+      "id": "j7-ausfuellen",
+      "grade": 7,
+      "number": "7.2",
+      "title": "Formeln ausfüllen",
+      "description": "Formeln ziehen, relative Bezüge",
+      "icon": "ausfuellen",
+      "kind": "lektion",
+      "path": "k8/04-ausfuellen.html",
+      "legacyKey": "k8-04"
+    },
+    {
+      "id": "j7-funktionen",
+      "grade": 7,
+      "number": "7.3",
+      "title": "Funktionen",
+      "description": "SUMME, MITTELWERT, MIN, MAX",
+      "icon": "summe",
+      "kind": "lektion",
+      "path": "k8/03-funktionen.html",
+      "legacyKey": "k8-03"
+    },
+    {
+      "id": "j7-tabelle-sinnvoll",
+      "grade": 7,
+      "number": "7.4",
+      "title": "Lohnt sich die Tabelle?",
+      "description": "Abwägen: Kopf, Papier oder Programm",
+      "icon": "frage",
+      "kind": "lektion",
+      "path": "extra/15-tabelle-sinnvoll.html"
+    },
+    {
+      "id": "j7-m7",
+      "grade": 7,
+      "number": "7.5",
+      "title": "Terme und Wertetabellen",
+      "description": "Mathematik · Lehrplanorientierte Anwendung · Mathematik 7",
+      "icon": "formel",
+      "kind": "fachaufgabe",
+      "module": "m7",
+      "subject": "Mathematik"
+    },
+    {
+      "id": "j7-nu7",
+      "grade": 7,
+      "number": "7.6",
+      "title": "Dichte bestimmen",
+      "description": "NuT · Ergänzende Anwendung",
+      "icon": "dichte",
+      "kind": "fachaufgabe",
+      "module": "nu7",
+      "subject": "NuT"
+    },
+    {
+      "id": "j8-ausfuellen",
+      "grade": 8,
+      "number": "8.1",
+      "title": "Formeln ausfüllen",
+      "description": "Formeln ziehen, relative Bezüge",
+      "icon": "ausfuellen",
+      "kind": "lektion",
+      "path": "k8/04-ausfuellen.html",
+      "legacyKey": "k8-04"
+    },
+    {
+      "id": "j8-absolute-bezuege",
+      "grade": 8,
+      "number": "8.2",
+      "title": "Absolute Zellbezüge",
+      "description": "Das $ als Anker",
+      "icon": "anker",
+      "kind": "lektion",
+      "path": "k8/05-absolute-bezuege.html",
+      "legacyKey": "k8-05"
+    },
+    {
+      "id": "j8-diagramme",
+      "grade": 8,
+      "number": "8.3",
+      "title": "Diagramme",
+      "description": "Das passende Diagramm wählen",
+      "icon": "diagramm",
+      "kind": "lektion",
+      "path": "k8/06-diagramme.html",
+      "legacyKey": "k8-06"
+    },
+    {
+      "id": "j8-wenn",
+      "grade": 8,
+      "number": "8.4",
+      "title": "WENN 1 – Bedingungen",
+      "description": "Bedingungen und Entscheidungen",
+      "icon": "frage",
+      "kind": "lektion",
+      "path": "k9/03-wenn.html",
+      "legacyKey": "k9-03"
+    },
+    {
+      "id": "j8-wenn-rechnen",
+      "grade": 8,
+      "number": "8.5",
+      "title": "WENN 2 – Rechnen",
+      "description": "Dann und Sonst rechnen",
+      "icon": "weg",
+      "kind": "lektion",
+      "path": "k9/04-wenn-rechnen.html",
+      "legacyKey": "k9-04"
+    },
+    {
+      "id": "j8-wenn-grenzen",
+      "grade": 8,
+      "number": "8.6",
+      "title": "WENN 3 – Grenzen",
+      "description": "Grenzen in Zellen",
+      "icon": "grenze",
+      "kind": "lektion",
+      "path": "k9/05-wenn-grenzen.html",
+      "legacyKey": "k9-05"
+    },
+    {
+      "id": "j8-zaehlenwenn",
+      "grade": 8,
+      "number": "8.7",
+      "title": "ZÄHLENWENN",
+      "description": "Zählen, was passt",
+      "icon": "striche",
+      "kind": "lektion",
+      "path": "extra/01-zaehlenwenn.html"
+    },
+    {
+      "id": "j8-handyvertrag",
+      "grade": 8,
+      "number": "8.8",
+      "title": "Handyvertrag-Vergleich",
+      "description": "Projekt: Welcher Tarif passt?",
+      "icon": "handy",
+      "kind": "lektion",
+      "path": "extra/06-handyvertrag.html"
+    },
+    {
+      "id": "j8-punktwolke",
+      "grade": 8,
+      "number": "8.9",
+      "title": "Punktdiagramme",
+      "description": "Wertetabellen richtig darstellen",
+      "icon": "streu",
+      "kind": "lektion",
+      "path": "extra/16-punktwolke.html"
+    },
+    {
+      "id": "j8-m8f",
+      "grade": 8,
+      "number": "8.10",
+      "title": "Tarife vergleichen",
+      "description": "Mathematik · Ergänzende Anwendung · Mathematik 8 (Wertetabellen, lineare Funktionen)",
+      "icon": "kurven",
+      "kind": "fachaufgabe",
+      "module": "m8f",
+      "subject": "Mathematik"
+    },
+    {
+      "id": "j8-m8z",
+      "grade": 8,
+      "number": "8.11",
+      "title": "Würfel und relative Häufigkeit",
+      "description": "Mathematik · Lehrplanorientierte Anwendung · Mathematik 8",
+      "icon": "wuerfel",
+      "kind": "fachaufgabe",
+      "module": "m8z",
+      "subject": "Mathematik"
+    },
+    {
+      "id": "j8-ph8",
+      "grade": 8,
+      "number": "8.12",
+      "title": "Hooke und Ausgleichsgerade",
+      "description": "Physik · Ph8 · Hooke-Bereich und Ausgleichsgerade",
+      "icon": "feder",
+      "kind": "fachaufgabe",
+      "module": "ph8",
+      "subject": "Physik"
+    },
+    {
+      "id": "j9-absolute-bezuege",
+      "grade": 9,
+      "number": "9.1",
+      "title": "Absolute Zellbezüge",
+      "description": "Das $ als Anker",
+      "icon": "anker",
+      "kind": "lektion",
+      "path": "k8/05-absolute-bezuege.html",
+      "legacyKey": "k8-05"
+    },
+    {
+      "id": "j9-fehlerdetektiv",
+      "grade": 9,
+      "number": "9.2",
+      "title": "Fehlerdetektiv",
+      "description": "Grundlagen wiederholen",
+      "icon": "lupe",
+      "kind": "lektion",
+      "path": "k9/01-fehlerdetektiv.html",
+      "legacyKey": "k9-01"
+    },
+    {
+      "id": "j9-wenn",
+      "grade": 9,
+      "number": "9.3",
+      "title": "WENN 1 – Bedingungen",
+      "description": "Bedingungen und Entscheidungen",
+      "icon": "frage",
+      "kind": "lektion",
+      "path": "k9/03-wenn.html",
+      "legacyKey": "k9-03"
+    },
+    {
+      "id": "j9-wenn-rechnen",
+      "grade": 9,
+      "number": "9.4",
+      "title": "WENN 2 – Rechnen",
+      "description": "Dann und Sonst rechnen",
+      "icon": "weg",
+      "kind": "lektion",
+      "path": "k9/04-wenn-rechnen.html",
+      "legacyKey": "k9-04"
+    },
+    {
+      "id": "j9-wenn-grenzen",
+      "grade": 9,
+      "number": "9.5",
+      "title": "WENN 3 – Grenzen",
+      "description": "Grenzen in Zellen, Probe-Training",
+      "icon": "grenze",
+      "kind": "lektion",
+      "path": "k9/05-wenn-grenzen.html",
+      "legacyKey": "k9-05"
+    },
+    {
+      "id": "j9-datenfluss",
+      "grade": 9,
+      "number": "9.6",
+      "title": "Datenflussdiagramme",
+      "description": "Verteiler und Verkettung (NTG)",
+      "icon": "fluss",
+      "kind": "lektion",
+      "path": "extra/13-datenfluss.html"
+    },
+    {
+      "id": "j9-m9",
+      "grade": 9,
+      "number": "9.7",
+      "title": "Heron-Verfahren",
+      "description": "Mathematik · M9.1 · Quadratwurzeln · Heron-Verfahren",
+      "icon": "wurzel",
+      "kind": "fachaufgabe",
+      "module": "m9",
+      "subject": "Mathematik"
+    },
+    {
+      "id": "j9-inf9",
+      "grade": 9,
+      "number": "9.8",
+      "title": "Funktionen und Datenflüsse",
+      "description": "Informatik · Lehrplanorientierte Anwendung · Informatik 9",
+      "icon": "fluss",
+      "kind": "fachaufgabe",
+      "module": "inf9",
+      "subject": "Informatik"
+    },
+    {
+      "id": "j10-zufall",
+      "grade": 10,
+      "number": "10.1",
+      "title": "Zufall & Spiele",
+      "description": "Würfel, Glücksrad, Lotto",
+      "icon": "wuerfel",
+      "kind": "lektion",
+      "path": "extra/10-zufall.html"
+    },
+    {
+      "id": "j10-wenn",
+      "grade": 10,
+      "number": "10.2",
+      "title": "WENN 1 – Bedingungen",
+      "description": "Bedingungen und Entscheidungen",
+      "icon": "frage",
+      "kind": "lektion",
+      "path": "k9/03-wenn.html",
+      "legacyKey": "k9-03"
+    },
+    {
+      "id": "j10-zaehlenwenn",
+      "grade": 10,
+      "number": "10.3",
+      "title": "ZÄHLENWENN",
+      "description": "Zählen, was passt",
+      "icon": "striche",
+      "kind": "lektion",
+      "path": "extra/01-zaehlenwenn.html"
+    },
+    {
+      "id": "j10-m10",
+      "grade": 10,
+      "number": "10.4",
+      "title": "Monte Carlo und π",
+      "description": "Mathematik · M10 · Monte-Carlo-Methode zur Kreiszahl π",
+      "icon": "simulation",
+      "kind": "fachaufgabe",
+      "module": "m10",
+      "subject": "Mathematik"
+    },
+    {
+      "id": "j10-ph10",
+      "grade": 10,
+      "number": "10.5",
+      "title": "Impulserhaltung beim Stoß",
+      "description": "Physik · Ph10.2 · Impulserhaltung (Tabellenkalkulation ergänzend)",
+      "icon": "impuls",
+      "kind": "fachaufgabe",
+      "module": "ph10",
+      "subject": "Physik"
+    },
+    {
+      "id": "j11-ausfuellen",
+      "grade": 11,
+      "number": "11.1",
+      "title": "Formeln ausfüllen",
+      "description": "Formeln ziehen, relative Bezüge",
+      "icon": "ausfuellen",
+      "kind": "lektion",
+      "path": "k8/04-ausfuellen.html",
+      "legacyKey": "k8-04"
+    },
+    {
+      "id": "j11-absolute-bezuege",
+      "grade": 11,
+      "number": "11.2",
+      "title": "Absolute Zellbezüge",
+      "description": "Das $ als Anker",
+      "icon": "anker",
+      "kind": "lektion",
+      "path": "k8/05-absolute-bezuege.html",
+      "legacyKey": "k8-05"
+    },
+    {
+      "id": "j11-m11",
+      "grade": 11,
+      "number": "11.3",
+      "title": "Newton-Verfahren",
+      "description": "Mathematik · M11.4.2 · Newton-Verfahren",
+      "icon": "kurven",
+      "kind": "fachaufgabe",
+      "module": "m11",
+      "subject": "Mathematik"
+    },
+    {
+      "id": "j12-regression",
+      "grade": 12,
+      "number": "12.1",
+      "title": "Lineare Regression",
+      "description": "Gerade anpassen, Residuen und Ausreißer untersuchen",
+      "icon": "kurven",
+      "kind": "lektion",
+      "path": "extra/11-regression.html"
+    },
+    {
+      "id": "j12-m12reg",
+      "grade": 12,
+      "number": "12.2",
+      "title": "Lineare Regression – Heizenergie und Außentemperatur",
+      "description": "Mathematik · M12 Modul Statistik · Ergänzung (Kleinste Quadrate, Residuen)",
+      "icon": "streu",
+      "kind": "fachaufgabe",
+      "module": "m12reg",
+      "subject": "Mathematik"
+    },
+    {
+      "id": "j12-physik-regression",
+      "grade": 12,
+      "number": "12.3",
+      "title": "Kurvenlabor",
+      "description": "Sechs Experimente, Modellvergleich und Residuen",
+      "icon": "kurven",
+      "kind": "lektion",
+      "path": "extra/12-physik-regression.html"
+    },
+    {
+      "id": "j12-ph12-potential",
+      "grade": 12,
+      "number": "12.4",
+      "title": "Potential im homogenen Feld",
+      "description": "Physik · Ph12 · experimentelle Modellbildung · gA/eA",
+      "icon": "kurven",
+      "kind": "fachaufgabe",
+      "module": "ph12-potential",
+      "subject": "Physik"
+    },
+    {
+      "id": "j12-ph12-querfeld",
+      "grade": 12,
+      "number": "12.5",
+      "title": "Elektronenbahn im Querfeld",
+      "description": "Physik · Ph12 · experimentelle Modellbildung · eA",
+      "icon": "kurven",
+      "kind": "fachaufgabe",
+      "module": "ph12-querfeld",
+      "subject": "Physik"
+    },
+    {
+      "id": "j12-ph12-coulomb",
+      "grade": 12,
+      "number": "12.6",
+      "title": "Coulombkraft",
+      "description": "Physik · Ph12 · experimentelle Modellbildung · eA",
+      "icon": "kurven",
+      "kind": "fachaufgabe",
+      "module": "ph12-coulomb",
+      "subject": "Physik"
+    },
+    {
+      "id": "j12-ph12-entladung",
+      "grade": 12,
+      "number": "12.7",
+      "title": "Kondensatorentladung",
+      "description": "Physik · Ph12 · experimentelle Modellbildung · gA/eA",
+      "icon": "kurven",
+      "kind": "fachaufgabe",
+      "module": "ph12-entladung",
+      "subject": "Physik"
+    },
+    {
+      "id": "j12-ph12-aufladung",
+      "grade": 12,
+      "number": "12.8",
+      "title": "Kondensatoraufladung",
+      "description": "Physik · Ph12 · experimentelle Modellbildung · gA/eA",
+      "icon": "kurven",
+      "kind": "fachaufgabe",
+      "module": "ph12-aufladung",
+      "subject": "Physik"
+    },
+    {
+      "id": "j12-ph12-schwingung",
+      "grade": 12,
+      "number": "12.9",
+      "title": "Elektromagnetische Schwingung",
+      "description": "Physik · Ph12 · experimentelle Modellbildung · gA/eA",
+      "icon": "kurven",
+      "kind": "fachaufgabe",
+      "module": "ph12-schwingung",
+      "subject": "Physik"
+    }
+  ],
+  "tools": [
+    {
+      "path": "k8/01-erste-schritte.html",
+      "title": "Erste Schritte",
+      "description": "Zellen, Eingeben, Formatieren",
+      "icon": "zellen",
+      "legacyKey": "k8-01"
+    },
+    {
+      "path": "k8/02-erste-formeln.html",
+      "title": "Erste Formeln",
+      "description": "=, Grundrechenarten, Zellbezug statt Zahl",
+      "icon": "formel",
+      "legacyKey": "k8-02"
+    },
+    {
+      "path": "k8/03-funktionen.html",
+      "title": "Funktionen",
+      "description": "SUMME, MITTELWERT, MIN, MAX",
+      "icon": "summe",
+      "legacyKey": "k8-03"
+    },
+    {
+      "path": "k8/04-ausfuellen.html",
+      "title": "Ausfüllen",
+      "description": "Formeln ziehen, relative Bezüge",
+      "icon": "ausfuellen",
+      "legacyKey": "k8-04"
+    },
+    {
+      "path": "k8/05-absolute-bezuege.html",
+      "title": "Absolute Bezüge",
+      "description": "Das $ als Anker",
+      "icon": "anker",
+      "legacyKey": "k8-05"
+    },
+    {
+      "path": "k8/06-diagramme.html",
+      "title": "Diagramme",
+      "description": "Das passende Diagramm wählen",
+      "icon": "diagramm",
+      "legacyKey": "k8-06"
+    },
+    {
+      "path": "k8/07-projekt-klassenfahrt.html",
+      "title": "Projekt",
+      "description": "Klassenfahrt planen",
+      "icon": "bus",
+      "legacyKey": "k8-07"
+    },
+    {
+      "path": "k9/01-fehlerdetektiv.html",
+      "title": "Fehlerdetektiv",
+      "description": "Grundlagen wiederholen",
+      "icon": "lupe",
+      "legacyKey": "k9-01"
+    },
+    {
+      "path": "k9/02-prozentrechnung.html",
+      "title": "Prozentrechnung",
+      "description": "Rabatt, Mehrwertsteuer",
+      "icon": "prozent",
+      "legacyKey": "k9-02"
+    },
+    {
+      "path": "k9/03-wenn.html",
+      "title": "WENN 1",
+      "description": "Bedingungen und Entscheidungen",
+      "icon": "frage",
+      "legacyKey": "k9-03"
+    },
+    {
+      "path": "k9/04-wenn-rechnen.html",
+      "title": "WENN 2",
+      "description": "Dann und Sonst rechnen",
+      "icon": "weg",
+      "legacyKey": "k9-04"
+    },
+    {
+      "path": "k9/05-wenn-grenzen.html",
+      "title": "WENN 3",
+      "description": "Grenzen in Zellen, Probe-Training",
+      "icon": "grenze",
+      "legacyKey": "k9-05"
+    },
+    {
+      "path": "k9/06-bedingte-formatierung.html",
+      "title": "Bedingte Formatierung 1",
+      "description": "Werte regelbasiert hervorheben",
+      "icon": "roller",
+      "legacyKey": "k9-06"
+    },
+    {
+      "path": "k9/07-bedingte-formatierung-2.html",
+      "title": "Bedingte Formatierung 2",
+      "description": "Ampel, Text, Grenzen",
+      "icon": "ampel",
+      "legacyKey": "k9-07"
+    },
+    {
+      "path": "k9/08-fit-fuer-die-probe.html",
+      "title": "Fit für die Probe",
+      "description": "Übungsprobe, Aufgaben-Würfel",
+      "icon": "probe",
+      "legacyKey": "k9-08"
+    },
+    {
+      "path": "extra/01-zaehlenwenn.html",
+      "title": "ZÄHLENWENN",
+      "description": "Zählen, was passt",
+      "icon": "striche"
+    },
+    {
+      "path": "extra/02-haushaltsbuch.html",
+      "title": "Haushaltsbuch",
+      "description": "Mein Geld im Griff",
+      "icon": "geldbeutel"
+    },
+    {
+      "path": "extra/03-sortieren-filtern.html",
+      "title": "Sortieren & Filtern",
+      "description": "Große Tabellen bändigen",
+      "icon": "trichter"
+    },
+    {
+      "path": "extra/04-drucken.html",
+      "title": "Drucken wie ein Profi",
+      "description": "Alles auf eine Seite",
+      "icon": "drucker"
+    },
+    {
+      "path": "extra/05-brutto-netto.html",
+      "title": "Brutto und Netto",
+      "description": "Was bleibt vom Ausbildungsgehalt?",
+      "icon": "schein"
+    },
+    {
+      "path": "extra/06-handyvertrag.html",
+      "title": "Handyvertrag-Vergleich",
+      "description": "Projekt: Welcher Tarif passt?",
+      "icon": "handy"
+    },
+    {
+      "path": "extra/07-sverweis.html",
+      "title": "SVERWEIS",
+      "description": "Werte gezielt nachschlagen",
+      "icon": "nachschlagen"
+    },
+    {
+      "path": "extra/08-datum.html",
+      "title": "Datum & Zeit",
+      "description": "Wie viele Tage bis zu den Ferien?",
+      "icon": "kalender"
+    },
+    {
+      "path": "extra/09-text.html",
+      "title": "Text-Tricks",
+      "description": "Namen und E-Mail-Adressen bauen",
+      "icon": "text"
+    },
+    {
+      "path": "extra/10-zufall.html",
+      "title": "Zufall & Spiele",
+      "description": "Würfel, Glücksrad, Lotto",
+      "icon": "wuerfel"
+    }
+  ]
+}
