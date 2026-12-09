@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fachaufgabe · TKS Lernwerkstatt</title><link rel="stylesheet" href="assets/kurs.css"><link rel="stylesheet" href="assets/ts-theme.css"><script src="assets/kurs.js"></script><script src="assets/kurspfad.js"></script><script src="assets/register.js" defer></script></head><body>
+<header class="top"><div class="wrap"><a class="brand" id="back" href="index.html">TKS Lernwerkstatt</a><span class="spacer"></span><button class="theme-btn" type="button">Hell/Dunkel</button></div></header>
+<main class="wrap"><nav id="course-nav"></nav><section class="hero"><p class="meta" id="context"></p><h1 id="title">Fachaufgabe</h1><p id="goal"></p></section><div id="assignment"></div><div id="lernen"></div><p id="error" role="status"></p><p><a id="overview" href="index.html">Zur Kursübersicht</a></p></main>
+<footer><div class="wrap">Tobias Schmidbauer · CC BY-SA 4.0 · <a href="datenschutz.html">Datenschutz</a></div></footer>
+<script>
+document.addEventListener("DOMContentLoaded",async()=>{
+ const $=id=>document.getElementById(id);
+ try{
+ const [d,modules]=await Promise.all([KursPfad.data,fetch("assets/lehrplan-module.json").then(r=>{if(!r.ok)throw Error("Fachaufgaben fehlen");return r.json()})]);
+ const e=KursPfad.current(d);
+ const m=modules.find(x=>x.id===e?.module);
+ if(!m)throw Error("Diese Fachaufgabe ist nicht bekannt.");
+ const overview="index.html#j"+e.grade;
+ $("back").href=overview;$("overview").href=overview;
+ $("context").textContent="Jahrgangsstufe "+e.grade+" · "+m.fach;
+ $("title").textContent=e.number+" "+e.title;
+ $("goal").textContent=m.lernziel||"";
+ document.title=e.number+" "+e.title+" · TKS Lernwerkstatt";
+ KursPfad.assignment($("assignment"));
+ const nav=$("course-nav");const b=document.createElement("a");b.href=overview;b.textContent="← Jahrgangsstufe "+e.grade;nav.append(b);
+ const share=document.createElement("button");share.type="button";share.className="btn";share.textContent="Link kopieren";share.onclick=()=>KursPfad.copy(KursPfad.url(e,KursPfad.note()).href,share);nav.append(" ",share);
+ const box=$("lernen");
+ function section(title,body){
+   const s=document.createElement("section");s.className="card";s.id="schritt-"+(box.children.length+1);
+   const h=document.createElement("h2");const n=document.createElement("span");n.className="step-no";n.textContent=String(box.children.length+1);h.append(n," "+title);s.append(h);
+   if(body){const p=document.createElement("p");p.textContent=body;s.append(p)}box.append(s);return s;
+ }
+ function fold(parent,label,text){if(!text)return;const d=document.createElement("details"),s=document.createElement("summary"),p=document.createElement("p");s.textContent=label;p.textContent=text;d.append(s,p);parent.append(d)}
+ const intro=section("Darum geht es",m.idee||m.auftrag);
+ fold(intro,"Das solltest du schon können",m.vorwissen);
+ fold(intro,"Woher kommen die Daten?",m.beispieltyp);
+ const task=section("Deine Aufgabe",m.auftrag);
+ const ol=document.createElement("ol");for(const step of m.schritte||[]){const li=document.createElement("li");li.textContent=step;ol.append(li)}task.append(ol);fold(task,"Tipp",m.hinweis);
+ const work=section("Jetzt in GridCraft","Öffne die vorbereitete Arbeitsmappe. Du kannst jederzeit hierher zurückkehren.");
+ const u=new URL("werkstatt.html",KursPfad.root);u.searchParams.set("mint",m.id);u.searchParams.set("einheit",e.id);u.searchParams.set("grade",e.grade);if(KursPfad.note())u.hash=new URLSearchParams({auftrag:KursPfad.note()}).toString();
+ const a=document.createElement("a");a.className="gridcraft-link workbook-open";a.href=u.href;a.textContent="Arbeitsmappe öffnen";work.append(a);
+ const files=document.createElement("p");for(const ext of ["xlsx","ods"]){const f=document.createElement("a");f.href="downloads/fach/"+encodeURIComponent(m.id)+"."+ext;f.download=e.number+"-"+m.id+"."+ext;f.textContent=ext.toUpperCase()+" herunterladen";files.append(f," ")}work.append(files);
+ const check=section("Überprüfe dein Ergebnis","Vergleiche erst nach deiner Bearbeitung. Erkläre Abweichungen und korrigiere gegebenenfalls deine Rechnung.");
+ fold(check,"Erwartetes Ergebnis",m.loesung);fold(check,"Darauf solltest du achten",m.typische_fehler);
+ if(m.transfer)fold(check,"Wenn du noch Zeit hast",m.transfer);
+ const confirm=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";confirm.append(cb," Ich habe mein Ergebnis überprüft.");check.append(confirm);check.dataset.wait="";
+ cb.addEventListener("change",()=>{if(cb.checked)Register.done(check.id)});
+ const end=document.createElement("p");end.id="abschluss";end.textContent="Du kannst deine Arbeitsmappe speichern und zur Übersicht zurückkehren.";box.after(end);
+ Register(box,{key:e.id,nr:e.number,after:"abschluss",lastLabel:"Fertig ↓"});
+ }catch(e){$("error").textContent=e.message}
+});
+</script></body></html>
