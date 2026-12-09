@@ -13,7 +13,7 @@ for(const lang of langs){
 }
 if(missing){console.error(missing+' fehlende oder unveränderte Fachtexte');process.exitCode=1;}
 
-for(const name of ['fach-ui','fach-animation','fach-junior','fach-junior-2','fach-junior-3','fach-kurs','fach-extra-demos','fach-extra-1']){
+for(const name of ['fach-ui','fach-animation','fach-junior','fach-junior-2','fach-junior-3','fach-kurs','fach-extra-demos','fach-extra-1','fach-extra-2']){
  const reference=JSON.parse(await fs.readFile('assets/i18n/en/'+name+'.json','utf8'));
  const keys=Object.keys(reference);
  for(const lang of langs){
