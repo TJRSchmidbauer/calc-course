@@ -35,7 +35,7 @@ const courseLink=e=>e?KursPfad.url(e).href:"index.html";
 const g=$("assignment-grade"),unit=$("assignment-unit"),note=$("assignment-note"),output=$("assignment-url");
 for(let n=5;n<=12;n++){const o=make("option",String(n),g);o.value=n}
 g.value="6";
-function fillUnits(prefer){unit.replaceChildren();for(const e of structure.entries.filter(e=>e.grade===Number(g.value))){const o=make("option",e.number+" · "+e.title,unit);o.value=e.id}if(prefer&&Array.from(unit.options).some(o=>o.value===prefer))unit.value=prefer;updateAssignment()}
+function fillUnits(prefer){unit.replaceChildren();for(const e of structure.entries.filter(e=>e.grade===Number(g.value))){const o=make("option",e.number+" · "+e.title,unit);o.value=e.id}if(prefer&&Array.from(unit.options).some(o=>o.value===prefer))unit.value=prefer;updateAssignment();window.TKSLehrer?.renderPreview()}
 function updateAssignment(){const e=structure.entries.find(e=>e.id===unit.value);if(!e)return;output.value=TKSUnterricht.url(e,note.value.trim(),window.TKSLehrer?.settings()||{}).href;$("open-assignment").href=output.value;$("copy-link").textContent="Link kopieren";$("copy-message").textContent="Arbeitsauftrag kopieren"}
 g.onchange=()=>fillUnits();unit.onchange=updateAssignment;note.oninput=updateAssignment;
 $("copy-link").onclick=()=>KursPfad.copy(output.value,$("copy-link"));

@@ -49,7 +49,7 @@ function table(parent){
  const {box,controls,status}=demo(parent,"Entscheide: Wann lohnt sich das Ausfüllen einer Formel?");
  const count=range("Anzahl der Temperaturen",1,50,1,1,render);controls.append(count.l);
  const tbl=el("table","","plain"),h=el("tr");h.append(el("th","Fahrenheit in °F"),el("th","Celsius in °C"));const body=el("tbody");tbl.append(h,body);
- const formula=el("p");formula.append("Tabellenformel: ",el("code","=(A2-32)*5/9"));
+ const formula=el("p");formula.append(el("span","Tabellenformel:","anim-part")," ",el("code","=(A2-32)*5/9"));
  box.append(formula,tbl,status);
  function render(){const n=+count.i.value;body.replaceChildren();for(let i=0;i<Math.min(n,6);i++){const r=el("tr");r.append(el("td",fmt(32+i*9)),el("td",fmt(i*5)));body.append(r)}if(n>6){const r=el("tr");r.append(el("td","…"),el("td","…"));body.append(r)}
   status.textContent=n===1?"Bei nur einem Wert kann Kopfrechnen oder Papier schneller sein.":"Bei "+n+" Werten kannst du die Formel einmal eingeben und "+(n-1)+"-mal ausfüllen. Die Formel bleibt dieselbe."}
