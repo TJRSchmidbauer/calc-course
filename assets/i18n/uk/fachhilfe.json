@@ -36,5 +36,15 @@
   "Kondensatoraufladung": "Заряд конденсатора",
   "Passt U(t) = U∞·(1 − e^(−t/τ))? Bestimmt U∞ und τ und berechnet, nach welcher Zeit 99 % der Endspannung erreicht sind.": "Чи підходить U(t) = U∞·(1 − e^(−t/τ))? Визнач U∞ і τ та обчисли час досягнення 99 % кінцевої напруги.",
   "Elektromagnetische Schwingung": "Електромагнітні коливання",
-  "Bestimmt Amplitude und Periodendauer, daraus die Frequenz. Welche Induktivität gehört nach der Thomson-Gleichung zu C = 10 µF?": "Визнач амплітуду й період, а потім частоту. Яка індуктивність відповідає C = 10 µF за формулою Томсона?"
+  "Bestimmt Amplitude und Periodendauer, daraus die Frequenz. Welche Induktivität gehört nach der Thomson-Gleichung zu C = 10 µF?": "Визнач амплітуду й період, а потім частоту. Яка індуктивність відповідає C = 10 µF за формулою Томсона?",
+  "Darum geht es": "Про що йдеться",
+  "Deine Aufgabe": "Твоє завдання",
+  "Jetzt in GridCraft": "Тепер у GridCraft",
+  "Überprüfe dein Ergebnis": "Перевір результат",
+  "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.": "Припасувати фізично обґрунтовану модель до прикладів даних, пояснити параметри з одиницями та оцінити залишки.",
+  "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.": "Створи точкову діаграму XY зі стовпців A і B. Сформулюй гіпотезу моделі.",
+  "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.": "Досліди формулу моделі в C2 та параметри в H. Скопіюй C2:E2 до останнього рядка вимірювань.",
+  "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.": "Додай значення моделі як другий ряд даних і розглянь залишки.",
+  "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.": "Змінюй вільні параметри, щоб зменшити суму квадратів похибок; для лінійної регресії перевір автоматично визначені значення.",
+  "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt.": "Порівняй із лабораторією кривих та фізично обґрунтуй, чому модель діє лише за певних умов."
 }
