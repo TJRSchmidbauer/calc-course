@@ -11,7 +11,7 @@ if(!Object.hasOwn(langs,lang))lang="de";
 // All existing interactive engines continue to receive German strings.
 window.T=x=>x;window.I18N={lang:"de",T:window.T,ready:true};
 const norm=s=>String(s).replace(/\s+/g," ").trim();
-const plain=html=>{const doc=document.createElement("template");doc.innerHTML=String(html);doc.content.querySelectorAll("script,style,iframe,object,embed,img,svg").forEach(n=>n.remove());return norm(doc.content.textContent)};
+const plain=html=>{if(!/<\/?(?:b|strong|em|i|span|code|kbd|br|sup|sub|small|p|div|ul|ol|li|a)(?:\s|\/?>)|&(?:#\d+|#x[0-9a-f]+|[a-z]+);/i.test(String(html)))return norm(html);const doc=document.createElement("template");doc.innerHTML=String(html);doc.content.querySelectorAll("script,style,iframe,object,embed,img,svg").forEach(n=>n.remove());return norm(doc.content.textContent)};
 const strip=s=>norm(String(s).replace(/^[\d.]+\s*/,"").replace(/\s*\d+\s*Min\s*$/,""));
 let exact=new Map(),patterns=[],literalKeys=new Set();
 function prepare(){exact=new Map();patterns=[];for(const [k,v] of Object.entries(dict)){if(typeof v!=="string")continue;const key=norm(k);if(/\{\d*\}/.test(key)){const parts=key.split(/\{\d*\}/);if(parts.join("").length<5)continue;const esc=x=>Array.from(x,c=>"\\^$.*+?()[]{}|".includes(c)?"\\"+c:c).join("");patterns.push({re:new RegExp("^"+parts.map(esc).join("(.+?)")+"$"),v,literal:literalKeys.has(k)});}else{const entry=literalKeys.has(k)?v:plain(v);exact.set(key,entry);const short=strip(key);if(short!==key&&short.length>3&&!exact.has(short))exact.set(short,entry)}}}
@@ -20,10 +20,34 @@ const selector="main h1,main h2,main h3,main p,main li,main summary,main figcapt
 // Render mathematical notation in prose, not editable spreadsheet formulas.
 const mathNS="http://www.w3.org/1998/Math/MathML";
 const inlineForms={"U(t) = U∞·(1 − e^(−t/τ))":'<mrow><mi>U</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>U</mi><mi>∞</mi></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mi>t</mi><mi>τ</mi></mfrac></mrow></msup><mo>)</mo></mrow>',"a_y/(2v₀²)":'<mfrac><msub><mi>a</mi><mi>y</mi></msub><mrow><mn>2</mn><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup></mrow></mfrac>',"U∞":'<msub><mi>U</mi><mi>∞</mi></msub>',"U₀":'<msub><mi>U</mi><mn>0</mn></msub>',"e^(−t/τ)":'<msup><mi>e</mi><mrow><mo>−</mo><mfrac><mi>t</mi><mi>τ</mi></mfrac></mrow></msup>',"x(n+1)":'<msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub>',"x(n)":'<msub><mi>x</mi><mi>n</mi></msub>',"x(0)":'<msub><mi>x</mi><mn>0</mn></msub>'};
+const mi=s=>'<mi>'+s+'</mi>',mn=s=>'<mn>'+s+'</mn>',mo=s=>'<mo>'+s+'</mo>',mr=(...x)=>'<mrow>'+x.join('')+'</mrow>',ms=(a,b)=>'<msub>'+a+b+'</msub>',mp=(a,b)=>'<msup>'+a+b+'</msup>',mf=(a,b)=>'<mfrac>'+mr(a)+mr(b)+'</mfrac>',par=a=>mr(mo('('),a,mo(')'));
+const xn=ms(mi('x'),mi('n')),xn1=ms(mi('x'),mr(mi('n'),mo('+'),mn('1'))),v0=ms(mi('v'),mn('0')),u0=ms(mi('U'),mn('0')),ui=ms(mi('U'),mi('∞')),ay=ms(mi('a'),mi('y')),tau=mi('τ'),t=mi('t'),x=mi('x'),a=mi('a'),r=mi('r'),R=mi('R'),C=mi('C'),T=mi('T');
+const eq=(a,b)=>mr(a,mo('='),b),sq=a=>mp(a,mn('2')),negExp=mp(mi('e'),mr(mo('−'),mf(t,tau)));
+const heron=eq(xn1,mf(mr(xn,mo('+'),mf(a,xn)),mn('2')));
+const call=(name,arg)=>mr(mi(name),par(arg));
+const newton=eq(xn1,mr(xn,mo('−'),mf(call('f',xn),call('f′',xn))));
+const charge=eq(call('U',t),mr(ui,mo('·'),par(mr(mn('1'),mo('−'),negExp))));
+const discharge=eq(call('U',t),mr(u0,mo('·'),negExp));
+Object.assign(inlineForms,{
+ "x(n+1) = (x(n) + a/x(n))/2":heron,"x(n+1)=x(n)−f(x(n))/f'(x(n))":newton,
+ "U(t) = U∞·(1 − e^(−t/τ))":charge,"U(t)=U∞·(1−e^(−t/τ))":charge,
+ "U(t) = U₀·e^(−t/τ)":discharge,"U(t)=U₀·e^(−t/τ)":discharge,
+ "a=a_y/(2v₀²)":eq(a,mf(ay,mr(mn('2'),sq(v0)))),"a = a_y/(2v₀²)":eq(a,mf(ay,mr(mn('2'),sq(v0)))),
+ "E_x=−dφ/dx":eq(ms(mi('E'),x),mr(mo('−'),mf(mr(mi('d'),mi('φ')),mr(mi('d'),x)))),
+ "Eₓ":ms(mi('E'),x),"v_y0":ms(mi('v'),mr(mi('y'),mn('0'))),"a_y":ay,
+ "y=a_y t²/2":eq(mi('y'),mf(mr(ay,sq(t)),mn('2'))),
+ "ρ=m/V":eq(mi('ρ'),mf(mi('m'),mi('V'))),
+ "1/r²":mf(mn('1'),sq(r)),"F = a/r²":eq(mi('F'),mf(a,sq(r))),
+ "τ=RC":eq(tau,mr(R,C)),"τ = R·C":eq(tau,mr(R,mo('·'),C)),
+ "U=U₀/e≈0,368U₀":mr(eq(mi('U'),mf(u0,mi('e'))),mo('≈'),mn('0,368'),u0),
+ "L = T²/(4π²C)":eq(mi('L'),mf(sq(T),mr(mn('4'),sq(mi('π')),C))),
+ "R = τ/C":eq(R,mf(tau,C)),"f=1/T":eq(mi('f'),mf(mn('1'),T)),
+ "π/4":mf(mi('π'),mn('4')),"√10":'<msqrt>'+mn('10')+'</msqrt>',"√a":'<msqrt>'+a+'</msqrt>',"∛2":'<mroot>'+mn('2')+mn('3')+'</mroot>'
+});
 const formKeys=Object.keys(inlineForms).sort((a,b)=>b.length-a.length);
 function typeset(n){
  const walk=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),nodes=[];
- while(walk.nextNode()){const t=walk.currentNode;if(!t.parentElement.closest("math,code,kbd,pre,script,style,input,textarea,.inline-math"))nodes.push(t)}
+ while(walk.nextNode()){const t=walk.currentNode;if(!t.parentElement.closest("math,code,kbd,pre,script,style,input,textarea,.inline-math,[data-no-sprachhilfe]"))nodes.push(t)}
  for(const t of nodes){let rest=t.data,frag=document.createDocumentFragment(),changed=false;
  while(rest){let pos=-1,key="";for(const k of formKeys){const i=rest.indexOf(k);if(i>=0&&(pos<0||i<pos)){pos=i;key=k}}if(pos<0){frag.append(rest);break}
  changed=true;frag.append(rest.slice(0,pos));const w=document.createElement("span");w.className="inline-math";w.dataset.original=key;w.dir="ltr";const math=document.createElementNS(mathNS,"math");math.setAttribute("aria-label",key);math.innerHTML=inlineForms[key];w.append(math);frag.append(w);rest=rest.slice(pos+key.length);}
@@ -45,7 +69,7 @@ function refresh(){
  if(observer)observer.disconnect();
  try{
  for(const [n,b] of inserted){if(!n.isConnected||!n.contains(b)||lang==="de"||b.dataset.source!==source(n)){b.remove();inserted.delete(n)}}
- for(const n of document.querySelectorAll("#lernen p,#lernen li,#mint-task p"))if(!n.closest(".zuweisung"))typeset(n);
+ for(const n of document.querySelectorAll("#lernen p,#lernen li,#mint-task p"))if(!n.closest(".zuweisung,[data-no-sprachhilfe]"))typeset(n);
  if(lang==="de"||loading)return;
  for(const n of document.querySelectorAll(selector)){if(n.matches(".woerter td")){const d=n.closest("details");if(d)d.open=true;}
  if(n.closest(skip)||n.querySelector("textarea,select")||inserted.has(n)||n.closest("[data-no-sprachhilfe]"))continue;if([...inserted.keys()].some(p=>p!==n&&p.contains(n)))continue;
