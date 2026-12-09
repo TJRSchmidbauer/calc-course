@@ -17,20 +17,34 @@ let exact=new Map(),patterns=[];
 function prepare(){exact=new Map();patterns=[];for(const [k,v] of Object.entries(dict)){if(typeof v!=="string")continue;const key=norm(k);if(/\{\d*\}/.test(key)){const parts=key.split(/\{\d*\}/);if(parts.join("").length<5)continue;const esc=x=>Array.from(x,c=>"\\^$.*+?()[]{}|".includes(c)?"\\"+c:c).join("");patterns.push({re:new RegExp("^"+parts.map(esc).join("(.+?)")+"$"),v});}else{exact.set(key,v);const short=strip(key);if(short!==key&&short.length>3&&!exact.has(short))exact.set(short,v)}}}
 const skip="script,style,svg,math,code,kbd,pre,textarea,input,select,.mc-grid,.mc-bar,.ui-grid,.ui-bar,.ui-tabs,.lang-menu,.sprachhilfe-text,.sprachhilfe-hinweis,.zuweisung,.workbook-actions,footer";
 const selector="main h1,main h2,main h3,main p,main li,main summary,main figcaption,main .rule,main .lead,main .t,main .anim-say,main .quiz-q,main .choice,main .fb,main .quiz-why,main .quiz-score,main .reg-label,main .btn,main .fach-values,main .fach-controls label,main .woerter td,main .mk,main .erklaerung,main .quiz-q,main .reg-next button,main .anim-btn,main .fb,main .hero .chip,main .workbook-open,#mint-task p,#mint-task li,#mint-task summary,#mint-task .work-step strong,#mint-task .work-step button";
+// Render mathematical notation in prose, not editable spreadsheet formulas.
+const mathNS="http://www.w3.org/1998/Math/MathML";
+const inlineForms={"U(t) = U∞·(1 − e^(−t/τ))":'<mrow><mi>U</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>U</mi><mi>∞</mi></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mi>t</mi><mi>τ</mi></mfrac></mrow></msup><mo>)</mo></mrow>',"a_y/(2v₀²)":'<mfrac><msub><mi>a</mi><mi>y</mi></msub><mrow><mn>2</mn><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup></mrow></mfrac>',"U∞":'<msub><mi>U</mi><mi>∞</mi></msub>',"U₀":'<msub><mi>U</mi><mn>0</mn></msub>',"e^(−t/τ)":'<msup><mi>e</mi><mrow><mo>−</mo><mfrac><mi>t</mi><mi>τ</mi></mfrac></mrow></msup>',"x(n+1)":'<msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub>',"x(n)":'<msub><mi>x</mi><mi>n</mi></msub>',"x(0)":'<msub><mi>x</mi><mn>0</mn></msub>'};
+const formKeys=Object.keys(inlineForms).sort((a,b)=>b.length-a.length);
+function typeset(n){
+ const walk=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walk.nextNode()){const t=walk.currentNode;if(!t.parentElement.closest("math,code,kbd,pre,script,style,input,textarea,.inline-math"))nodes.push(t)}
+ for(const t of nodes){let rest=t.data,frag=document.createDocumentFragment(),changed=false;
+ while(rest){let pos=-1,key="";for(const k of formKeys){const i=rest.indexOf(k);if(i>=0&&(pos<0||i<pos)){pos=i;key=k}}if(pos<0){frag.append(rest);break}
+ changed=true;frag.append(rest.slice(0,pos));const w=document.createElement("span");w.className="inline-math";w.dataset.original=key;w.dir="ltr";const math=document.createElementNS(mathNS,"math");math.setAttribute("aria-label",key);math.innerHTML=inlineForms[key];w.append(math);frag.append(w);rest=rest.slice(pos+key.length);}
+ if(changed)t.replaceWith(frag);}
+}
+
 const inserted=new Map();
-function source(n,full=false){const copy=n.cloneNode(true);copy.querySelectorAll(".sprachhilfe-text,svg,math,input,select,textarea,output,.anim-dots"+(full?"":",.step-no,.chip")).forEach(x=>x.remove());return norm(copy.textContent)}
+function source(n,full=false){const copy=n.cloneNode(true);copy.querySelectorAll(".inline-math").forEach(x=>x.replaceWith(x.dataset.original));copy.querySelectorAll(".sprachhilfe-text,svg,math,input,select,textarea,output,.anim-dots"+(full?"":",.step-no,.chip")).forEach(x=>x.remove());return norm(copy.textContent)}
 function lookup(key){const v=exact.get(key);if(v!==undefined)return plain(v);for(const p of patterns){const m=p.re.exec(key);if(!m)continue;let i=0;return plain(p.v).replace(/\{(\d*)\}/g,(_,n)=>m[1+(n!==""?+n:i++)]||"")}return ""}
 function refresh(){
  if(observer)observer.disconnect();
  try{
  for(const [n,b] of inserted){if(!n.isConnected||!n.contains(b)||lang==="de"||b.dataset.source!==source(n)){b.remove();inserted.delete(n)}}
+ for(const n of document.querySelectorAll("#lernen p,#lernen li,#mint-task p"))if(!n.closest(".zuweisung"))typeset(n);
  if(lang==="de"||loading)return;
  for(const n of document.querySelectorAll(selector)){if(n.matches(".woerter td")){const d=n.closest("details");if(d)d.open=true;}
  if(n.closest(skip)||n.querySelector("textarea,select")||inserted.has(n)||n.closest("[data-no-sprachhilfe]"))continue;if([...inserted.keys()].some(p=>p!==n&&p.contains(n)))continue;
  if(n.querySelector(selector))continue;
  const key=source(n);if(!key||key.length>2500)continue;
  const tr=lookup(source(n,true))||lookup(key)||lookup(strip(key));if(!tr||tr===key)continue;
- const b=document.createElement("span");b.className="sprachhilfe-text";b.lang=lang;b.dir=["ar","fa"].includes(lang)?"rtl":"ltr";b.dataset.source=key;b.textContent=tr;n.append(b);inserted.set(n,b);
+ const b=document.createElement("span");b.className="sprachhilfe-text";b.lang=lang;b.dir=["ar","fa"].includes(lang)?"rtl":"ltr";b.dataset.source=key;b.textContent=tr;typeset(b);n.append(b);inserted.set(n,b);
  }
  }finally{if(observer)observer.observe(document.body,{childList:true,subtree:true,characterData:true})}
 }
