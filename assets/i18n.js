@@ -1,159 +1,58 @@
-/* Sprachhilfe (DaZ) für den Calc-Kurs.
-   Die Seiten sind deutsch geschrieben. Wählt jemand eine andere Sprache, ersetzt dieses Skript
-   die Texte aus einem Wörterbuch: Schlüssel = deutscher Text (ohne HTML), Wert = Übersetzung (mit HTML).
-   Calc-Begriffe bleiben in den Übersetzungen deutsch – die Schüler arbeiten mit deutschem LibreOffice.
-   Fehlt eine Übersetzung, bleibt der deutsche Text stehen.
-   Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
-(function () {
-  "use strict";
-  const LANGS = {
-    de: { name: "Deutsch", flag: "🇩🇪" },
-    en: { name: "English", flag: "🇬🇧" },
-    uk: { name: "Українська", flag: "🇺🇦" },
-    ar: { name: "العربية", flag: "🇸🇾", dir: "rtl" },
-    ru: { name: "Русский", flag: "🌐" },
-    fr: { name: "Français", flag: "🇫🇷" },
-    es: { name: "Español", flag: "🇪🇸" },
-    tr: { name: "Türkçe", flag: "🇹🇷" },
-    fa: { name: "فارسی / دری", flag: "🌐", dir: "rtl" },
-    ro: { name: "Română", flag: "🇷🇴" },
-    sq: { name: "Shqip", flag: "🇦🇱" },
-    pl: { name: "Polski", flag: "🇵🇱" },
-    vi: { name: "Tiếng Việt", flag: "🇻🇳" },
-    bs: { name: "Bosanski", flag: "🇧🇦" },
-  };
-  const AVAILABLE = (document.currentScript && document.currentScript.dataset.langs || "de").split(",");
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* egal */ } },
-  };
-  const param = new URLSearchParams(location.search).get("lang");
-  let lang = param || store.get("calc-lang") || "de";
-  if (!AVAILABLE.includes(lang)) lang = "de";
-  if (param && AVAILABLE.includes(param)) store.set("calc-lang", param);
-
-  const base = (document.currentScript && document.currentScript.src || "").replace(/i18n\.js.*$/, "");
-  const pageId = (document.currentScript && document.currentScript.dataset.page) || "index";
-
-  const norm = (s) => String(s).replace(/<[a-zA-Z\/!][^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
-  let dict = null, patterns = [];
-
-  /** Übersetzt einen Text oder HTML-Schnipsel. Unbekanntes bleibt deutsch. */
-  function T(html) {
-    if (!dict || html === null || html === undefined) return html;
-    const key = norm(html);
-    if (!key) return html;
-    if (Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
-    for (const p of patterns) {
-      const m = p.re.exec(key);
-      if (!m) continue;
-      const vals = m.slice(1);
-      let i = 0;
-      return p.value.replace(/\{(\d*)\}/g, (_, n) => (n !== "" ? vals[+n] : vals[i++]) ?? "");
-    }
-    return html;
-  }
-  window.T = T;
-  window.I18N = { lang, T, ready: false };
-
-  /* ---------- Texte im Dokument ersetzen ---------- */
-  const UNIT = new Set(["H1", "H2", "H3", "P", "LI", "TH", "TD", "BUTTON", "LABEL", "SMALL", "FIGCAPTION", "A", "OPTION"]);
-  const SKIP = ".mc-grid, .mc-bar, .ui-grid, .ui-bar, .ui-tabs, script, style, svg, code.raw, .lang-menu, .wort";
-  const CONTROLS = "input, select, textarea, [id]";
-  const isUnit = (el) => (UNIT.has(el.tagName) || el.classList.contains("t") || el.matches(".chip, .badge, .rule, .calc, .day, .types strong, .types span, .brand span, .builder > span"))
-    && !el.querySelector(CONTROLS) && /\p{L}{2}/u.test(el.textContent);
-
-  function walk(el) {
-    if (el.nodeType !== 1 || el.matches(SKIP)) return;
-    if (isUnit(el)) {
-      const t = T(el.innerHTML);
-      if (t !== el.innerHTML) { el.innerHTML = t; el.setAttribute("data-tr", ""); return; }
-    }
-    for (const c of Array.from(el.children)) walk(c);
-  }
-
-  /* ---------- Sprachwahl im Kopf ---------- */
-  function menu() {
-    const bar = document.querySelector(".top .wrap");
-    if (!bar || AVAILABLE.length < 2) return;
-    const wrap = document.createElement("div");
-    wrap.className = "lang-menu";
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "lang-btn";
-    btn.setAttribute("aria-haspopup", "true");
-    btn.setAttribute("aria-label", "Sprache / Language");
-    btn.textContent = `🌐 ${LANGS[lang].name}`;
-    const list = document.createElement("ul");
-    list.hidden = true;
-    AVAILABLE.forEach((l) => {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      const u = new URL(location.href);
-      u.searchParams.set("lang", l);
-      a.href = u.pathname + u.search + u.hash;
-      a.textContent = `${LANGS[l].flag} ${LANGS[l].name}`;
-      a.lang = l;
-      if (l === lang) a.setAttribute("aria-current", "true");
-      a.addEventListener("click", () => store.set("calc-lang", l));
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-    btn.addEventListener("click", () => { list.hidden = !list.hidden; });
-    document.addEventListener("click", (ev) => { if (!wrap.contains(ev.target)) list.hidden = true; });
-    wrap.append(btn, list);
-    bar.insertBefore(wrap, bar.querySelector(".theme-btn"));
-    if (lang !== "de") {
-      const note = document.createElement("div");
-      note.className = "lang-note";
-      note.innerHTML = T("Sprachhilfe: Die Calc-Begriffe bleiben deutsch, so wie in LibreOffice an der Schule.");
-      document.querySelector("main")?.prepend(note);
-    }
-  }
-
-  const domReady = new Promise((r) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", r) : r()));
-  // Seitenskripte (DOMContentLoaded) erst starten, wenn das Wörterbuch da ist –
-  // sonst bleiben Rückmeldungen, die gleich beim Laden erscheinen, deutsch.
-  const waiting = [];
-  if (lang !== "de") {
-    const orig = document.addEventListener.bind(document);
-    document.addEventListener = function (type, fn, opts) {
-      if (type === "DOMContentLoaded" && !window.I18N.ready) { waiting.push(fn); return; }
-      return orig(type, fn, opts);
-    };
-  }
-  async function load(name) {
-    try {
-      const res = await fetch(`${base}i18n/${lang}/${name}.json`, { cache: "no-cache" });
-      return res.ok ? await res.json() : {};
-    } catch (e) { return {}; }
-  }
-
-  if (lang !== "de") {
-    document.documentElement.lang = lang;
-    if (LANGS[lang].dir) document.documentElement.dir = LANGS[lang].dir;
-    Promise.all([load("common"), load(pageId), domReady]).then(([common, page]) => {
-      dict = Object.assign({}, common, page);
-      patterns = Object.keys(dict).filter((k) => k.includes("{")).map((k) => ({
-        re: new RegExp("^" + k.split(/\{\d*\}/).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(.+?)") + "$"),
-        value: dict[k],
-      }));
-      waiting.splice(0).forEach((fn) => { try { fn(new Event("DOMContentLoaded")); } catch (e) { console.error(e); } });
-      setTimeout(() => {           // nach den Seitenskripten, damit auch Quiz & Co. schon da sind
-        document.title = T(document.title);
-        walk(document.body);
-        // Tooltips (z. B. Lektionsnamen im Lernpfad): Text ohne HTML, darum &amp; usw. zurückverwandeln
-        document.body.querySelectorAll("[title]").forEach((el) => {
-          const t = T(el.title);
-          if (t !== el.title) el.title = t.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
-        });
-        menu();
-        window.I18N.ready = true;
-        document.dispatchEvent(new Event("i18n-ready"));
-      }, 0);
-    });
-  } else {
-    domReady.then(() => setTimeout(menu, 0));
-  }
+/* Sprachhilfe (DaZ), CC BY-SA 4.0. Original dictionaries: herrseibert.de / KI Claude.
+   German remains authoritative. Never replace exercise DOM or execute translated HTML. */
+(function(){
+"use strict";
+const script=document.currentScript,base=new URL("./",script.src);
+const langs={de:["Deutsch","Sprachhilfe aus"],en:["English","AI-generated translation. The operator cannot reliably verify it. Errors are possible. The German original is authoritative."],uk:["Українська","Переклад створено за допомогою ШІ. Адміністратор сайту не може надійно його перевірити. Можливі помилки. Визначальним є німецький оригінал."],ar:["العربية","أُعدّت الترجمة بمساعدة الذكاء الاصطناعي. لا يستطيع مسؤول الموقع التحقق منها بشكل موثوق. قد توجد أخطاء. النص الألماني الأصلي هو المرجع."],ru:["Русский","Перевод создан с помощью ИИ. Администратор сайта не может надёжно его проверить. Возможны ошибки. Определяющим является немецкий оригинал."],tr:["Türkçe","Çeviri yapay zekâ yardımıyla hazırlanmıştır. Site yöneticisi çeviriyi güvenilir biçimde doğrulayamaz. Hatalar olabilir. Almanca özgün metin esas alınır."],fa:["فارسی / دری","ترجمه با کمک هوش مصنوعی تهیه شده است. مسئول وب‌سایت نمی‌تواند آن را به‌طور قابل اعتماد بررسی کند. احتمال خطا وجود دارد. متن اصلی آلمانی ملاک است."],ro:["Română","Traducerea a fost realizată cu ajutorul inteligenței artificiale. Administratorul site-ului nu o poate verifica în mod fiabil. Pot exista erori. Textul original în germană este cel de referință."],sq:["Shqip","Përkthimi është krijuar me ndihmën e inteligjencës artificiale. Administratori i faqes nuk mund ta verifikojë me siguri. Mund të ketë gabime. Teksti origjinal në gjermanisht është përcaktues."],pl:["Polski","Tłumaczenie przygotowano z pomocą sztucznej inteligencji. Administrator strony nie może go wiarygodnie zweryfikować. Możliwe są błędy. Wiążący jest niemiecki oryginał."],vi:["Tiếng Việt","Bản dịch được tạo với sự hỗ trợ của trí tuệ nhân tạo. Người quản lý trang web không thể kiểm tra bản dịch một cách đáng tin cậy. Có thể có sai sót. Bản gốc tiếng Đức là văn bản chính thức để đối chiếu."],fr:["Français","La traduction a été réalisée à l’aide de l’intelligence artificielle. Le responsable du site ne peut pas la vérifier de manière fiable. Des erreurs sont possibles. Le texte original allemand fait foi."],es:["Español","La traducción se ha realizado con ayuda de inteligencia artificial. El responsable del sitio no puede verificarla de forma fiable. Puede contener errores. El texto original alemán es el de referencia."],bs:["Bosanski","Prijevod je izrađen uz pomoć umjetne inteligencije. Administrator stranice ne može ga pouzdano provjeriti. Moguće su greške. Mjerodavan je njemački original."]};
+const page=script.dataset.page||location.pathname.split("/").pop().replace(/\.html$/,"")||"index";
+const get=()=>{try{return localStorage.getItem("tks-sprachhilfe")||"de"}catch{return "de"}};
+let lang=new URLSearchParams(location.search).get("lang")||get(), dict={}, generation=0, observer;
+if(!Object.hasOwn(langs,lang))lang="de";
+// All existing interactive engines continue to receive German strings.
+window.T=x=>x;window.I18N={lang:"de",T:window.T,ready:true};
+const norm=s=>String(s).replace(/\s+/g," ").trim();
+const plain=html=>{const doc=new DOMParser().parseFromString(String(html),"text/html");doc.querySelectorAll("script,style,iframe,object,embed,img,svg").forEach(n=>n.remove());return norm(doc.body.textContent)};
+const skip="script,style,svg,math,code,kbd,pre,textarea,input,select,.mc-grid,.mc-bar,.ui-grid,.ui-bar,.ui-tabs,.lang-menu,.sprachhilfe-text,.sprachhilfe-hinweis,.zuweisung,.workbook-actions,footer";
+const selector="main h1,main h2,main h3,main p,main li,main summary,main .anim-say,main .quiz-q,main .choice,main .fb,main .quiz-why,main .reg-label,#mint-task p,#mint-task li";
+const inserted=new Map();
+function source(n){const copy=n.cloneNode(true);copy.querySelectorAll(".sprachhilfe-text,svg,math,button,input,select,textarea,.step-no,.chip").forEach(x=>x.remove());return norm(copy.textContent)}
+function lookup(key){const v=dict[key];return typeof v==="string"?plain(v):""}
+function refresh(){
+ if(observer)observer.disconnect();
+ try{
+ for(const [n,b] of inserted){if(!n.isConnected||lang==="de"||b.dataset.source!==source(n)){b.remove();inserted.delete(n)}}
+ if(lang==="de")return;
+ for(const n of document.querySelectorAll(selector)){
+ if(n.closest(skip)||n.querySelector("input,textarea,select")||inserted.has(n)||n.querySelector("code,math")||n.closest(".zuweisung"))continue;
+ const key=source(n);if(!key||key.length>2500)continue;
+ const tr=lookup(key);if(!tr||tr===key)continue;
+ const b=document.createElement("span");b.className="sprachhilfe-text";b.lang=lang;b.dir=["ar","fa"].includes(lang)?"rtl":"ltr";b.dataset.source=key;b.textContent=tr;n.append(b);inserted.set(n,b);
+ }
+ }finally{if(observer)observer.observe(document.body,{childList:true,subtree:true,characterData:true})}
+}
+async function load(code,name){try{const r=await fetch(new URL("i18n/"+code+"/"+name+".json",base));return r.ok?await r.json():{}}catch{return {}}}
+async function change(code){
+ if(!Object.hasOwn(langs,code))return;
+ lang=code;const ticket=++generation;try{localStorage.setItem("tks-sprachhilfe",code)}catch{}
+ for(const b of inserted.values())b.remove();inserted.clear();dict={};
+ const note=document.getElementById("sprachhilfe-hinweis"),local=note.querySelector("[data-local]");
+ note.hidden=code==="de";local.textContent=code==="de"?"":langs[code][1];local.lang=code;local.dir=["ar","fa"].includes(code)?"rtl":"ltr";
+ if(code!=="de"){const sets=await Promise.all([load(code,"common"),load(code,page),load(code,"fachhilfe")]);if(ticket!==generation)return;dict=Object.assign({},...sets)}
+ refresh();
+}
+function init(){
+ const bar=document.querySelector(".top .wrap,.toolbar");if(!bar||document.getElementById("sprachhilfe-auswahl"))return;
+ const label=document.createElement("label");label.className="sprachhilfe-control";label.textContent="Sprachhilfe ";
+ const select=document.createElement("select");select.id="sprachhilfe-auswahl";select.setAttribute("aria-label","Sprachhilfe / Language support");
+ for(const [code,[name]] of Object.entries(langs)){const o=document.createElement("option");o.value=code;o.lang=code;o.textContent=code==="de"?"Aus · Deutsch":name;select.append(o)}
+ select.value=lang;label.append(select);bar.append(label);
+ const note=document.createElement("details");note.id="sprachhilfe-hinweis";note.className="sprachhilfe-hinweis";note.hidden=true;
+ const summary=document.createElement("summary");summary.textContent="KI-Sprachhilfe · nicht sprachlich geprüft";
+ const de=document.createElement("p");de.textContent="Die Übersetzungen wurden mit KI erstellt. Ich (Tobias Schmidbauer) kann sie mangels entsprechender Sprachkenntnisse nicht zuverlässig überprüfen. Fehler sind möglich. Maßgeblich ist die deutsche Originalfassung. Nicht übersetzte Texte bleiben deutsch.";
+ const local=document.createElement("p");local.dataset.local="";note.append(summary,de,local);
+ const main=document.querySelector("main");if(main)main.prepend(note);else bar.after(note);
+ let pending=false;observer=new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;refresh()})}});
+ select.onchange=()=>change(select.value);change(lang);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
