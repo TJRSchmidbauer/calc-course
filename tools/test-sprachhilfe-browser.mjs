@@ -1,0 +1,77 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const root='http://127.0.0.1:8765';
+const structure=JSON.parse(await fs.readFile('assets/kursstruktur.json','utf8'));
+const modules=JSON.parse(await fs.readFile('assets/lehrplan-module.json','utf8'));
+const langs=['en','fr','es','uk','ru','tr','pl','ro','bs','sq','vi','ar','fa'];
+const norm=s=>String(s).replace(/\s+/g,' ').trim();
+const dictionaries=Object.fromEntries(await Promise.all(langs.map(async l=>[l,JSON.parse(await fs.readFile('assets/i18n/'+l+'/fachhilfe.json','utf8'))])));
+const results=[],failures=[],errors=[],external=[];
+const browser=await chromium.launch();
+const context=await browser.newContext({locale:'de-DE',viewport:{width:1280,height:850}});
+const page=await context.newPage();
+context.on('request',r=>{if(!r.url().startsWith(root+'/')&&!/^(data:|blob:)/.test(r.url()))external.push(r.url())});
+page.on('pageerror',e=>errors.push(String(e)));
+async function language(lang){
+ await page.locator('#sprachhilfe-auswahl').selectOption(lang);
+ await page.waitForFunction(l=>window.I18N?.ready&&window.I18N.lang===l,l);
+ await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+}
+async function inspect(){
+ return page.evaluate(()=>{
+  const norm=s=>s.replace(/\s+/g,' ').trim();
+  function source(n){const c=n.cloneNode(true);c.querySelectorAll('.sprachhilfe-text').forEach(x=>x.remove());c.querySelectorAll('.inline-math').forEach(x=>x.replaceWith(x.dataset.original));return norm(c.textContent)}
+  const all=[...document.querySelectorAll('main h1,main h2,main h3,main p,main li,main summary,main .choice,main .reg-label,#mint-task p,#mint-task summary,#mint-task .work-step strong')];
+  return {texts:all.map(n=>({de:source(n),tr:[...n.children].find(x=>x.classList.contains('sprachhilfe-text'))?.textContent||'',lang:[...n.children].find(x=>x.classList.contains('sprachhilfe-text'))?.lang||''})),
+  count:document.querySelectorAll('.sprachhilfe-text').length,invalid:[...document.querySelectorAll('.sprachhilfe-text')].filter(n=>n.lang!==window.I18N.lang||n.querySelector('.sprachhilfe-text')).length,
+  missingDir:[...document.querySelectorAll('.sprachhilfe-text[lang=ar],.sprachhilfe-text[lang=fa]')].filter(n=>n.dir!=='rtl').length,
+  math:document.querySelectorAll('math').length};
+ });
+}
+async function record(e,lang,s,required=[]){
+ const missing=required.filter(k=>!s.texts.some(t=>(t.de===norm(k)||t.de.endsWith(' '+norm(k)))&&t.lang===lang&&t.tr.trim()));
+ const row={entry:e,lang,translated:s.count,unmatched:s.texts.filter(t=>t.de.length>3&&!t.tr).map(t=>t.de),missing};
+ results.push(row);
+ if(!s.count||s.invalid||s.missingDir||missing.length)failures.push({entry:e,lang,missing,count:s.count,invalid:s.invalid,missingDir:s.missingDir});
+}
+try{
+ for(const e of structure.entries){
+  const u=new URL(e.kind==='fachaufgabe'?'/aufgabe.html':'/'+e.path,root);u.searchParams.set('einheit',e.id);u.searchParams.set('lang','de');
+  if(e.kind==='fachaufgabe')u.searchParams.set('mint',e.module);
+  await page.goto(u.href,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(n=>document.title.startsWith(n+' '),e.number);
+  await page.locator('#sprachhilfe-auswahl').waitFor();
+  if(e.kind==='fachaufgabe')await page.locator('#lernen .math-formula math').first().waitFor({state:'attached'});
+  const m=modules.find(m=>m.id===e.module);
+  const fields=m?['titel','lernziel','idee','auftrag','vorwissen','hinweis','loesung','typische_fehler','transfer','beispieltyp'].map(k=>m[k]).filter(Boolean).concat(m.schritte||[]):[];
+  for(const lang of langs){await language(lang);await record(e.id,lang,await inspect(),fields);}
+  await language('de');assert.equal(await page.locator('.sprachhilfe-text').count(),0,e.id+' German mode');
+ }
+ // All 19 workspaces in every language; no editor initialization necessary for text inspection.
+ for(const m of modules){
+  const e=structure.entries.find(e=>e.module===m.id);if(!e)continue;
+  const u=new URL('/werkstatt.html',root);u.searchParams.set('mint',m.id);u.searchParams.set('einheit',e.id);u.searchParams.set('lang','de');
+  await page.goto(u.href,{waitUntil:'domcontentloaded'});
+  await page.locator('#mint-task .work-step').waitFor();
+  for(const lang of langs){
+   await language(lang);
+   const fields=['titel','idee','lernziel','vorwissen','beispieltyp','auftrag','hinweis','typische_fehler','loesung','transfer'].map(k=>m[k]).filter(Boolean);
+   await record('werkstatt:'+m.id,lang,await inspect(),fields);
+   // Test each actual work-step; switching must replace rather than accumulate old translations.
+   const prev=page.locator('.work-step button').first(),next=page.locator('.work-step button').last();
+   while(await prev.isEnabled())await prev.click();
+   for(let i=0;i<m.schritte.length;i++){
+    await page.waitForFunction(({l,de})=>{const p=document.querySelector('.work-step p .sprachhilfe-text');return p?.lang===l&&p.dataset.source===de},{l:lang,de:norm(m.schritte[i])},{timeout:5000}).catch(()=>failures.push({entry:'werkstatt:'+m.id,lang,step:i+1}));
+    if(i<m.schritte.length-1)await next.click();
+   }
+  }
+ }
+ if(errors.length||external.length)failures.push({errors,external:[...new Set(external)]});
+ console.log('Checked',results.length,'route/language combinations;',failures.length,'failures');
+ assert.equal(failures.length,0,JSON.stringify(failures.slice(0,20)));
+}finally{
+ await fs.mkdir('kursstruktur-report',{recursive:true});
+ await fs.writeFile('kursstruktur-report/sprachhilfe.json',JSON.stringify({results,failures,errors,external},null,2));
+ await browser.close();
+}
