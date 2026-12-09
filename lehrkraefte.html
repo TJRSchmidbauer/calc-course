@@ -23,7 +23,7 @@
 </main><footer><div class="wrap">Eigene Ergänzungen: Tobias Schmidbauer · CC BY-SA 4.0 · <a href="datenschutz.html">Datenschutz</a> · <a href="index.html">Kursübersicht</a></div></footer><script src="assets/kurs.js"></script><script src="assets/kurspfad.js"></script><script>
 (async()=>{const $=id=>document.getElementById(id);
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
-let modules,status,data,structure;try{[modules,status,data,structure]=await Promise.all([get("assets/lehrplan-module.json"),get("assets/pruefstatus.json"),get("assets/lehrer-daten.json"),KursPfad.data])}catch(e){$("count").textContent="Daten konnten nicht geladen werden.";return}
+let modules,status,structure;try{[modules,status,structure]=await Promise.all([get("assets/lehrplan-module.json"),get("assets/pruefstatus.json"),KursPfad.data])}catch(e){$("count").textContent="Daten konnten nicht geladen werden.";return}
 const st=id=>(status.eintraege[id]||{status:"entwurf"});
 const date=d=>d.split("-").reverse().join(".");
 const badge=(id,parent)=>{const s=st(id),b=document.createElement("span");b.className="badge"+(s.status==="geprueft"?" ok":"");b.textContent=s.status==="geprueft"?"Geprüft: "+s.von+", "+date(s.datum):"Entwurf, noch nicht geprüft";parent.append(b)};
@@ -51,7 +51,8 @@ $("stand").textContent=modules.length+" Fachaufgaben, davon "+done+" fachlich ge
 const mt=make("table","",$("matrix"),"matrix");mt.setAttribute("aria-label","Anzahl der Fachaufgaben je Jahrgangsstufe und Fach");const hr=make("tr","",make("thead","",mt));make("th","Jg.",hr);for(const f of fächer)make("th",f,hr);
 const mb=make("tbody","",mt);for(const k of klassen){const r=make("tr","",mb);make("th",k,r);for(const f of fächer){const n=modules.filter(m=>m.klasse===k&&m.fach===f).length;const td=make("td","",r,n?"":"none");const b=make("button",n||"–",td);b.type="button";b.setAttribute("aria-label",f+" Klasse "+k+": "+n+" Aufgaben");b.onclick=()=>{$("fach").value=f;$("klasse").value=k;$("status").value="";render();$("aufgaben").scrollIntoView({behavior:"smooth"})}}}
 // Aufgaben
-const title=p=>(data.lektionen.find(l=>l.pfad===p)||{titel:p}).titel;
+const allLessons=new Map([...structure.tools,...structure.entries.filter(e=>e.kind==="lektion")].map(e=>[e.path,e]));
+const title=p=>allLessons.get(p)?.title||p;
 function render(){const tb=$("aufgaben").tBodies[0];tb.replaceChildren();
 const list=modules.filter(m=>(!$("fach").value||m.fach===$("fach").value)&&(!$("klasse").value||m.klasse===Number($("klasse").value))&&(!$("status").value||st(m.id).status===$("status").value)).sort((a,b)=>a.klasse-b.klasse||a.fach.localeCompare(b.fach,"de")||a.titel.localeCompare(b.titel,"de"));
 $("count").textContent=list.length+" von "+modules.length+" Aufgaben";
@@ -64,6 +65,6 @@ for(const m of list){const r=make("tr","",tb);
  td=make("td","",r,"files");td.dataset.l="Dateien";const f=id=>"downloads/"+id;link("Lehrerfassung (PDF)",f("lehrer/"+m.id+".pdf"),td);link("XLSX",f("fach/"+m.id+".xlsx"),td);link("ODS (LibreOffice)",f("fach/"+m.id+".ods"),td)}}
 ["fach","klasse","status"].forEach(i=>$(i).onchange=render);render();
 // Lektionen
-const lb=$("lektionen").tBodies[0];for(const l of data.lektionen){const r=make("tr","",lb);let td=make("td","",r);td.dataset.l="Lektion";link(l.titel,l.pfad,td);td=make("td","",r);td.dataset.l="Empfohlen für";const es=structure.entries.filter(e=>e.path===l.pfad);if(!es.length)td.textContent="Jahrgangsübergreifend";for(const e of es){const a=link(e.number+" · Klasse "+e.grade,courseLink(e),td);a.style.display="block";assignButton(e,td)}td=make("td","",r);td.dataset.l="Fachaufgaben dazu";const ms=modules.filter(m=>(m.lektionen||[]).includes(l.pfad)||l.pfad==="extra/12-physik-regression.html"&&m.id.startsWith("ph12-"));if(!ms.length)td.textContent="–";ms.forEach(m=>{const a=link(m.fach+" "+(byModule(m.id)?.number||m.klasse)+": "+m.titel,courseLink(byModule(m.id)),td);a.style.display="block"})}
+const lb=$("lektionen").tBodies[0];for(const l of [...allLessons.values()].sort((a,b)=>a.title.localeCompare(b.title,"de"))){const r=make("tr","",lb);let td=make("td","",r);td.dataset.l="Lektion";link(l.title,l.path,td);td=make("td","",r);td.dataset.l="Empfohlen für";const es=structure.entries.filter(e=>e.path===l.path);if(!es.length)td.textContent="Jahrgangsübergreifend";for(const e of es){const a=link(e.number+" · Klasse "+e.grade,courseLink(e),td);a.style.display="block";assignButton(e,td)}td=make("td","",r);td.dataset.l="Fachaufgaben dazu";const ms=modules.filter(m=>(m.lektionen||[]).includes(l.path)||l.path==="extra/12-physik-regression.html"&&m.id.startsWith("ph12-"));if(!ms.length)td.textContent="–";ms.forEach(m=>{const a=link(m.fach+" "+(byModule(m.id)?.number||m.klasse)+": "+m.titel,courseLink(byModule(m.id)),td);a.style.display="block"})}
 })();
 </script></body></html>
