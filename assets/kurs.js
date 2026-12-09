@@ -206,13 +206,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   for (const a of document.querySelectorAll('a[href$=".ods"]')) {
     const name = decodeURIComponent(new URL(a.href).pathname.split("/").pop()).replace(/\.ods$/i, ".xlsx");
     if (!available.has(name)) continue;
+    const exerciseTitle=a.querySelector("strong")?.textContent?.trim()||a.textContent.trim();
     const original = a.cloneNode(true);
     original.className = "original-workbook";
     original.textContent = "ODS (Original)";
     original.setAttribute("aria-label", "Originaldatei herunterladen");
     a.after(original);
     const open = document.createElement("a"); open.className="gridcraft-link workbook-open"; open.textContent=/-(LOESUNG|BEISPIEL)\.xlsx$/i.test(name)?"Lösung in GridCraft ansehen":"Aufgabe in GridCraft öffnen";
-    const workspace = new URL("werkstatt.html",root); workspace.searchParams.set("file",name); workspace.searchParams.set("from",location.pathname.slice(root.pathname.length)); open.href=workspace.href; a.before(open); open.classList.add("primary-workbook"); const actions=document.createElement("span"); actions.className="workbook-actions"; open.before(actions); actions.append(open,a,original); original.hidden=false; original.removeAttribute("aria-hidden"); original.textContent="ODS herunterladen"; original.title="Mit LibreOffice am PC bearbeiten"; original.setAttribute("download",name.replace(/\.xlsx$/i,".ods")); original.setAttribute("aria-label","Original-Arbeitsmappe für LibreOffice herunterladen");
+    const workspace = new URL("werkstatt.html",root); workspace.searchParams.set("file",name); workspace.searchParams.set("from",location.pathname.slice(root.pathname.length)); open.href=workspace.href; a.before(open); open.classList.add("primary-workbook"); const actions=document.createElement("span"); actions.className="workbook-actions";actions.dataset.workbook=name; open.before(actions); const label=document.createElement("strong");label.className="workbook-title";label.textContent=exerciseTitle||"Arbeitsmappe";actions.append(label,open,a,original); original.hidden=false; original.removeAttribute("aria-hidden"); original.textContent="ODS herunterladen"; original.title="Mit LibreOffice am PC bearbeiten"; original.setAttribute("download",name.replace(/\.xlsx$/i,".ods")); original.setAttribute("aria-label","Original-Arbeitsmappe für LibreOffice herunterladen");
     a.href = new URL("downloads/xlsx/" + encodeURIComponent(name), root).href;
     a.setAttribute("download", name); a.classList.add("workbook-download"); a.setAttribute("aria-label",name+" herunterladen"); a.title="XLSX-Datei herunterladen"; a.textContent="XLSX herunterladen";
     a.querySelectorAll("small").forEach(s => {s.textContent = s.textContent.replace(/\.ods/g, ".xlsx");});
@@ -310,6 +311,7 @@ document.addEventListener("DOMContentLoaded", async ()=>{
     if(match&&rel!==path)a.href=k.url(match).href;
    }
    if(e){
+    for(const group of main.querySelectorAll(".workbook-actions[data-workbook]")){for(const a of group.querySelectorAll("a[download]")){const ext=a.href.match(/\.(xlsx|ods)$/i)?.[0];if(ext){const base=group.dataset.workbook.replace(/\.xlsx$/i,"").replace(/^(?:k[89]-\d{2}-|x\d{2}-)/,"");a.download=e.number+"-"+base+ext;}}}
     const bar=main.querySelector(".reg-tabs");
     if(bar){let n=bar.querySelector(".reg-nr");if(!n){n=node("span");n.className="reg-nr";n.setAttribute("aria-hidden","true");bar.append(n)}n.textContent=e.number;}
     k.assignment(main);
