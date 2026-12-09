@@ -45,9 +45,17 @@ body{font-size:16px}code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,monos
 /* Course identity and compact assignment/workbook controls. */
 #course-path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
 #course-path ol{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0}
-#course-path li{list-style:none}#course-path li a,#course-path li span{min-width:2.6em;min-height:32px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+#course-path li{list-style:none}
 #course-path .btn{font-size:.875rem;min-height:36px;padding:4px 10px}
 .workbook-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px;flex:1;min-width:0}
 .workbook-title{flex-basis:100%}.dl .workbook-actions a{width:auto;min-width:0;flex:none;padding:6px 10px}
 .zuweisung p{margin:4px 0;overflow-wrap:anywhere}
 #course-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+
+/* True circles: reserve room for 12.10 without stretching. */
+#course-path li a,#course-path li span,.path li a,.path li span{width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;padding:0;border-radius:50%;aspect-ratio:1;box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;font-size:13px;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;flex:none}
+.reg-nr{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;aspect-ratio:1;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums;line-height:1;flex:none}
+.reg-nr[hidden]{display:none}
+.reg-tab .reg-no{width:28px;min-width:28px;height:28px;padding:0;border-radius:50%;aspect-ratio:1;box-sizing:border-box}
+.step-no{border-radius:50%;aspect-ratio:1;flex:none}
+@media(max-width:640px){.reg-nr{display:none}}
