@@ -164,9 +164,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const script = Array.from(document.scripts).find(s => /\/assets\/kurs\.js(?:\?|$)/.test(s.src));
   if (!script) return;
-  const css = document.createElement("link");
-  css.rel = "stylesheet"; css.href = new URL("ts-theme.css", script.src).href;
-  if (!document.querySelector('link[href*="ts-theme.css"]')) document.head.append(css);
+  // Brand styles are loaded synchronously in every HTML head, not after rendering.
   const brand = document.querySelector(".top .brand");
   if (brand) {
     brand.replaceChildren();
