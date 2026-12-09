@@ -10,7 +10,7 @@ const results=[],failures=[],errors=[],external=[],animationResults=[];
 const correct={nu5:1,m6:0,nu7:2,m7:1,m8f:1,m8z:1,ph8:1,m9:0,inf9:1,m10:0,ph10:0,m11:1};
 const browser=await chromium.launch();
 const context=await browser.newContext({locale:'de-DE',viewport:{width:1280,height:850}});
-const page=await context.newPage();
+const page=await context.newPage();page.setDefaultTimeout(5000);
 context.on('request',r=>{if(!r.url().startsWith(root+'/')&&!/^(data:|blob:)/.test(r.url()))external.push(r.url())});
 page.on('pageerror',e=>errors.push(String(e)));
 async function language(lang){
@@ -41,7 +41,7 @@ async function verifyAnimation(e,lang){
    const code=await box.locator('.fach-sheet code').textContent();
    assert(code.trim().startsWith('='),'spreadsheet formula must remain editable German syntax');
    assert.equal(await box.locator('.fach-sheet code .sprachhilfe-text').count(),0);
-   await box.locator('.fach-sheet .sprachhilfe-text').waitFor();
+   await box.locator('.fach-sheet .sprachhilfe-text').first().waitFor();
    const slider=box.locator('input[type=range]').first();
    await slider.evaluate(n=>{n.value=n.max;n.dispatchEvent(new Event('input',{bubbles:true}))});
    assert(!(await box.locator('.fach-values').innerText()).includes('NaN'));
@@ -50,7 +50,7 @@ async function verifyAnimation(e,lang){
  }
  if(Object.hasOwn(correct,e.module)){
   const quiz=box.locator('.fach-mini-check');
-  await quiz.locator('.quiz-q .sprachhilfe-text').waitFor();
+  await quiz.locator('.quiz-q .sprachhilfe-text').first().waitFor();
   const options=quiz.locator('.choice'),wrong=(correct[e.module]+1)%await options.count();
   await options.nth(wrong).click();
   await quiz.locator('.btn-row button').click();

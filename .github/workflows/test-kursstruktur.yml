@@ -92,10 +92,6 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/course-http.log 2>&1 &
           node tools/test-kursstruktur.mjs
-      - name: Teacher, responsive and offline acceptance
-        run: |
-          curl --fail --silent http://127.0.0.1:8765/index.html >/dev/null || (python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/course-http.log 2>&1 & sleep 1)
-          node tools/test-abschluss.mjs
       - name: Browser language matrix
         if: ${{ !cancelled() }}
         run: |
@@ -105,5 +101,24 @@ jobs:
         if: always()
         with:
           name: kursstruktur-report
+          path: kursstruktur-report/
+          if-no-files-found: warn
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Teacher, responsive and offline acceptance
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/course-http.log 2>&1 &
+          sleep 1
+          mkdir -p kursstruktur-report
+          node tools/test-abschluss.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: abschluss-report
           path: kursstruktur-report/
           if-no-files-found: warn
