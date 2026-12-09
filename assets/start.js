@@ -29,7 +29,7 @@
     const key = store.get("calc-zuletzt");
     const box = document.getElementById("weiter");
     if (!key || !box) return;
-    const karte = document.querySelector(`a.unit[data-key="${key}"]`);
+    const karte = Array.from(document.querySelectorAll("a.unit[data-key]")).find(a=>a.dataset.key===key);
     if (!karte) return;
     const s = stand(key);
     if (!s) return;
@@ -39,15 +39,14 @@
       if (!next || !next.matches("a.unit")) return;   // letzte Lektion der Klasse geschafft
       ziel = next; label = T("Als Nächstes:");
     }
-    const klasse = (ziel.dataset.key || "").match(/^k(\d)/);
-    const nr = (klasse ? klasse[1] + "." : "") + ziel.querySelector(".no").textContent.trim();
+    const nr = ziel.dataset.number || "";
     const titel = ziel.querySelector("strong").textContent.trim();
     const a = document.createElement("a");
     a.className = "weiter-btn";
     a.href = ziel.getAttribute("href");
     a.innerHTML = `<span class="w-play" aria-hidden="true">▶</span><span><small></small><strong></strong></span>`;
     a.querySelector("small").textContent = label;
-    a.querySelector("strong").textContent = `${nr} · ${titel}`;
+    a.querySelector("strong").textContent = nr?`${nr} · ${titel}`:titel;
     a.setAttribute("data-tr", "");
     box.appendChild(a);
     box.hidden = false;
