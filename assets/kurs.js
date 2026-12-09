@@ -1,6 +1,9 @@
 /* Calc-Kurs · gemeinsame Bausteine: Hell/Dunkel, Quiz, Ich-kann-Liste. Lizenz: CC BY-SA 4.0 · Erstellt von der KI Claude von Anthropic. */
 (function () {
   "use strict";
+  const faviconURL=new URL("../favicon.svg?v=ts20261209",document.currentScript.src);
+  document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]').forEach(n=>n.remove());
+  const favicon=document.createElement("link");favicon.rel="icon";favicon.type="image/svg+xml";favicon.href=faviconURL.href;document.head.append(favicon);
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* privat-Modus: egal */ } },
