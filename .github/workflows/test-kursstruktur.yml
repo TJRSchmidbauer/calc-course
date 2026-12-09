@@ -1,0 +1,71 @@
+name: Kursstruktur und Aufgabenzuweisung
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'assets/kursstruktur.json'
+      - 'assets/kurspfad.js'
+      - 'assets/kurs.js'
+      - 'assets/start.js'
+      - 'assets/register.js'
+      - 'assets/lektionsschritte.js'
+      - 'assets/lehrplan-module.json'
+      - 'index.html'
+      - 'lernen.html'
+      - 'aufgabe.html'
+      - 'lehrkraefte.html'
+      - 'lehrplan.html'
+      - 'werkstatt.html'
+      - 'k8/**'
+      - 'k9/**'
+      - 'extra/**'
+      - 'tools/build-kursstruktur.py'
+      - 'tools/test-kursstruktur.mjs'
+      - '.github/workflows/test-kursstruktur.yml'
+permissions:
+  contents: read
+jobs:
+  course:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate registry and generated index
+        run: python3 tools/build-kursstruktur.py --check
+      - name: Validate JavaScript syntax
+        run: |
+          for f in assets/kurs.js assets/start.js assets/register.js assets/kurspfad.js assets/lektionsschritte.js tools/test-kursstruktur.mjs; do node --check "$f"; done
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.script=False
+                  self.parts=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=="script" and "src" not in dict(attrs):
+                      self.script=True
+                      self.parts=[]
+              def handle_data(self,data):
+                  if self.script:self.parts.append(data)
+              def handle_endtag(self,tag):
+                  if tag=="script" and self.script:
+                      self.script=False
+                      subprocess.run(["node","--check","-"],input="".join(self.parts),text=True,check=True)
+          for file in ("index.html","lernen.html","aufgabe.html","lehrkraefte.html","lehrplan.html","werkstatt.html"):
+              Scripts().feed(Path(file).read_text())
+          PY
+      - name: Browser integration
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/course-http.log 2>&1 &
+          node tools/test-kursstruktur.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kursstruktur-report
+          path: kursstruktur-report/
+          if-no-files-found: warn
