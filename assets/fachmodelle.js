@@ -7,6 +7,7 @@ const mi=s=>"<mi>"+s+"</mi>", mn=s=>"<mn>"+s+"</mn>", mo=s=>"<mo>"+s+"</mo>";
 const row=(...a)=>"<mrow>"+a.join("")+"</mrow>";
 const sub=(a,b)=>"<msub>"+a+b+"</msub>", sup=(a,b)=>"<msup>"+a+b+"</msup>";
 const frac=(a,b)=>"<mfrac>"+row(a)+row(b)+"</mfrac>";
+const sum=(term)=>row("<munderover>"+mo("∑")+row(mi("i"),mo("="),mn(1))+mi("n")+"</munderover>",term);
 const sqrt=a=>"<msqrt>"+a+"</msqrt>", par=a=>row(mo("("),a,mo(")"));
 const eq=(a,b)=>row(a,mo("="),b), mul=(a,b)=>row(a,mo("·"),b);
 const plus=(a,b)=>row(a,mo("+"),b), minus=(a,b)=>row(a,mo("−"),b);
@@ -16,9 +17,9 @@ const expneg=sup(mi("e"),row(mo("−"),frac(t,tau)));
 const f={
  nu5:[eq(sub(mi("Δh"),mi("i")),minus(sub(mi("h"),mi("i")),sub(mi("h"),minus(mi("i"),mn(1)))))],
  nu7:[eq(mi("ρ"),frac(m,mi("V")))],
- m6:[eq(mi("x̄"),frac(row(mo("∑"),sub(x,mi("i"))),mi("n")))],
+ m6:[eq(mi("x̄"),frac(sum(sub(x,mi("i"))),mi("n")))],
  m7:[eq(call("f",x),minus(mul(mn(2),squared(x)),mn(3)))],
- m8f:[eq(sub(call("K",x),mi("A")),plus(mn(20),mul(mn("0,30"),x))),eq(sub(call("K",x),mi("B")),plus(mn(50),mul(mn("0,20"),x)))],
+ m8f:[eq(row(sub(mi("K"),mi("A")),par(x)),plus(mn(20),mul(mn("0,30"),x))),eq(row(sub(mi("K"),mi("B")),par(x)),plus(mn(50),mul(mn("0,20"),x)))],
  m8z:[eq(mi("h"),frac(mi("H"),mi("n"))),eq(mi("P"),frac(mn(1),mn(6)))],
  m9:[eq(sub(x,plus(mi("n"),mn(1))),frac(plus(sub(x,mi("n")),frac(a,sub(x,mi("n")))),mn(2))),eq(a,mn(10)),sqrt(mn(10))],
  m10:[row(mi("π"),mo("≈"),mul(mn(4),frac(sub(mi("N"),mi("Treffer")),sub(mi("N"),mi("gesamt")))))],
@@ -26,7 +27,7 @@ const f={
  ph8:[eq(mi("F"),mul(mi("D"),mi("s")))],
  ph10:[eq(plus(mul(sub(m,mn(1)),sub(mi("v"),mn(1))),mul(sub(m,mn(2)),sub(mi("v"),mn(2)))),mul(par(plus(sub(m,mn(1)),sub(m,mn(2)))),mi("v′")))],
  inf9:[eq(sub(mi("P"),mi("Ende")),minus(sub(mi("P"),mi("Summe")),mi("Rabatt")))],
- m12reg:[eq(mi("ŷ"),plus(mul(m,x),b)),eq(sub(mi("e"),mi("i")),minus(yn,yhat)),eq(mi("S"),row(mo("∑"),squared(par(minus(yn,yhat)))))],
+ m12reg:[eq(mi("ŷ"),plus(mul(m,x),b)),eq(sub(mi("e"),mi("i")),minus(yn,yhat)),eq(mi("S"),sum(squared(par(minus(yn,yhat)))))],
  "ph12-potential":[eq(call("φ",x),plus(mul(a,x),b)),eq(sub(mi("E"),mi("x")),row(mo("−"),frac(row(mi("d"),phi),row(mi("d"),x))))],
  "ph12-querfeld":[eq(x,mul(v0,t)),eq(y,mul(frac(ay,mn(2)),squared(t))),eq(y,mul(frac(ay,mul(mn(2),squared(v0))),squared(x)))],
  "ph12-coulomb":[eq(mi("F"),frac(a,squared(r))),eq(a,mul(frac(mn(1),mul(mul(mn(4),mi("π")),sub(mi("ε"),mn(0)))),row(mo("|"),sub(mi("q"),mn(1)),sub(mi("q"),mn(2)),mo("|"))))],
@@ -90,7 +91,7 @@ function animation(parent,mod,done){
   if(stage>=2){add("line",{x1:X(xv),x2:X(xv),y1:30,y2:260,stroke:"var(--muted)","stroke-dasharray":"4 4"});add("circle",{cx:X(xv),cy:Y(fn(xv)),r:7,fill:"var(--brand-dot)",stroke:"var(--text)","stroke-width":1.2,class:"model-marker"})}
   output.textContent=fmt(av)+" "+c.unit;
   const loss=data.reduce((sum,[x,y])=>sum+(y-fn(x))**2,0);
-  value.textContent=stage===0?"Die Punkte sind konstruierte Beispielwerte.":stage===1?c.label+" = "+fmt(av)+" "+c.unit:stage>=2?c.symbol+" = "+fmt(xv)+" · "+c.yLabel+" = "+fmt(fn(xv))+(stage>=3?" · Fehlerquadratsumme: "+fmt(loss):""):"";
+  value.textContent=stage===0?"Die Punkte sind konstruierte Beispielwerte.":stage===1?c.label+" = "+fmt(av)+" "+c.unit:stage>=2?xh+": "+fmt(xv)+" · "+yh+": "+fmt(fn(xv))+(stage>=3?" · Fehlerquadratsumme: "+fmt(loss):""):"";
   controls.hidden=stage<1;scanLabel.hidden=play.hidden=stage<2;sheet.hidden=stage<3;
  }
  const messages=["Trage die Werte als Punkte ein. Was fällt dir auf?","Jetzt erscheint die Modellkurve. Verändere den Parameter und beobachte den Unterschied.",c.explain+" Fahre die Kurve mit dem Regler ab oder spiele den Verlauf ab.","Die farbigen Strecken sind die Residuen. Ändere den Parameter und versuche, die Fehlerquadratsumme zu verkleinern. Mit der Formel in C2 rechnest du in GridCraft weiter."];

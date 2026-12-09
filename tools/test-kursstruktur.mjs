@@ -64,6 +64,12 @@ try{
  }
  const e=structure.entries.find(e=>e.id==='j6-diagramme-pruefen');
  await open(e);await page.locator('#lernen-schritte .reg-tabs').waitFor();
+ const demo=page.locator('.extra-demo');await demo.waitFor();
+ const before=await demo.locator('svg rect').first().getAttribute('height');
+ await demo.getByRole('button',{name:'Achse bei 190'}).click();
+ assert.notEqual(await demo.locator('svg rect').first().getAttribute('height'),before);
+ assert((await demo.locator('.fach-values').innerText()).includes('5 %'));
+
  assert.equal(await page.locator('.reg-panel:not([hidden])').count(),1);
  assert(await page.locator('#reg-tab-kurz-check').isDisabled());
  await page.locator('.reg-panel:not([hidden]) .reg-next button').click();

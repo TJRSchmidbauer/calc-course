@@ -8,7 +8,7 @@ function add(parent,tag,attrs,text){const n=document.createElementNS(ns,tag);for
 function button(text,handler){const b=el("button",text,"btn");b.type="button";b.onclick=handler;return b}
 function range(label,min,max,step,value,handler){const l=el("label",label+" "),o=el("output"),i=el("input");i.type="range";i.min=min;i.max=max;i.step=step;i.value=value;i.setAttribute("aria-label",label);l.append(o,i);i.oninput=()=>{o.textContent=fmt(+i.value);handler()};o.textContent=fmt(+i.value);return {l,i}}
 function svg(){const s=document.createElementNS(ns,"svg");s.setAttribute("viewBox","0 0 640 280");s.setAttribute("role","img");return s}
-function demo(parent,title){const box=el("div","","anim fach-animation extra-demo"),say=el("p",title,"anim-say"),controls=el("div","","fach-controls"),status=el("p","","fach-values");status.setAttribute("aria-live","polite");box.append(say,controls);parent.append(box);return {box,say,controls,status}}
+function demo(parent,title){const box=el("div","","anim fach-animation extra-demo"),say=el("p",title,"anim-say"),controls=el("div","","fach-controls"),status=el("p","","fach-values");status.setAttribute("aria-live","polite");box.append(say,controls);const details=parent.querySelector("details");if(details)details.before(box);else parent.append(box);return {box,say,controls,status}}
 function flow(parent){
  const {box,controls,status}=demo(parent,"Verändere die Eingaben. Verfolge, wie die Werte von Zelle zu Zelle weitergegeben werden.");
  let stage=0;
@@ -66,5 +66,5 @@ function points(parent){
  xy.setAttribute("aria-pressed",String(numeric));cat.setAttribute("aria-pressed",String(!numeric));status.textContent=numeric?"Die x-Achse ist maßstäblich. Von 5 bis 10 ist der Abstand fünfmal so groß wie von 0 bis 1.":"Alle Kategorien stehen im gleichen Abstand. Die tatsächlichen x-Abstände sind nicht erkennbar."}
  render();
 }
-window.TKSExtraDemos={mount:(id,panels)=>{if(id==="13")flow(panels[0]);if(id==="14")axes(panels[0]);if(id==="15")table(panels[0]);if(id==="16")points(panels[1]||panels[0])}};
+window.TKSExtraDemos={mount:(id,panels)=>{if(id==="13")flow(panels[0]);if(id==="14"){axes(panels[0]);for(const graph of panels[0].querySelectorAll(":scope > svg"))graph.remove()}if(id==="15")table(panels[0]);if(id==="16")points(panels[1]||panels[0])}};
 })();

@@ -74,3 +74,5 @@ body{font-size:16px}code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,monos
 .fach-sheet code{white-space:normal;overflow-wrap:anywhere}
 .fach-animation .anim-say{min-height:0}
 .fach-animation .anim-ctl{flex-wrap:wrap}
+
+.demo-overflow{overflow-x:auto}.flow-demo{min-width:540px;width:100%;font-variant-numeric:tabular-nums}.extra-demo button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}.extra-demo table{background:var(--surface)}

@@ -31,6 +31,7 @@ async function init(){
    const h=p.querySelector("h2");if(h&&!h.querySelector(".step-no")){h.textContent=h.textContent.replace(/^\d+\.\s*/,"");const span=document.createElement("span");span.className="step-no";span.textContent=String(i+1);h.prepend(span," ")}
    box.append(p);
  }
+ if(window.TKSExtraDemos)TKSExtraDemos.mount(lesson[1],panels);
  const questions=checks[lesson[1]];
  if(questions){
    const check=document.createElement("section");check.className="card";check.id="kurz-check";check.dataset.wait="";
