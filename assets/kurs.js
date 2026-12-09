@@ -246,13 +246,13 @@ document.addEventListener("DOMContentLoaded", async ()=>{
  const root=new URL("../",script.src), path=location.pathname.slice(root.pathname.length);
  if(!/^(k8|k9|extra)\//.test(path))return;
  const main=document.querySelector("main");if(!main)return;
- let modules;try{const r=await fetch(new URL("assets/lehrplan-module.json",root));if(!r.ok)return;modules=await r.json();}catch(e){return;}
+ let modules,status={eintraege:{}};try{const r=await fetch(new URL("assets/lehrplan-module.json",root));if(!r.ok)return;modules=await r.json();try{const s=await fetch(new URL("assets/pruefstatus.json",root));if(s.ok)status=await s.json();}catch(e){}}catch(e){return;}
  const matches=modules.filter(m=>m.lektionen&&m.lektionen.includes(path));if(!matches.length)return;
  const el=(tag,text,parent,cls)=>{const x=document.createElement(tag);if(cls)x.className=cls;x.textContent=text;parent.append(x);return x;};
  const section=document.createElement("section");section.className="card gym-transfer";section.id="fachtransfer";
  el("h2","Anwenden im Gymnasium",section);el("p","Dieselben Tabellenwerkzeuge nutzen wir jetzt in einem fachlichen Zusammenhang.",section,"lead");
  for(const m of matches){
- const item=el("article","",section,"gym-exercise");el("p",m.fach+" · Jahrgangsstufe "+m.klasse,item,"gym-meta");el("h3",m.titel,item);el("p",m.auftrag,item);
+ const item=el("article","",section,"gym-exercise");el("p",m.fach+" · Jahrgangsstufe "+m.klasse+" · "+((status.eintraege[m.id]||{}).status==="geprueft"?"fachlich geprüft":"Entwurf, noch nicht fachlich geprüft"),item,"gym-meta");el("h3",m.titel,item);el("p",m.auftrag,item);
  const a=el("a","Aufgabe in GridCraft bearbeiten",item,"gridcraft-link workbook-open");const url=new URL("werkstatt.html",root);url.searchParams.set("mint",m.id);url.searchParams.set("from",path);a.href=url.href;
  const files=el("p","Als Datei: ",item);for(const ext of ["xlsx","ods"]){const f=el("a",ext==="xlsx"?"XLSX (Excel)":"ODS (LibreOffice)",files);f.href=new URL("downloads/fach/"+m.id+"."+ext,root).href;f.setAttribute("download","");if(ext==="xlsx")files.append(" · ");}
  const d=el("details","",item);el("summary","Hinweise und Erwartungshorizont",d);el("p",m.loesung,d);

@@ -1,0 +1,213 @@
+{
+ "lektionen": [
+  {
+   "pfad": "extra/01-zaehlenwenn.html",
+   "titel": "ZÄHLENWENN – zählen, was passt",
+   "jahrgaenge": [
+    8,
+    10
+   ]
+  },
+  {
+   "pfad": "extra/02-haushaltsbuch.html",
+   "titel": "Haushaltsbuch – mein Geld im Griff",
+   "jahrgaenge": []
+  },
+  {
+   "pfad": "extra/03-sortieren-filtern.html",
+   "titel": "Sortieren & Filtern – große Tabellen bändigen",
+   "jahrgaenge": []
+  },
+  {
+   "pfad": "extra/04-drucken.html",
+   "titel": "Drucken wie ein Profi",
+   "jahrgaenge": []
+  },
+  {
+   "pfad": "extra/05-brutto-netto.html",
+   "titel": "Brutto und Netto – was bleibt vom Ausbildungsgehalt?",
+   "jahrgaenge": []
+  },
+  {
+   "pfad": "extra/06-handyvertrag.html",
+   "titel": "Projekt: Welcher Handyvertrag passt zu mir?",
+   "jahrgaenge": [
+    8
+   ]
+  },
+  {
+   "pfad": "extra/07-sverweis.html",
+   "titel": "SVERWEIS – Calc schlägt nach",
+   "jahrgaenge": []
+  },
+  {
+   "pfad": "extra/08-datum.html",
+   "titel": "Datum & Zeit – wie viele Tage noch?",
+   "jahrgaenge": []
+  },
+  {
+   "pfad": "extra/09-text.html",
+   "titel": "Text-Tricks – Namen und E-Mail-Adressen bauen",
+   "jahrgaenge": []
+  },
+  {
+   "pfad": "extra/10-zufall.html",
+   "titel": "Zufall & Spiele – würfeln, werfen, drehen",
+   "jahrgaenge": [
+    10
+   ]
+  },
+  {
+   "pfad": "extra/11-regression.html",
+   "titel": "Lineare Regression",
+   "jahrgaenge": [
+    12
+   ]
+  },
+  {
+   "pfad": "extra/12-physik-regression.html",
+   "titel": "Physik · Kurvenlabor",
+   "jahrgaenge": [
+    12
+   ]
+  },
+  {
+   "pfad": "extra/13-datenfluss.html",
+   "titel": "Datenflussdiagramme",
+   "jahrgaenge": [
+    9
+   ]
+  },
+  {
+   "pfad": "extra/14-diagramme-pruefen.html",
+   "titel": "Diagramme prüfen",
+   "jahrgaenge": [
+    6
+   ]
+  },
+  {
+   "pfad": "extra/15-tabelle-sinnvoll.html",
+   "titel": "Lohnt sich die Tabelle?",
+   "jahrgaenge": [
+    7
+   ]
+  },
+  {
+   "pfad": "extra/16-punktwolke.html",
+   "titel": "Punktwolke",
+   "jahrgaenge": [
+    8
+   ]
+  },
+  {
+   "pfad": "k8/01-erste-schritte.html",
+   "titel": "Erste Schritte – Zellen, Eingeben, Formatieren",
+   "jahrgaenge": [
+    5,
+    6
+   ]
+  },
+  {
+   "pfad": "k8/02-erste-formeln.html",
+   "titel": "Erste Formeln – Calc rechnet für dich",
+   "jahrgaenge": [
+    6,
+    7
+   ]
+  },
+  {
+   "pfad": "k8/03-funktionen.html",
+   "titel": "Funktionen – ganze Bereiche auf einmal",
+   "jahrgaenge": [
+    6,
+    7
+   ]
+  },
+  {
+   "pfad": "k8/04-ausfuellen.html",
+   "titel": "Formeln ausfüllen – einmal schreiben, überall rechnen",
+   "jahrgaenge": [
+    7,
+    8,
+    11
+   ]
+  },
+  {
+   "pfad": "k8/05-absolute-bezuege.html",
+   "titel": "Absolute Bezüge – das $ als Anker",
+   "jahrgaenge": [
+    8,
+    9,
+    11
+   ]
+  },
+  {
+   "pfad": "k8/06-diagramme.html",
+   "titel": "Diagramme – Zahlen auf einen Blick",
+   "jahrgaenge": [
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "pfad": "k8/07-projekt-klassenfahrt.html",
+   "titel": "Projekt: Wir planen die Klassenfahrt",
+   "jahrgaenge": []
+  },
+  {
+   "pfad": "k9/01-fehlerdetektiv.html",
+   "titel": "Fehlerdetektiv – Fehler finden und reparieren",
+   "jahrgaenge": [
+    9
+   ]
+  },
+  {
+   "pfad": "k9/02-prozentrechnung.html",
+   "titel": "Prozentrechnung – Rabatt, Anteile, Mehrwertsteuer",
+   "jahrgaenge": [
+    6
+   ]
+  },
+  {
+   "pfad": "k9/03-wenn.html",
+   "titel": "WENN 1 – Calc stellt eine Frage",
+   "jahrgaenge": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "pfad": "k9/04-wenn-rechnen.html",
+   "titel": "WENN 2 – Dann und Sonst rechnen",
+   "jahrgaenge": [
+    8,
+    9
+   ]
+  },
+  {
+   "pfad": "k9/05-wenn-grenzen.html",
+   "titel": "WENN 3 – Grenzen in eigenen Zellen",
+   "jahrgaenge": [
+    8,
+    9
+   ]
+  },
+  {
+   "pfad": "k9/06-bedingte-formatierung.html",
+   "titel": "Bedingte Formatierung 1 – Calc färbt selbst",
+   "jahrgaenge": []
+  },
+  {
+   "pfad": "k9/07-bedingte-formatierung-2.html",
+   "titel": "Bedingte Formatierung 2 – Ampel, Text und Grenzen",
+   "jahrgaenge": []
+  },
+  {
+   "pfad": "k9/08-fit-fuer-die-probe.html",
+   "titel": "Fit für die Probe",
+   "jahrgaenge": []
+  }
+ ]
+}

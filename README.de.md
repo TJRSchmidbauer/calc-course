@@ -8,7 +8,7 @@ Freier, interaktiver Lernpfad zur Tabellenkalkulation mit [GridCraft](https://gi
 
 ## Schnellstart für Lehrkräfte
 
-[Anleitung für Lehrkräfte](docs/LEHRKRAEFTE.md) · [GridCraft aktualisieren](docs/UPDATE.md) · [Physik-Kurvenlabor Q12](https://tjrschmidbauer.github.io/tks-course/extra/12-physik-regression.html)
+[Für Lehrkräfte (Übersicht, Prüfstatus, PDFs)](https://tjrschmidbauer.github.io/tks-course/lehrkraefte.html) · [Anleitung für Lehrkräfte](docs/LEHRKRAEFTE.md) · [GridCraft aktualisieren](docs/UPDATE.md) · [Physik-Kurvenlabor Q12](https://tjrschmidbauer.github.io/tks-course/extra/12-physik-regression.html)
 
 ![Startseite mit Jahrgangsregistern](docs/screenshots/startseite.png)
 

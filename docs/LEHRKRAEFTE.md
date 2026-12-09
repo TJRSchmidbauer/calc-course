@@ -8,6 +8,10 @@ Wähle die Jahrgangsstufe 5–12. Die Kacheln unter „Passende Lernlektionen“
 
 ![Startseite und Jahrgangsregister](screenshots/startseite.png)
 
+Die Seite [Für Lehrkräfte](../lehrkraefte.html) zeigt alle Fachaufgaben nach Jahrgangsstufe und Fach, den Lehrplanbezug, die vorbereitenden Lektionen und den Prüfstatus. Die Matrix macht sichtbar, wo es noch keine Aufgabe gibt. Zu jeder Fachaufgabe gibt es eine Lehrerfassung als PDF (Lernziel, Schritte, Beispieldaten, Erwartungshorizont, typische Fehler) und eine Sammelfassung aller Aufgaben.
+
+**Prüfstatus:** Neue Inhalte gelten als Entwurf, bis eine Lehrkraft sie geprüft hat. Eintragen mit `python3 tools/pruefen.py nu5 m6 --von "Name"` (oder `--alle`), danach `python3 tools/build-lehrer.py`, damit die PDFs den Stand zeigen. Die Seite `lehrkraefte.html` ist nicht in andere Sprachen übersetzt.
+
 ## 2. Aufgabe bearbeiten
 
 Öffne eine Lektion und bearbeite die Einführung. Der Abschnitt „Anwenden im Gymnasium“ verbindet die Werkzeuge mit einem Fachkontext. Öffne eine Arbeitsmappe über „Aufgabe bearbeiten“. Alternativ lade das ODS-Original für LibreOffice am PC oder die XLSX-Datei (Excel) herunter. Die Fachaufgaben und die Zusatzseiten 13–16 gibt es ebenfalls in beiden Formaten (downloads/fach, erzeugt mit tools/build-fach-downloads.py).

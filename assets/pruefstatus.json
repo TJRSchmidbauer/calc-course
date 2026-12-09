@@ -1,0 +1,80 @@
+{
+  "hinweis": "Stand der fachlichen Prüfung. Neue Inhalte sind Entwürfe, bis eine Lehrkraft sie geprüft hat. Eintragen mit: python3 tools/pruefen.py <id> --von \"Name\"",
+  "eintraege": {
+    "nu5": {
+      "status": "entwurf"
+    },
+    "nu7": {
+      "status": "entwurf"
+    },
+    "m6": {
+      "status": "entwurf"
+    },
+    "m7": {
+      "status": "entwurf"
+    },
+    "m8f": {
+      "status": "entwurf"
+    },
+    "m8z": {
+      "status": "entwurf"
+    },
+    "m9": {
+      "status": "entwurf"
+    },
+    "m10": {
+      "status": "entwurf"
+    },
+    "m11": {
+      "status": "entwurf"
+    },
+    "ph8": {
+      "status": "entwurf"
+    },
+    "ph10": {
+      "status": "entwurf"
+    },
+    "inf9": {
+      "status": "entwurf"
+    },
+    "m12reg": {
+      "status": "entwurf"
+    },
+    "ph12-potential": {
+      "status": "entwurf"
+    },
+    "ph12-querfeld": {
+      "status": "entwurf"
+    },
+    "ph12-coulomb": {
+      "status": "entwurf"
+    },
+    "ph12-entladung": {
+      "status": "entwurf"
+    },
+    "ph12-aufladung": {
+      "status": "entwurf"
+    },
+    "ph12-schwingung": {
+      "status": "entwurf"
+    },
+    "extra/11-regression.html": {
+      "status": "entwurf"
+    },
+    "extra/12-physik-regression.html": {
+      "status": "entwurf"
+    },
+    "extra/13-datenfluss.html": {
+      "status": "entwurf"
+    },
+    "extra/14-diagramme-pruefen.html": {
+      "status": "entwurf"
+    },
+    "extra/15-tabelle-sinnvoll.html": {
+      "status": "entwurf"
+    },
+    "extra/16-punktwolke.html": {
+      "status": "entwurf"
+    }
+  }
+}
