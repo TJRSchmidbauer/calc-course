@@ -67,7 +67,7 @@ function animation(parent,mod,done){
  const controls=node("div","","fach-controls"), label=node("label",c.label+" "), param=node("input"), output=node("output");
  param.type="range";param.min=c.min;param.max=c.max;param.step=c.step;param.value=c.a;param.setAttribute("aria-label",c.label);label.append(output,param);controls.append(label);
  const scanLabel=node("label",c.symbol+" im Modell "),scan=node("input");scan.type="range";scan.min=xmin;scan.max=xmax;scan.step=(xmax-xmin)/200;scan.value=xmin;scan.setAttribute("aria-label",c.symbol+" im Modell");scanLabel.append(scan);controls.append(scanLabel);
- const value=node("p","","fach-values"), sheet=node("p","","fach-sheet");sheet.append("In GridCraft, Zelle C2: ",node("code",c.code));
+ const value=node("p","","fach-values"), sheet=node("p","","fach-sheet");sheet.append(node("span","In GridCraft, Zelle C2:","anim-part")," ",node("code",c.code));
  const play=node("button","▶ Verlauf abspielen","btn");play.type="button";controls.append(play);
  const nav=node("div","","anim-ctl"), dots=node("span","","anim-dots"), next=node("button","▶ Start","btn anim-btn");next.type="button";dots.setAttribute("aria-hidden","true");for(let i=0;i<4;i++)dots.append(node("i"));nav.append(dots,next);
  box.append(say,plot,controls,value,sheet,nav);parent.append(box);
@@ -91,10 +91,14 @@ function animation(parent,mod,done){
   if(stage>=2){add("line",{x1:X(xv),x2:X(xv),y1:30,y2:260,stroke:"var(--muted)","stroke-dasharray":"4 4"});add("circle",{cx:X(xv),cy:Y(fn(xv)),r:7,fill:"var(--brand-dot)",stroke:"var(--text)","stroke-width":1.2,class:"model-marker"})}
   output.textContent=fmt(av)+" "+c.unit;
   const loss=data.reduce((sum,[x,y])=>sum+(y-fn(x))**2,0);
-  value.textContent=stage===0?"Die Punkte sind konstruierte Beispielwerte.":stage===1?c.label+" = "+fmt(av)+" "+c.unit:stage>=2?xh+": "+fmt(xv)+" · "+yh+": "+fmt(fn(xv))+(stage>=3?" · Fehlerquadratsumme: "+fmt(loss):""):"";
+  value.replaceChildren();
+  const item=(label,val)=>{const group=node("span","","model-value");group.append(node("span",label,"value-label")," ",node("bdi",val));group.lastChild.dir="ltr";value.append(group)};
+  if(stage===0)value.textContent="Die Punkte sind konstruierte Beispielwerte.";
+  if(stage===1)item(c.label,fmt(av)+" "+c.unit);
+  if(stage>=2){item(xh,fmt(xv));item(yh,fmt(fn(xv)));if(stage>=3)item("Fehlerquadratsumme",fmt(loss));}
   controls.hidden=stage<1;scanLabel.hidden=play.hidden=stage<2;sheet.hidden=stage<3;
  }
- const messages=["Trage die Werte als Punkte ein. Was fällt dir auf?","Jetzt erscheint die Modellkurve. Verändere den Parameter und beobachte den Unterschied.",c.explain+" Fahre die Kurve mit dem Regler ab oder spiele den Verlauf ab.","Die farbigen Strecken sind die Residuen. Ändere den Parameter und versuche, die Fehlerquadratsumme zu verkleinern. Mit der Formel in C2 rechnest du in GridCraft weiter."];
+ const messages=["Trage die Werte als Punkte ein. Was fällt dir auf?","Jetzt erscheint die Modellkurve. Verändere den Parameter und beobachte den Unterschied.",c.explain,"Die farbigen Strecken sind die Residuen. Ändere den Parameter und versuche, die Fehlerquadratsumme zu verkleinern. Mit der Formel in C2 rechnest du in GridCraft weiter."];
  function animate(){
   stop();
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){scan.value=xmax;render();return}
@@ -104,7 +108,7 @@ function animation(parent,mod,done){
  }
  play.onclick=()=>frame?stop():animate();
  param.oninput=scan.oninput=()=>{stop();render()};
- next.onclick=()=>{stop();stage=stage===3?0:stage+1;if(stage===0){param.value=c.a;scan.value=xmin}say.textContent=messages[stage];box.dataset.stage=String(stage);Array.from(dots.children).forEach((el,i)=>el.classList.toggle("on",i<=stage));next.textContent=stage===3?"↺ Nochmal ansehen":"Weiter ▶";render();if(stage===3&&done)done()};
+ next.onclick=()=>{stop();stage=stage===3?0:stage+1;if(stage===0){param.value=c.a;scan.value=xmin}say.replaceChildren(node("span",messages[stage],"anim-part"));if(stage===2)say.append(" ",node("span","Fahre die Kurve mit dem Regler ab oder spiele den Verlauf ab.","anim-part"));box.dataset.stage=String(stage);Array.from(dots.children).forEach((el,i)=>el.classList.toggle("on",i<=stage));next.textContent=stage===3?"↺ Nochmal ansehen":"Weiter ▶";render();if(stage===3&&done)done()};
  render();return true;
 }
 window.TKSFachmodelle={formulas,animation};
