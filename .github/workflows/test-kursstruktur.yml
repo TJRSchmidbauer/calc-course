@@ -31,13 +31,16 @@ on:
       - 'extra/**'
       - 'tools/build-kursstruktur.py'
       - 'tools/test-kursstruktur.mjs'
+      - 'tools/test-fachsprachhilfe.mjs'
+      - 'tools/test-sprachhilfe-browser.mjs'
+      - 'favicon.svg'
       - '.github/workflows/test-kursstruktur.yml'
 permissions:
   contents: read
 jobs:
   course:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - name: Validate registry and generated index
@@ -80,12 +83,19 @@ jobs:
           for file in ("index.html","lernen.html","aufgabe.html","lehrkraefte.html","lehrplan.html","werkstatt.html"):
               Scripts().feed(Path(file).read_text())
           PY
+      - name: Validate all subject dictionaries
+        run: node tools/test-fachsprachhilfe.mjs
       - name: Browser integration
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/course-http.log 2>&1 &
           node tools/test-kursstruktur.mjs
+      - name: Browser language matrix
+        if: ${{ !cancelled() }}
+        run: |
+          curl --fail --silent http://127.0.0.1:8765/index.html >/dev/null || (python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/course-http.log 2>&1 & sleep 1)
+          node tools/test-sprachhilfe-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
