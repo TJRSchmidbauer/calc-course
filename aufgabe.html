@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fachaufgabe · TKS Lernwerkstatt</title><link rel="stylesheet" href="assets/kurs.css?v=20261209-layout"><link rel="stylesheet" href="assets/ts-theme.css?v=20261209-layout"><script src="assets/kurs.js"></script><script src="assets/kurspfad.js"></script><script src="assets/register.js" defer></script><script src="assets/fachmodelle.js?v=20261209" defer></script><script src="assets/fachmodelle-junior.js?v=20261209" defer></script><script src="assets/i18n.js?v=sprachhilfe2" defer></script></head><body>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fachaufgabe · TKS Lernwerkstatt</title><link rel="stylesheet" href="assets/kurs.css?v=20261209-layout"><link rel="stylesheet" href="assets/ts-theme.css?v=20261209-layout"><script src="assets/kurs.js"></script><script src="assets/kurspfad.js"></script><script src="assets/unterricht.js"></script><script src="assets/register.js" defer></script><script src="assets/fachmodelle.js?v=20261209" defer></script><script src="assets/fachmodelle-junior.js?v=20261209" defer></script><script src="assets/i18n.js?v=sprachhilfe2" defer></script></head><body>
 <header class="top"><div class="wrap"><a class="brand" id="back" href="index.html"><strong class="ts-logo">ts<span>.</span></strong> TKS Lernwerkstatt</a><span class="spacer"></span><button class="theme-btn" type="button">Hell/Dunkel</button></div></header>
 <main class="wrap"><nav id="course-nav"></nav><section class="hero"><p class="meta" id="context"></p><h1 id="title">Fachaufgabe</h1><p id="goal"></p></section><div id="assignment"></div><div id="lernen"></div><p id="error" role="status"></p><p><a id="overview" href="index.html">Zur Kursübersicht</a></p></main>
 <footer><div class="wrap">Tobias Schmidbauer · CC BY-SA 4.0 · <a href="datenschutz.html">Datenschutz</a></div></footer>
@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
  document.title=e.number+" "+e.title+" · TKS Lernwerkstatt";
  KursPfad.assignment($("assignment"));
  const nav=$("course-nav");const b=document.createElement("a");b.href=overview;b.textContent="← Jahrgangsstufe "+e.grade;nav.append(b);
- const share=document.createElement("button");share.type="button";share.className="btn";share.textContent="Link kopieren";share.onclick=()=>KursPfad.copy(KursPfad.url(e,KursPfad.note()).href,share);nav.append(" ",share);
+ const share=document.createElement("button");share.type="button";share.className="btn";share.textContent="Link kopieren";share.onclick=()=>KursPfad.copy(TKSUnterricht.url(e,KursPfad.note(),TKSUnterricht.read()).href,share);nav.append(" ",share);
  const box=$("lernen");
  function section(title,body){
    const s=document.createElement("section");s.className="card";s.id="schritt-"+(box.children.length+1);
@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
  const ol=document.createElement("ol");for(const step of m.schritte||[]){const li=document.createElement("li");li.textContent=step;ol.append(li)}task.append(ol);fold(task,"Tipp",m.hinweis);
  const work=section("Jetzt in GridCraft","Öffne die vorbereitete Arbeitsmappe. Du kannst jederzeit hierher zurückkehren.");
  const u=new URL("werkstatt.html",KursPfad.root);u.searchParams.set("mint",m.id);u.searchParams.set("einheit",e.id);u.searchParams.set("grade",e.grade);if(KursPfad.note())u.hash=new URLSearchParams({auftrag:KursPfad.note()}).toString();
- const a=document.createElement("a");a.className="gridcraft-link workbook-open";a.href=u.href;a.textContent="Arbeitsmappe öffnen";work.append(a);
+ const a=document.createElement("a");a.className="gridcraft-link workbook-open";a.href=TKSUnterricht.preserve(u).href;a.textContent="Arbeitsmappe öffnen";work.append(a);
  const files=document.createElement("p");for(const ext of ["xlsx","ods"]){const f=document.createElement("a");f.href="downloads/fach/"+encodeURIComponent(m.id)+"."+ext;f.download=e.number+"-"+m.id+"."+ext;f.textContent=ext.toUpperCase()+" herunterladen";files.append(f," ")}work.append(files);
  const check=section("Überprüfe dein Ergebnis","Vergleiche erst nach deiner Bearbeitung. Erkläre Abweichungen und korrigiere gegebenenfalls deine Rechnung.");
  fold(check,"Erwartetes Ergebnis",m.loesung);fold(check,"Darauf solltest du achten",m.typische_fehler);
@@ -44,7 +44,16 @@ document.addEventListener("DOMContentLoaded",async()=>{
  const confirm=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";confirm.append(cb," Ich habe mein Ergebnis überprüft.");check.append(confirm);check.dataset.wait="";
  cb.addEventListener("change",()=>{if(cb.checked)Register.done(check.id)});
  const end=document.createElement("p");end.id="abschluss";end.textContent="Du kannst deine Arbeitsmappe speichern und zur Übersicht zurückkehren.";box.after(end);
- Register(box,{key:e.id,nr:e.number,after:"abschluss",lastLabel:"Fertig ↓"});
+ const opts=TKSUnterricht.read();
+ if(opts.level==="support"){task.querySelectorAll("details").forEach(d=>d.open=true);fold(task,"Vorwissen zur Unterstützung",m.vorwissen);task.querySelectorAll("details").forEach(d=>d.open=true)}
+ if(opts.level==="challenge"&&m.transfer){const p=document.createElement("p");p.textContent="Zusätzliche Herausforderung: "+m.transfer;task.append(p)}
+ const selected={intro:[intro],practice:[task,work,check],review:[intro,check],transfer:[task,work,check],present:[intro]}[opts.mode];
+ if(opts.mode==="transfer"&&m.transfer){const p=document.createElement("p");p.textContent="Vertiefungsauftrag: "+m.transfer;task.prepend(p)}
+ if(selected){for(const node of [...box.children])if(!selected.includes(node))node.remove();const full=document.createElement("a");full.href=KursPfad.target(e,KursPfad.note()).href;full.textContent="Vollständige Lektion öffnen";end.replaceChildren(full);
+ if(opts.mode==="present"){document.body.classList.add("teacher-present");const bar=document.createElement("div");bar.className="present-controls";const exit=document.createElement("a");exit.href=full.href;exit.textContent="Präsentation verlassen";const fs=document.createElement("button");fs.type="button";fs.textContent="Vollbild";fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else fs.textContent="Vollbild im Browser aktivieren"}catch{fs.textContent="Vollbild nicht verfügbar"}};bar.append(exit,fs);document.body.prepend(bar);document.addEventListener("keydown",ev=>{if(ev.target.matches("input,button,select,textarea,a"))return;if(ev.key==="ArrowRight"){intro.querySelector(".anim-btn,.anim-ctl button")?.click();ev.preventDefault()}})}
+ }else if(opts.level==="standard"){Register(box,{key:e.id,nr:e.number,after:"abschluss",lastLabel:"Fertig ↓"});}
+ else {const p=document.createElement("p");p.textContent="Bearbeite die Abschnitte der Reihe nach.";box.prepend(p)}
+
  }catch(e){$("error").textContent=e.message}
 });
 </script></body></html>

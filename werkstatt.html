@@ -8,7 +8,7 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}.toolbar{d
 </style><script src="assets/i18n.js?v=sprachhilfe2" defer></script></head><body>
 <div class="toolbar"><a id="back" href="index.html">← Kurs</a><strong class="ts-logo">ts<span style="color:#E8836B">.</span></strong><details class="ai-info"><summary>KI-Hinweis</summary><p>KI-Hinweis: Bei der Erstellung und Weiterentwicklung der Lernmaterialien und der Programmierung wurde künstliche Intelligenz eingesetzt (Claude von Anthropic und ChatGPT von OpenAI). KI-unterstützte Inhalte können Fehler enthalten. Aufgaben, Lösungen und Berechnungen sollten vor dem Unterrichtseinsatz fachlich geprüft werden. Für die Nutzung der Lernwerkstatt ist kein KI-Dienst erforderlich.</p></details><span class="filename" id="filename">TKS Lernwerkstatt</span><button id="restart" disabled>Aufgabe neu starten</button><button id="download" disabled>Datei erneut herunterladen</button></div>
 <div id="status" role="status" aria-live="polite">Editor wird geladen …</div><div id="error" hidden></div><form id="safe-entry" hidden><label for="safe-cell">Zelle</label><input id="safe-cell" value="A1" required pattern="[A-Za-z]{1,3}[1-9][0-9]{0,6}" spellcheck="false" autocapitalize="characters"><label for="safe-input">Formel</label><input id="safe-input" placeholder="=SUMME(1;2)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required><button id="safe-apply" type="submit">Übernehmen</button><small id="safe-feedback" role="status">Alternative Formeleingabe: Formel vollständig eingeben, dann übernehmen. Direktes Tippen im Tabellenraster kann bei sehr schneller Eingabe Zeichen verlieren.</small></form><iframe id="editor" title="GridCraft Tabelleneditor" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
-<script src="assets/kurspfad.js"></script><script src="assets/mint-xlsx.js"></script><script>
+<script src="assets/kurspfad.js"></script><script src="assets/unterricht.js"></script><script src="assets/mint-xlsx.js"></script><script>
 (async()=>{
 const $=id=>document.getElementById(id), frame=$("editor"), status=$("status");
 const params=new URLSearchParams(location.search), mint=params.get("mint"), fachdatei=params.get("fachdatei"), name=mint?"mint-"+mint+".xlsx":fachdatei||params.get("file"), from=params.get("from");
@@ -67,7 +67,7 @@ $("download").onclick=()=>{if(lastSaved)download(lastSaved.filename,lastSaved.by
 try{
 const d=await courseData;
 if(d){courseEntry=KursPfad.current(d);if(courseEntry){
- const source=from&&d.entries.find(e=>e.path===from&&e.grade===courseEntry.grade);const returnEntry=source||courseEntry;const back=KursPfad.target(returnEntry,KursPfad.note());$("back").href=back.href;$("back").textContent="← "+returnEntry.number+" Lektion";
+ const source=from&&d.entries.find(e=>e.path===from&&e.grade===courseEntry.grade);const returnEntry=source||courseEntry;const back=TKSUnterricht.preserve(KursPfad.target(returnEntry,KursPfad.note()));$("back").href=back.href;$("back").textContent="← "+returnEntry.number+" Lektion";
  const ctx=document.createElement("span");ctx.className="filename";ctx.id="course-context";ctx.textContent=courseEntry.number+" · Jahrgangsstufe "+courseEntry.grade;$("filename").before(ctx);
  document.title=courseEntry.number+" "+courseEntry.title+" · TKS Lernwerkstatt";
  }}
