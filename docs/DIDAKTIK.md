@@ -55,3 +55,11 @@ Lernfortschritt und aktueller Arbeitsschritt werden in localStorage, gespeichert
 - Register-Nachrüstung für Extra-Lektionen und neue Kurz-Checks für Datenfluss, Diagramme prüfen, Werkzeugeinsatz und Punktdiagramme.
 - Bestehende interaktive Regression und Kurvenlabor bleiben erhalten.
 - Weiterführend: altersgerechte Differenzierung mehrfach verwendeter Grundlagenlektionen, zusätzliche interaktive Übungsformen und fachliche Abnahme aller neuen Lektionen. Keine neue GridCraft-Kompilierung erforderlich.
+
+## Formelschreibweise und Erkläranimationen (9. Dezember 2026)
+
+Mathematische und physikalische Gleichungen werden auf den Fachaufgabenseiten mit nativem MathML dargestellt. Brüche, Potenzen, Wurzeln und Indizes bleiben semantisch erhalten. Davon getrennt stehen tatsächlich einzugebende Tabellenformeln in Monospace-Schrift; gespeicherte Arbeitsmappen und ihre Formeln werden durch die Darstellung nicht verändert.
+
+Die sieben Fachmodule der Q12 zeigen eine vom Lernenden gesteuerte Modellerklärung in der ersten Registerkarte: Beispieldaten, Modellkurve, Parameteränderung und Abfahren der Kurve, anschließend Residuen und Übertragung auf die Tabellenformel. Die dargestellten Daten sind konstruiert. Die Animationen sind keine Simulation des gesamten physikalischen Versuchsaufbaus, sondern eine Visualisierung des mathematischen Modells. Bei reduzierter Bewegung erfolgt die Darstellung ohne laufende Animation. Die bestehenden Laborseiten und Arbeitsmappen bleiben erhalten.
+
+Die Bedienlogik orientiert sich am Original: Start und Weiter, kurze Texte, eine sichtbare Aktion je Schritt. Die neuen Darstellungen müssen nicht als weiterer Pflichtschritt freigeschaltet werden; vorhandener Lernfortschritt bleibt gültig.

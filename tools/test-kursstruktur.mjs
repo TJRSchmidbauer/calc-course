@@ -33,11 +33,35 @@ try{
  assert.equal(await page.locator('.reg-panel:not([hidden])').count(),1);
  assert.equal(await page.locator('.reg-nr').innerText(),p6.number);
  assert(!(await page.locator('h1').innerText()).includes('Klasse 9'));
+ for(const sel of ['#course-path li a','#course-path li.now span','.reg-nr']){
+  const size=await page.locator(sel).first().evaluate(n=>{const r=n.getBoundingClientRect(),c=getComputedStyle(n);return [r.width,r.height,c.borderRadius]});
+  assert.equal(size[0],size[1],sel+' must be circular');assert.equal(size[2],'50%');
+ }
+ assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(251, 244, 236)');
+ assert(await page.locator('head link[href*="ts-theme.css"]').count());
+
  // Same source, two grade contexts, different IDs.
  await open(structure.entries.find(e=>e.id==='j5-erste-schritte'));
  await open(structure.entries.find(e=>e.id==='j6-erste-schritte'));
  // Test every canonical route and all new subject tasks.
- for(const e of structure.entries)await open(e);
+ for(const e of structure.entries){
+  await open(e);
+  if(e.kind==='fachaufgabe'){
+   await page.locator('.math-formula math').first().waitFor({state:'attached'});
+   if(e.grade===12){
+    const anim=page.locator('.fach-animation');await anim.waitFor({state:'visible'});
+    const next=anim.locator('.anim-btn');
+    await next.click();assert(await anim.locator('.model-point').count()>0);
+    await next.click();assert.equal(await anim.locator('.model-curve').count(),1);
+    await next.click();assert.equal(await anim.locator('.model-marker').count(),1);
+    await next.click();assert(await anim.locator('.model-residual').count()>0);
+    const before=await anim.locator('.model-curve').getAttribute('points');
+    await anim.locator('input[type=range]').first().evaluate(n=>{n.value=n.min;n.dispatchEvent(new Event('input',{bubbles:true}))});
+    assert.notEqual(await anim.locator('.model-curve').getAttribute('points'),before);
+    assert(await anim.locator('.fach-sheet code').isVisible());
+   }
+  }
+ }
  const e=structure.entries.find(e=>e.id==='j6-diagramme-pruefen');
  await open(e);await page.locator('#lernen-schritte .reg-tabs').waitFor();
  assert.equal(await page.locator('.reg-panel:not([hidden])').count(),1);

@@ -76,7 +76,7 @@ function animation(parent,mod,done){
  function render(){
   const av=Number(param.value),xv=Number(scan.value),fn=x=>c.fn(x,av,c.b);
   const samples=Array.from({length:121},(_,i)=>xmin+(xmax-xmin)*i/120);
-  const vals=[0,...data.map(p=>p[1]),...(stage>=1?samples.map(fn):[])];
+  const vals=[0,...(stage>=0?data.map(p=>p[1]):[1]),...(stage>=1?samples.map(fn):[])];
   const lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo||1)*.08;
   const X=x=>65+(x-xmin)/(xmax-xmin)*550,Y=y=>260-(y-lo+pad)/(hi-lo+2*pad)*216;
   plot.replaceChildren();
@@ -86,7 +86,7 @@ function animation(parent,mod,done){
   add("text",{x:615,y:300,"text-anchor":"end",fill:"currentColor","font-size":13},xh);
   if(stage>=1)add("polyline",{points:samples.map(x=>X(x)+","+Y(fn(x))).join(" "),fill:"none",stroke:"var(--accent)","stroke-width":3,class:"model-curve"});
   if(stage>=3)for(const [x,y] of data)add("line",{x1:X(x),x2:X(x),y1:Y(y),y2:Y(fn(x)),stroke:"var(--brand-dot)","stroke-width":3,class:"model-residual"});
-  for(const [x,y] of data)add("circle",{cx:X(x),cy:Y(y),r:5,fill:"var(--text)",stroke:"var(--surface)","stroke-width":1.5,class:"model-point"});
+  if(stage>=0)for(const [x,y] of data)add("circle",{cx:X(x),cy:Y(y),r:5,fill:"var(--text)",stroke:"var(--surface)","stroke-width":1.5,class:"model-point"});
   if(stage>=2){add("line",{x1:X(xv),x2:X(xv),y1:30,y2:260,stroke:"var(--muted)","stroke-dasharray":"4 4"});add("circle",{cx:X(xv),cy:Y(fn(xv)),r:7,fill:"var(--brand-dot)",stroke:"var(--text)","stroke-width":1.2,class:"model-marker"})}
   output.textContent=fmt(av)+" "+c.unit;
   const loss=data.reduce((sum,[x,y])=>sum+(y-fn(x))**2,0);

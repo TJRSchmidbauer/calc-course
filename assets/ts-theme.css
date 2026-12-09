@@ -59,3 +59,18 @@ body{font-size:16px}code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,monos
 .reg-tab .reg-no{width:28px;min-width:28px;height:28px;padding:0;border-radius:50%;aspect-ratio:1;box-sizing:border-box}
 .step-no{border-radius:50%;aspect-ratio:1;flex:none}
 @media(max-width:640px){.reg-nr{display:none}}
+
+/* Native mathematics: preserve formula structure without any CDN. */
+.math-formulas{margin:12px 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.math-formula{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;overflow-x:auto;padding:14px 10px}
+.math-formula math{font-size:clamp(1.05rem,2.4vw,1.35rem);font-family:math,serif;color:var(--text);margin:auto}
+.fach-animation svg{width:100%;height:auto;max-height:350px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--text)}
+.fach-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+.fach-controls label{flex:1;min-width:180px;display:grid;gap:4px;font-size:.92rem}
+.fach-controls input[type=range]{width:100%;accent-color:var(--accent)}
+.fach-controls output{font-variant-numeric:tabular-nums;color:var(--muted)}
+.fach-controls[hidden],.fach-controls [hidden],.fach-sheet[hidden]{display:none!important}
+.fach-values{font-variant-numeric:tabular-nums;font-size:.92rem;margin:6px 0}
+.fach-sheet code{white-space:normal;overflow-wrap:anywhere}
+.fach-animation .anim-say{min-height:0}
+.fach-animation .anim-ctl{flex-wrap:wrap}

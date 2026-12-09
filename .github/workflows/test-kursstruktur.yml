@@ -9,6 +9,10 @@ on:
       - 'assets/start.js'
       - 'assets/register.js'
       - 'assets/lektionsschritte.js'
+      - 'assets/fachmodelle.js'
+      - 'assets/kurs.css'
+      - 'assets/ts-theme.css'
+      - 'sw.js'
       - 'assets/lehrplan-module.json'
       - 'index.html'
       - 'lernen.html'
@@ -34,7 +38,7 @@ jobs:
         run: python3 tools/build-kursstruktur.py --check
       - name: Validate JavaScript syntax
         run: |
-          for f in assets/kurs.js assets/start.js assets/register.js assets/kurspfad.js assets/lektionsschritte.js tools/test-kursstruktur.mjs; do node --check "$f"; done
+          for f in assets/kurs.js assets/start.js assets/register.js assets/kurspfad.js assets/lektionsschritte.js assets/fachmodelle.js tools/test-kursstruktur.mjs; do node --check "$f"; done
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
