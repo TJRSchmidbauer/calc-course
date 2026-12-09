@@ -6,7 +6,6 @@ const structure=JSON.parse(await fs.readFile('assets/kursstruktur.json','utf8'))
 const modules=JSON.parse(await fs.readFile('assets/lehrplan-module.json','utf8'));
 const langs=['en','fr','es','uk','ru','tr','pl','ro','bs','sq','vi','ar','fa'];
 const norm=s=>String(s).replace(/\s+/g,' ').trim();
-const dictionaries=Object.fromEntries(await Promise.all(langs.map(async l=>[l,JSON.parse(await fs.readFile('assets/i18n/'+l+'/fachhilfe.json','utf8'))])));
 const results=[],failures=[],errors=[],external=[];
 const browser=await chromium.launch();
 const context=await browser.newContext({locale:'de-DE',viewport:{width:1280,height:850}});
@@ -15,7 +14,7 @@ context.on('request',r=>{if(!r.url().startsWith(root+'/')&&!/^(data:|blob:)/.tes
 page.on('pageerror',e=>errors.push(String(e)));
 async function language(lang){
  await page.locator('#sprachhilfe-auswahl').selectOption(lang);
- await page.waitForFunction(l=>window.I18N?.ready&&window.I18N.lang===l,l);
+ await page.waitForFunction(l=>window.I18N?.ready&&window.I18N.lang===l,lang);
  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
 }
 async function inspect(){
@@ -33,7 +32,7 @@ async function record(e,lang,s,required=[]){
  const missing=required.filter(k=>!s.texts.some(t=>(t.de===norm(k)||t.de.endsWith(' '+norm(k)))&&t.lang===lang&&t.tr.trim()));
  const row={entry:e,lang,translated:s.count,unmatched:s.texts.filter(t=>t.de.length>3&&!t.tr).map(t=>t.de),missing};
  results.push(row);
- if(!s.count||s.invalid||s.missingDir||missing.length)failures.push({entry:e,lang,missing,count:s.count,invalid:s.invalid,missingDir:s.missingDir});
+ if(!s.count||s.invalid||s.missingDir||missing.length){const failure={entry:e,lang,missing,count:s.count,invalid:s.invalid,missingDir:s.missingDir};failures.push(failure);console.log('FAIL',JSON.stringify(failure));}
 }
 try{
  for(const e of structure.entries){
@@ -46,7 +45,7 @@ try{
   const m=modules.find(m=>m.id===e.module);
   const fields=m?['titel','lernziel','idee','auftrag','vorwissen','hinweis','loesung','typische_fehler','transfer','beispieltyp'].map(k=>m[k]).filter(Boolean).concat(m.schritte||[]):[];
   for(const lang of langs){await language(lang);await record(e.id,lang,await inspect(),fields);}
-  await language('de');assert.equal(await page.locator('.sprachhilfe-text').count(),0,e.id+' German mode');
+  await language('de');assert.equal(await page.locator('.sprachhilfe-text').count(),0,e.id+' German mode');console.log('Course',e.id,'checked');
  }
  // All 19 workspaces in every language; no editor initialization necessary for text inspection.
  for(const m of modules){
