@@ -65,3 +65,7 @@ Die sieben Fachmodule der Q12 zeigen eine vom Lernenden gesteuerte Modellerklär
 Die Bedienlogik orientiert sich am Original: Start und Weiter, kurze Texte, eine sichtbare Aktion je Schritt. Die neuen Darstellungen müssen nicht als weiterer Pflichtschritt freigeschaltet werden; vorhandener Lernfortschritt bleibt gültig.
 
 Die vier Zusatzlektionen 13–16 ergänzen die bestehenden Kurz-Checks um veränderbare Beispiele: Datenfluss mit Rabattgrenze, abgeschnittene Diagrammachse, wiederholte Temperaturumrechnung und Vergleich von Kategorien- mit numerischen Achsen. Die bestehenden Schülerregister werden weiterverwendet.
+
+## Fachmodule der Jahrgangsstufen 5–11
+
+Alle zwölf Fachmodule erhalten ein fachlich eigenes, vierstufiges, klickgesteuertes Beispiel im ersten Register: Beobachtung, Rechenidee, Variation und Übertragung auf die Arbeitsmappe. Ein freiwilliger Kurz-Check mit erklärender Rückmeldung schließt die Animation ab. Zufallsexperimente verwenden die vorgegebenen Beispielwerte als Ausgangspunkt und ergänzen lokal erzeugte Zufallswerte. Die Modellanimationen sind idealisiert und keine realen Messungen. Die vorhandenen Lehrplanbezüge und Kennzeichnungen als ergänzende Anwendung bleiben unverändert; eine neue vollständige fachliche Lehrplanabnahme ist damit nicht erfolgt.

@@ -48,6 +48,17 @@ try{
   await open(e);
   if(e.kind==='fachaufgabe'){
    await page.locator('.math-formula math').first().waitFor({state:'attached'});
+   if(e.grade<12){
+    const anim=page.locator('.junior-animation');await anim.waitFor({state:'visible'});
+    const next=anim.locator('.anim-btn');
+    for(let i=0;i<4;i++){await next.click();assert.equal(await anim.getAttribute('data-stage'),String(i));}
+    assert(await anim.locator('.fach-sheet code').isVisible());
+    assert(await anim.locator('.fach-mini-check').isVisible());
+    const slider=anim.locator('input[type=range]').first();
+    await slider.evaluate(n=>{n.value=n.max;n.dispatchEvent(new Event('input',{bubbles:true}))});
+    assert(!(await anim.locator('.fach-values').innerText()).includes('NaN'));
+    await next.click();assert.equal(await anim.getAttribute('data-stage'),'0');
+   }
    if(e.grade===12){
     const anim=page.locator('.fach-animation');await anim.waitFor({state:'visible'});
     const next=anim.locator('.anim-btn');
