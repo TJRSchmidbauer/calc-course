@@ -6,28 +6,43 @@
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;border:1px solid var(--line);font-size:13px;white-space:nowrap}.badge.ok{background:#F6B48F;color:#2E2A28;border-color:#A0502C}
 .files a{display:block}
 @media(max-width:760px){.tbl thead{position:absolute;left:-9999px}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%;box-sizing:border-box}.tbl tr{margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.tbl td{border:0;border-bottom:1px solid var(--line);padding:6px 10px}.tbl td:last-child{border-bottom:0}.tbl td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted,#7b706a)}}
+#zuweisen label{display:grid;gap:4px;margin:10px 0}#zuweisen input,#zuweisen textarea,#zuweisen select{font:inherit;max-width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);min-height:44px}#zuweisen .actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#zuweisen textarea{width:100%;box-sizing:border-box}#assignment-url{width:100%;box-sizing:border-box}
 </style></head><body><header class="top"><div class="wrap"><a class="brand" href="index.html"><strong class="ts-logo">ts<span>.</span></strong> TKS Lernwerkstatt</a><span class="spacer"></span><a href="index.html">Kursübersicht</a><button type="button" class="theme-btn">Hell/Dunkel</button></div></header><main class="wrap" id="kursinhalt">
 <h1>Für Lehrkräfte</h1><p class="claim">Verstehen. Bauen. Teilen.</p>
 <p class="lead-in">Welche Aufgabe passt zu welchem Lehrplanabschnitt, wie lange dauert sie, und ist sie fachlich geprüft? Zu jeder Fachaufgabe gibt es eine Lehrerfassung zum Ausdrucken mit Lernziel, Schritten, Erwartungshorizont und typischen Fehlern.</p>
 <p><a href="downloads/lehrer/lehrerfassung-alle.pdf" download><strong>Alle Lehrerfassungen als PDF</strong></a> · <a href="https://github.com/TJRSchmidbauer/tks-course/blob/main/docs/LEHRKRAEFTE.md">Anleitung</a> · <a href="lehrplan.html">Aufgaben für Schülerinnen und Schüler</a></p>
-<p id="stand" role="status"></p>
+<section class="card" id="zuweisen"><h2>Aufgabe zuweisen</h2><p>Jahrgang und Aufgabe auswählen, optional einen Arbeitsauftrag ergänzen. Der Link funktioniert ohne Anmeldung. Keine Namen oder vertraulichen Angaben eingeben.</p><div class="filters"><label>Jahrgangsstufe<select id="assignment-grade"></select></label><label>Aufgabe<select id="assignment-unit"></select></label></div><label>Zusätzlicher Arbeitsauftrag (optional)<textarea id="assignment-note" rows="3" maxlength="1000" placeholder="z. B. Bearbeite die Lektion bis zum Kurz-Check."></textarea></label><label>Link für deine Klasse<input id="assignment-url" readonly></label><div class="actions"><button type="button" class="btn" id="copy-link">Link kopieren</button><button type="button" class="btn" id="copy-message">Arbeitsauftrag kopieren</button><a id="open-assignment" class="gridcraft-link" target="_blank" rel="noopener noreferrer">Vorschau öffnen</a></div><p class="note">Der Auftrag steckt im Link, wird nicht auf GitHub gespeichert und nicht an einen Server übertragen. Arbeitsstände bleiben im Browser. Abgabe wie gewohnt über dein schulisches System.</p></section><p id="stand" role="status"></p>
 <h2>Wo gibt es Aufgaben?</h2><p>Leere Felder zeigen, wo noch nichts angeboten wird. Ein Klick filtert die Liste darunter.</p><div id="matrix" style="overflow:auto"></div>
 <h2>Fachaufgaben</h2>
 <div class="filters"><label>Fach<select id="fach"><option value="">Alle Fächer</option></select></label><label>Jahrgangsstufe<select id="klasse"><option value="">Alle Klassen</option></select></label><label>Prüfstatus<select id="status"><option value="">Alle</option><option value="geprueft">Fachlich geprüft</option><option value="entwurf">Entwurf</option></select></label></div>
 <p id="count" role="status"></p>
 <table class="tbl" id="aufgaben"><thead><tr><th>Jg.</th><th>Aufgabe</th><th>Lehrplanbezug und Lernziel</th><th>Lektionen davor</th><th>Prüfstatus</th><th>Dateien</th></tr></thead><tbody></tbody></table>
-<h2>Lektionen</h2><p>Die Lektionen vermitteln die Werkzeuge. Die Jahrgangsstufe ist eine Empfehlung. „Alle“ heißt: nicht an eine Stufe gebunden.</p>
+<h2>Lektionen</h2><p>Die Lernpfadnummer bezeichnet die konkrete Einordnung in einem Jahrgang. Jahrgangsübergreifende Werkzeuge bleiben zusätzlich verfügbar.</p>
 <table class="tbl" id="lektionen"><thead><tr><th>Lektion</th><th>Empfohlen für</th><th>Fachaufgaben dazu</th></tr></thead><tbody></tbody></table>
 <p>Neue Inhalte gelten als Entwurf, bis eine Lehrkraft sie geprüft hat. Die Beispieldaten sind erfundene Übungswerte, keine Messungen.</p>
-</main><footer><div class="wrap">Eigene Ergänzungen: Tobias Schmidbauer · CC BY-SA 4.0 · <a href="datenschutz.html">Datenschutz</a> · <a href="index.html">Kursübersicht</a></div></footer><script src="assets/kurs.js"></script><script>
+</main><footer><div class="wrap">Eigene Ergänzungen: Tobias Schmidbauer · CC BY-SA 4.0 · <a href="datenschutz.html">Datenschutz</a> · <a href="index.html">Kursübersicht</a></div></footer><script src="assets/kurs.js"></script><script src="assets/kurspfad.js"></script><script>
 (async()=>{const $=id=>document.getElementById(id);
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
-let modules,status,data;try{[modules,status,data]=await Promise.all([get("assets/lehrplan-module.json"),get("assets/pruefstatus.json"),get("assets/lehrer-daten.json")])}catch(e){$("count").textContent="Daten konnten nicht geladen werden.";return}
+let modules,status,data,structure;try{[modules,status,data,structure]=await Promise.all([get("assets/lehrplan-module.json"),get("assets/pruefstatus.json"),get("assets/lehrer-daten.json"),KursPfad.data])}catch(e){$("count").textContent="Daten konnten nicht geladen werden.";return}
 const st=id=>(status.eintraege[id]||{status:"entwurf"});
 const date=d=>d.split("-").reverse().join(".");
 const badge=(id,parent)=>{const s=st(id),b=document.createElement("span");b.className="badge"+(s.status==="geprueft"?" ok":"");b.textContent=s.status==="geprueft"?"Geprüft: "+s.von+", "+date(s.datum):"Entwurf, noch nicht geprüft";parent.append(b)};
 const make=(tag,txt,parent,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e};
 const link=(txt,href,parent)=>{const a=make("a",txt,parent);a.href=href;return a};
+const byModule=id=>structure.entries.find(e=>e.module===id);
+const byPath=(path,grade)=>structure.entries.find(e=>e.path===path&&e.grade===grade);
+const courseLink=e=>e?KursPfad.url(e).href:"index.html";
+const g=$("assignment-grade"),unit=$("assignment-unit"),note=$("assignment-note"),output=$("assignment-url");
+for(let n=5;n<=12;n++){const o=make("option",String(n),g);o.value=n}
+g.value="6";
+function fillUnits(prefer){unit.replaceChildren();for(const e of structure.entries.filter(e=>e.grade===Number(g.value))){const o=make("option",e.number+" · "+e.title,unit);o.value=e.id}if(prefer&&Array.from(unit.options).some(o=>o.value===prefer))unit.value=prefer;updateAssignment()}
+function updateAssignment(){const e=structure.entries.find(e=>e.id===unit.value);if(!e)return;output.value=KursPfad.url(e,note.value.trim()).href;$("open-assignment").href=output.value;$("copy-link").textContent="Link kopieren";$("copy-message").textContent="Arbeitsauftrag kopieren"}
+g.onchange=()=>fillUnits();unit.onchange=updateAssignment;note.oninput=updateAssignment;
+$("copy-link").onclick=()=>KursPfad.copy(output.value,$("copy-link"));
+$("copy-message").onclick=()=>{const e=structure.entries.find(x=>x.id===unit.value);if(e)KursPfad.copy("Jahrgangsstufe "+e.grade+" · "+e.number+" "+e.title+"\n\n"+(note.value.trim()?note.value.trim()+"\n\n":"")+output.value,$("copy-message"))};
+function assignButton(e,parent){if(!e)return;const b=make("button","Zuweisen",parent,"btn");b.type="button";b.onclick=()=>{g.value=e.grade;fillUnits(e.id);$("zuweisen").scrollIntoView({behavior:"smooth"});note.focus()}}
+fillUnits();
+
 const fächer=["NuT","Mathematik","Physik","Informatik"],klassen=[5,6,7,8,9,10,11,12];
 for(const f of fächer)make("option",f,$("fach")).value=f;for(const k of klassen)make("option",k,$("klasse")).value=k;
 const done=modules.filter(m=>st(m.id).status==="geprueft").length;
@@ -42,13 +57,13 @@ const list=modules.filter(m=>(!$("fach").value||m.fach===$("fach").value)&&(!$("
 $("count").textContent=list.length+" von "+modules.length+" Aufgaben";
 for(const m of list){const r=make("tr","",tb);
  let td=make("td",m.klasse,r);td.dataset.l="Jahrgangsstufe";
- td=make("td","",r);td.dataset.l="Aufgabe";link(m.titel,"werkstatt.html?mint="+encodeURIComponent(m.id),td).style.fontWeight="700";make("small",m.fach+" · ca. "+m.dauer+" Minuten",td);
+ td=make("td","",r);td.dataset.l="Aufgabe";{const e=byModule(m.id);link((e?e.number+" ":"")+m.titel,courseLink(e),td).style.fontWeight="700";assignButton(e,td);}make("small",m.fach+" · ca. "+m.dauer+" Minuten",td);
  td=make("td","",r);td.dataset.l="Lehrplanbezug und Lernziel";link(m.bezug,m.quelle,td).rel="noreferrer";make("small",m.lernziel,td);
- td=make("td","",r);td.dataset.l="Lektionen davor";(m.lektionen||[]).forEach(p=>{const a=link(title(p),p,td);a.style.display="block"});
+ td=make("td","",r);td.dataset.l="Lektionen davor";(m.lektionen||[]).forEach(p=>{const e=byPath(p,m.klasse);const a=link((e?e.number+" ":"")+title(p),e?courseLink(e):p,td);a.style.display="block"});
  td=make("td","",r);td.dataset.l="Prüfstatus";badge(m.id,td);
- td=make("td","",r,"files");td.dataset.l="Dateien";const f=id=>"downloads/"+id;link("Lehrerfassung (PDF)",f("lehrer/"+m.id+".pdf"),td);link("XLSX (Excel)",f("fach/"+m.id+".xlsx"),td);link("ODS (LibreOffice)",f("fach/"+m.id+".ods"),td)}}
+ td=make("td","",r,"files");td.dataset.l="Dateien";const f=id=>"downloads/"+id;link("Lehrerfassung (PDF)",f("lehrer/"+m.id+".pdf"),td);link("XLSX",f("fach/"+m.id+".xlsx"),td);link("ODS (LibreOffice)",f("fach/"+m.id+".ods"),td)}}
 ["fach","klasse","status"].forEach(i=>$(i).onchange=render);render();
 // Lektionen
-const lb=$("lektionen").tBodies[0];for(const l of data.lektionen){const r=make("tr","",lb);let td=make("td","",r);td.dataset.l="Lektion";link(l.titel,l.pfad,td);td=make("td",l.jahrgaenge.length?"Klasse "+l.jahrgaenge.join(", "):"Alle",r);td.dataset.l="Empfohlen für";td=make("td","",r);td.dataset.l="Fachaufgaben dazu";const ms=modules.filter(m=>(m.lektionen||[]).includes(l.pfad)||l.pfad==="extra/12-physik-regression.html"&&m.id.startsWith("ph12-"));if(!ms.length)td.textContent="–";ms.forEach(m=>{const a=link(m.fach+" "+m.klasse+": "+m.titel,"werkstatt.html?mint="+encodeURIComponent(m.id),td);a.style.display="block"})}
+const lb=$("lektionen").tBodies[0];for(const l of data.lektionen){const r=make("tr","",lb);let td=make("td","",r);td.dataset.l="Lektion";link(l.titel,l.pfad,td);td=make("td","",r);td.dataset.l="Empfohlen für";const es=structure.entries.filter(e=>e.path===l.pfad);if(!es.length)td.textContent="Jahrgangsübergreifend";for(const e of es){const a=link(e.number+" · Klasse "+e.grade,courseLink(e),td);a.style.display="block";assignButton(e,td)}td=make("td","",r);td.dataset.l="Fachaufgaben dazu";const ms=modules.filter(m=>(m.lektionen||[]).includes(l.pfad)||l.pfad==="extra/12-physik-regression.html"&&m.id.startsWith("ph12-"));if(!ms.length)td.textContent="–";ms.forEach(m=>{const a=link(m.fach+" "+(byModule(m.id)?.number||m.klasse)+": "+m.titel,courseLink(byModule(m.id)),td);a.style.display="block"})}
 })();
 </script></body></html>
