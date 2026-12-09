@@ -36,5 +36,15 @@
   "Kondensatoraufladung": "Kondansatörün dolması",
   "Passt U(t) = U∞·(1 − e^(−t/τ))? Bestimmt U∞ und τ und berechnet, nach welcher Zeit 99 % der Endspannung erreicht sind.": "U(t) = U∞·(1 − e^(−t/τ)) modeli uygun mu? U∞ ve τ değerlerini belirle ve son gerilimin %99’una ulaşma süresini hesapla.",
   "Elektromagnetische Schwingung": "Elektromanyetik salınım",
-  "Bestimmt Amplitude und Periodendauer, daraus die Frequenz. Welche Induktivität gehört nach der Thomson-Gleichung zu C = 10 µF?": "Genliği ve periyodu, ardından frekansı belirle. Thomson bağıntısına göre C = 10 µF için endüktans nedir?"
+  "Bestimmt Amplitude und Periodendauer, daraus die Frequenz. Welche Induktivität gehört nach der Thomson-Gleichung zu C = 10 µF?": "Genliği ve periyodu, ardından frekansı belirle. Thomson bağıntısına göre C = 10 µF için endüktans nedir?",
+  "Darum geht es": "Konu nedir?",
+  "Deine Aufgabe": "Görevin",
+  "Jetzt in GridCraft": "Şimdi GridCraft’ta",
+  "Überprüfe dein Ergebnis": "Sonucunu kontrol et",
+  "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.": "Fiziksel temelli bir modeli örnek verilere uydurmak, parametreleri birimleriyle yorumlamak ve artıkları değerlendirmek.",
+  "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.": "A ve B sütunlarından XY saçılım grafiği oluştur. Bir model hipotezi kur.",
+  "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.": "C2’deki model formülünü ve H sütunundaki parametreleri incele. C2:E2’yi son ölçüm satırına kadar kopyala.",
+  "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.": "Model değerlerini ikinci veri serisi olarak ekle ve artıkları incele.",
+  "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.": "Hata kareleri toplamını azaltmak için serbest parametreleri ayarla; doğrusal regresyonda otomatik belirlenen değerleri kontrol et.",
+  "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt.": "Eğri laboratuvarıyla karşılaştır ve modelin neden yalnızca belirli koşullarda geçerli olduğunu fiziksel olarak açıkla."
 }
