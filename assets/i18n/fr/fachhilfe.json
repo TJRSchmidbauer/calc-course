@@ -36,5 +36,15 @@
   "Kondensatoraufladung": "Charge d’un condensateur",
   "Passt U(t) = U∞·(1 − e^(−t/τ))? Bestimmt U∞ und τ und berechnet, nach welcher Zeit 99 % der Endspannung erreicht sind.": "Le modèle U(t) = U∞·(1 − e^(−t/τ)) convient-il ? Détermine U∞ et τ puis le temps nécessaire pour atteindre 99 % de la tension finale.",
   "Elektromagnetische Schwingung": "Oscillation électromagnétique",
-  "Bestimmt Amplitude und Periodendauer, daraus die Frequenz. Welche Induktivität gehört nach der Thomson-Gleichung zu C = 10 µF?": "Détermine amplitude et période, puis fréquence. Quelle inductance correspond à C = 10 µF selon la formule de Thomson ?"
+  "Bestimmt Amplitude und Periodendauer, daraus die Frequenz. Welche Induktivität gehört nach der Thomson-Gleichung zu C = 10 µF?": "Détermine amplitude et période, puis fréquence. Quelle inductance correspond à C = 10 µF selon la formule de Thomson ?",
+  "Darum geht es": "De quoi s’agit-il ?",
+  "Deine Aufgabe": "Ta tâche",
+  "Jetzt in GridCraft": "Maintenant dans GridCraft",
+  "Überprüfe dein Ergebnis": "Vérifie ton résultat",
+  "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.": "Ajuster un modèle fondé sur la physique aux données d’exemple, interpréter les paramètres avec leurs unités et évaluer les résidus.",
+  "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.": "Crée un nuage de points XY à partir des colonnes A et B. Formule une hypothèse de modèle.",
+  "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.": "Examine la formule du modèle en C2 et les paramètres en H. Copie C2:E2 jusqu’à la dernière ligne de mesure.",
+  "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.": "Ajoute les valeurs du modèle comme deuxième série de données et observe les résidus.",
+  "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.": "Ajuste les paramètres libres pour réduire la somme des carrés des erreurs ; en régression linéaire, vérifie les valeurs déterminées automatiquement.",
+  "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt.": "Compare avec le laboratoire de courbes et justifie physiquement pourquoi le modèle n’est valable que sous certaines conditions."
 }
