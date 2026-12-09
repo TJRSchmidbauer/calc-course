@@ -114,11 +114,11 @@
         if (ok) {
           done[qi] = true; correct++;
           btns.forEach((x, xi) => { x.disabled = true; x.classList.remove("picked"); if (xi === item.right) x.classList.add("right"); });
-          window.Kurs.feedback(why, T("✔ Richtig!") + " " + T(item.why), "ok"); why.classList.add("quiz-why");
+          window.Kurs.feedback(why, '<span class="feedback-part">✔ Richtig!</span> <span class="feedback-part">'+T(item.why)+'</span>', "ok"); why.classList.add("quiz-why");
         } else {
           btns[oi].classList.add("wrong");
           const miss = item.miss && item.miss[oi] ? T(item.miss[oi]) : T("Überleg noch einmal und wähle eine andere Antwort.");
-          window.Kurs.feedback(why, T("✘ Nicht ganz.") + " " + miss, "hint"); why.classList.add("quiz-why");
+          window.Kurs.feedback(why, '<span class="feedback-part">✘ Nicht ganz.</span> <span class="feedback-part">'+miss+'</span>', "hint"); why.classList.add("quiz-why");
         }
       });
       const n = questions.length;
