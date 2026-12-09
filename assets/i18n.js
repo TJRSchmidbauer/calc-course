@@ -44,6 +44,13 @@ Object.assign(inlineForms,{
  "R = τ/C":eq(R,mf(tau,C)),"f=1/T":eq(mi('f'),mf(mn('1'),T)),
  "π/4":mf(mi('π'),mn('4')),"√10":'<msqrt>'+mn('10')+'</msqrt>',"√a":'<msqrt>'+a+'</msqrt>',"∛2":'<mroot>'+mn('2')+mn('3')+'</mroot>'
 });
+const dev=(v,bar,i=false)=>par(mr(i?ms(mi(v),mi("i")):mi(v),mo("−"),mi(bar)));
+const dx=dev("x","x̄"),dy=dev("y","ȳ"),dxi=dev("x","x̄",true),dyi=dev("y","ȳ",true),sum=z=>mr(mo("∑"),z);
+Object.assign(inlineForms,{
+ "r = Σ(x−x̄)(y−ȳ) / √(Σ(x−x̄)² · Σ(y−ȳ)²)":eq(mi("r"),mf(sum(mr(dx,dy)),"<msqrt>"+mr(sum(sq(dx)),mo("·"),sum(sq(dy)))+"</msqrt>")),
+ "m = Σ((xᵢ−x̄)(yᵢ−ȳ))/Σ((xᵢ−x̄)²)":eq(mi("m"),mf(sum(mr(dxi,dyi)),sum(sq(dxi)))),
+ "b = ȳ−m·x̄":eq(mi("b"),mr(mi("ȳ"),mo("−"),mi("m"),mo("·"),mi("x̄")))
+});
 const formKeys=Object.keys(inlineForms).sort((a,b)=>b.length-a.length);
 function typeset(n){
  const walk=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),nodes=[];
@@ -77,6 +84,14 @@ function svgLegends(){
   svg.after(node);legends.set(svg,{node,signature});
  }
 }
+function localizeOptions(){
+ for(const o of document.querySelectorAll("main #experiment option,main #model option")){
+  const de=o.dataset.originalLabel??(o.dataset.originalLabel=o.textContent);
+  const tr=lang==="de"||loading?"":lookup(norm(de));
+  const value=de+(tr&&tr!==de?" · "+tr:"");
+  if(o.textContent!==value)o.textContent=value;
+ }
+}
 const inserted=new Map();
 function source(n,full=false){const copy=n.cloneNode(true);copy.querySelectorAll(".inline-math").forEach(x=>x.replaceWith(x.dataset.original));copy.querySelectorAll(".sprachhilfe-text,svg,math,input,select,textarea,output,.anim-dots"+(full?"":",.step-no,.chip")).forEach(x=>x.remove());return norm(copy.textContent)}
 function lookup(key){const v=exact.get(key);if(v!==undefined)return v;for(const p of patterns){const m=p.re.exec(key);if(!m)continue;let i=0;return (p.literal?p.v:plain(p.v)).replace(/\{(\d*)\}/g,(_,n)=>m[1+(n!==""?+n:i++)]||"")}return ""}
@@ -84,7 +99,8 @@ function refresh(){
  if(observer)observer.disconnect();
  try{
  for(const [n,b] of inserted){if(!n.isConnected||!n.contains(b)||lang==="de"||b.dataset.source!==source(n)){b.remove();inserted.delete(n)}}
- for(const n of document.querySelectorAll("#lernen p,#lernen li,#mint-task p"))if(!n.closest(".zuweisung,[data-no-sprachhilfe]"))typeset(n);
+ for(const n of document.querySelectorAll("#lernen p,#lernen li,#mint-task p,main .reg-math"))if(!n.closest(".zuweisung,[data-no-sprachhilfe]"))typeset(n);
+ localizeOptions();
  if(lang==="de"||loading)return;
  for(const n of document.querySelectorAll(selector)){if(n.matches(".woerter td")){const d=n.closest("details");if(d)d.open=true;}
  if(n.closest(skip)||n.querySelector("textarea,select")||inserted.has(n)||n.closest("[data-no-sprachhilfe]"))continue;if([...inserted.keys()].some(p=>p!==n&&p.contains(n)))continue;
@@ -103,7 +119,7 @@ async function change(code){
  for(const b of inserted.values())b.remove();inserted.clear();clearLegends();dict={};
  const note=document.getElementById("sprachhilfe-hinweis"),local=note.querySelector("[data-local]");
  note.hidden=code==="de";note.open=code!=="de";local.textContent=code==="de"?"":langs[code][1];local.lang=code;local.dir=["ar","fa"].includes(code)?"rtl":"ltr";
- if(code!=="de"){const sets=await Promise.all([load(code,"common"),load(code,page),load(code,"fachhilfe"),load(code,"fach-ui"),load(code,"fach-animation"),load(code,"fach-junior"),load(code,"fach-junior-2"),load(code,"fach-junior-3"),load(code,"fach-kurs"),load(code,"fach-extra-demos"),load(code,"fach-extra-1"),load(code,"fach-extra-2"),load(code,"fach-extra-3")]);if(ticket!==generation)return;dict=Object.assign({},...sets);literalKeys=new Set(sets.slice(2).flatMap(d=>Object.keys(d)));prepare()}
+ if(code!=="de"){const sets=await Promise.all([load(code,"common"),load(code,page),load(code,"fachhilfe"),load(code,"fach-ui"),load(code,"fach-animation"),load(code,"fach-junior"),load(code,"fach-junior-2"),load(code,"fach-junior-3"),load(code,"fach-kurs"),load(code,"fach-extra-demos"),load(code,"fach-extra-1"),load(code,"fach-extra-2"),load(code,"fach-extra-3"),load(code,"fach-extra-4")]);if(ticket!==generation)return;dict=Object.assign({},...sets);literalKeys=new Set(sets.slice(2).flatMap(d=>Object.keys(d)));prepare()}
  loading=false;refresh();window.I18N.ready=true;document.dispatchEvent(new CustomEvent("sprachhilfe-ready",{detail:{lang}}));
 }
 function init(){
