@@ -36,5 +36,15 @@
   "Kondensatoraufladung": "Заряд конденсатора",
   "Passt U(t) = U∞·(1 − e^(−t/τ))? Bestimmt U∞ und τ und berechnet, nach welcher Zeit 99 % der Endspannung erreicht sind.": "Подходит ли U(t) = U∞·(1 − e^(−t/τ))? Определи U∞ и τ и вычисли время достижения 99 % конечного напряжения.",
   "Elektromagnetische Schwingung": "Электромагнитные колебания",
-  "Bestimmt Amplitude und Periodendauer, daraus die Frequenz. Welche Induktivität gehört nach der Thomson-Gleichung zu C = 10 µF?": "Определи амплитуду и период, затем частоту. Какая индуктивность соответствует C = 10 µF по формуле Томсона?"
+  "Bestimmt Amplitude und Periodendauer, daraus die Frequenz. Welche Induktivität gehört nach der Thomson-Gleichung zu C = 10 µF?": "Определи амплитуду и период, затем частоту. Какая индуктивность соответствует C = 10 µF по формуле Томсона?",
+  "Darum geht es": "О чём речь",
+  "Deine Aufgabe": "Твоё задание",
+  "Jetzt in GridCraft": "Теперь в GridCraft",
+  "Überprüfe dein Ergebnis": "Проверь результат",
+  "Ein physikalisch begründetes Modell an Beispieldaten anpassen, Parameter samt Einheiten deuten und Residuen beurteilen.": "Подогнать физически обоснованную модель к примерным данным, объяснить параметры с единицами и оценить остатки.",
+  "Erstelle ein XY-Streudiagramm aus Spalte A und B. Formuliere eine Modellhypothese.": "Создай точечную диаграмму XY из столбцов A и B. Сформулируй гипотезу модели.",
+  "Untersuche die Modellformel in C2 und die Parameter in H. Kopiere C2:E2 bis zur letzten Messzeile.": "Исследуй формулу модели в C2 и параметры в H. Скопируй C2:E2 до последней строки измерений.",
+  "Füge die Modellwerte als zweite Datenreihe hinzu und betrachte die Residuen.": "Добавь значения модели как второй ряд данных и рассмотри остатки.",
+  "Passe freie Parameter an, sodass die Fehlerquadratsumme kleiner wird; bei linearer Regression prüfe die automatisch bestimmten Werte.": "Изменяй свободные параметры, чтобы уменьшить сумму квадратов ошибок; при линейной регрессии проверь автоматически определённые значения.",
+  "Vergleiche mit dem Kurvenlabor und begründe physikalisch, warum das Modell nur unter bestimmten Voraussetzungen gilt.": "Сравни с лабораторией кривых и физически обоснуй, почему модель действует лишь при определённых условиях."
 }
